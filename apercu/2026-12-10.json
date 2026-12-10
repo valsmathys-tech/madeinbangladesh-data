@@ -1,310 +1,168 @@
 {
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T13:58:50+00:00",
+  "generated_at": "2026-12-10T14:03:19+00:00",
   "ai": "anthropic:claude-sonnet-5-5",
   "stats": {
-    "articles_read": 92,
-    "relevant": 25,
-    "topics": 15,
-    "confirmed": 2,
-    "single_source": 12,
-    "rejected": 1
+    "articles_read": 50,
+    "relevant": 11,
+    "topics": 8,
+    "confirmed": 1,
+    "single_source": 7,
+    "rejected": 0
   },
   "items": [
     {
-      "id": "63f111e42b",
+      "id": "4da164a7c1",
       "fr": {
-        "titre": "Un SMS, et l'usine ferme ses portes",
-        "chapo": "Au Bangladesh, les manifestations pour de meilleurs salaires se sont calmées. Les sanctions, elles, commencent. Selon des syndicats cités par Reuters, près de 2 500 ouvriers de la confection ont été licenciés ou suspendus. Ils fabriquent des vêtements que l'on croise dans nos boutiques.",
+        "titre": "Après l'accord, les licenciements",
+        "chapo": "Le salaire minimum de la confection a été relevé le 25 novembre. Dans les usines autour de Dacca, des listes de licenciements ont suivi presque aussitôt. Les syndicats y voient des représailles, les patrons une question de coûts : voilà ce qui se joue derrière le prix de votre t-shirt.",
         "corps": [
           {
-            "texte": "Begum a 50 ans. Elle apprend que son usine rouvre. Moins d'une heure plus tard, son téléphone vibre : elle est suspendue. Un SMS, rien d'autre. Puis arrive un courrier officiel. On l'accuse de grève illégale, de désordre et d'arrêts de travail du 1er au 23 novembre. L'entreprise ajoute que ces actes ont poussé un client à annuler une commande et lui ont coûté 38 millions de taka. Begum dit qu'elle n'a pas participé aux manifestations. Elle a 8 jours pour s'expliquer."
+            "texte": "Un texto, et c'est fini. À Ashulia, 162 ouvriers de Pretty Composite Textiles ont reçu un message leur disant de ne pas venir. Le directeur parle de simple suspension. Les travailleurs, eux, parlent de licenciement. Entre les deux mots, il y a des indemnités, et c'est tout l'enjeu."
           },
           {
-            "intertitre": "2 500 ouvriers, 25 usines au plus",
-            "texte": "Begum n'est pas un cas isolé. Selon Reuters, près de 2 500 ouvriers répartis dans 20 à 25 usines ont été licenciés ou suspendus pour avoir rejoint les manifestations de novembre. Babul Akhter, représentant des ouvriers au sein de la commission du salaire minimum, parle d'accusations d'arrêt de production, de grève illégale et de vandalisme. Il ajoute que sept responsables syndicaux locaux et 25 à 30 ouvriers ont aussi été arrêtés. Dans l'usine de Begum, 162 personnes ont d'abord été suspendues, puis plus de 200, d'après les syndicats. Le secrétaire du ministère du Travail, Abdur Rahman Tarafder, a déclaré ignorer ces suspensions et licenciements."
+            "intertitre": "Un accord, puis des listes",
+            "texte": "Le 25 novembre, le comité du salaire minimum a voté, à quatre voix contre deux, un relèvement du salaire d'entrée de 12 500 à 17 000 taka par mois, soit 36 %. Selon IntelliNews, c'est environ 136 dollars. Les ouvriers en demandaient bien plus. Les usines ont rouvert, puis les premières listes de licenciements sont apparues. À Mega Yarn Dyeing Mills, à Gazipur, 261 personnes ont été renvoyées d'après une liste affichée à la grille. Deux autres usines de Gazipur, Moonlight Garments et Ehsan Garments, ont renvoyé 93 personnes et fermé sans date de reprise. Les décomptes varient selon les syndicats et les médias."
           },
           {
-            "intertitre": "Une victoire qui n'en est pas une",
-            "texte": "Les manifestations se sont apaisées quand une commission nommée par le gouvernement a relevé le salaire minimum mensuel de 12 500 à 17 000 taka, soit 36 % de plus. C'est la plus petite hausse depuis des décennies, selon Reuters, et loin du doublement réclamé. Le média Aliran rappelle que cette hausse pèse moins en dollars, la monnaie dans laquelle les vêtements se vendent, car le taka a perdu de la valeur. Begum gagnait 15 600 taka. Sa fiche de paie aurait dû atteindre 19 200 taka. Elle n'en verra rien."
+            "intertitre": "Pourquoi les plus anciens ?",
+            "texte": "Les travailleurs avancent une explication : la nouvelle grille. Le salaire du premier échelon grimpe à 21 500 taka, environ 172 dollars. Les ouvriers expérimentés deviennent donc les plus coûteux à garder. Un syndicat affirme aussi que des usines maquillent des renvois en suspensions pour éviter préavis et indemnités, et s'échangent des listes noires."
           },
           {
-            "texte": "L'association des fabricants et exportateurs de vêtements affirme avoir demandé à ses membres d'éviter les sanctions arbitraires. Son président, Mahmud Hasan Khan Babu, dit leur avoir conseillé de prévenir les autorités avant toute suspension ou tout licenciement. Les usines ont fait autrement. La Fair Labor Association avait pourtant demandé le 20 novembre que nul ne subisse « dismissal, blacklisting, criminal charges or arrest » pour avoir exercé pacifiquement ses droits."
+            "texte": "Les patrons contestent toute vengeance. Selon eux, la plupart des usines n'arrivent pas à payer 17 000 taka. L'association des fabricants et exportateurs de vêtements a pourtant prévenu ses membres que des licenciements massifs pourraient rallumer la colère. Son président dit qu'une usine a demandé à licencier et s'est vu refuser."
           },
           {
-            "intertitre": "Et vos marques ?",
-            "texte": "Les usines concernées fournissent H&M, Inditex (Zara) et Cotton On, selon Reuters. Les enseignes n'avaient pas répondu à la demande de commentaire. Le syndicat mondial IndustriALL leur demande de faire pression sur leurs fournisseurs pour réintégrer chaque ouvrier touché. Un média du secteur rappelle de son côté que les usines invoquent des marges serrées, des coûts d'énergie en hausse et le contexte des droits de douane mondiaux."
+            "intertitre": "La menace des commandes",
+            "texte": "Derrière, la pression des marques. Selon The Cool Down, qui cite Reuters, les enseignes ont déplacé environ 254 millions de dollars de commandes vers d'autres pays, d'abord l'Inde. Les vêtements pèsent environ quatre cinquièmes des exportations du pays : chaque commande qui part se compte en emplois. Les marques d'un accord avec les syndicats, dont H&M et Primark, avaient promis de répercuter les hausses dans leurs prix d'achat. Cette promesse est maintenant à l'épreuve."
+          },
+          {
+            "texte": "Les sources divergent sur un point : The Cool Down parle d'un minimum de 18 000 taka, quand IntelliNews et le site retiennent 17 000. Nous suivons ce dernier chiffre, recoupé. Reste que la hausse du salaire ne dit pas qui gardera son poste pour l'appliquer."
           }
         ],
-        "exergue": "« Je n'ai même pas eu la chance de travailler avec ce nouveau salaire. » Begum, ouvrière",
+        "exergue": "Entre « suspendu » et « licencié », il y a des indemnités.",
         "pour_comprendre": [
           {
-            "terme": "Commission du salaire minimum",
-            "definition": "Organe réunissant représentants de l'État, des employeurs et des ouvriers, qui fixe le salaire minimum de la confection."
-          },
-          {
-            "terme": "Show-cause notice",
-            "definition": "Courrier officiel qui laisse un délai à un salarié pour expliquer pourquoi il ne devrait pas être sanctionné."
-          },
-          {
             "terme": "Taka",
-            "definition": "La monnaie du Bangladesh. 17 000 taka valent 136,44 dollars, selon Reuters."
+            "definition": "La monnaie du Bangladesh. Les vêtements se vendent en dollars, mais les salaires se paient en taka."
+          },
+          {
+            "terme": "Suspension",
+            "definition": "Un ouvrier écarté de l'usine sans être officiellement renvoyé. Selon les syndicats, cela permet d'éviter préavis et indemnités."
+          },
+          {
+            "terme": "Liste noire",
+            "definition": "Une liste de noms échangée entre usines, qui empêcherait d'être réembauché ailleurs, selon un syndicat."
           }
         ],
         "ce_que_ca_change": [
-          "Le prix d'un vêtement n'affiche pas ce qui se passe après une grève : le SMS de suspension n'apparaît sur aucune étiquette.",
-          "Pour les marques, la question devient concrète : réagir ou non quand leurs fournisseurs sanctionnent des ouvriers, alors que les syndicats les y invitent publiquement.",
-          "Pour qui achète, la hausse de salaire annoncée ne dit pas qui la touchera réellement."
+          "Pour vous, rien à l'étiquette demain : le prix en boutique ne bouge pas à court terme, mais la pression sur les commandes se joue en coulisses.",
+          "Pour les marques, la promesse de répercuter la hausse dans les prix payés aux usines devient un test visible.",
+          "Pour les enseignes, la tentation de déplacer des commandes est réelle, d'après Reuters."
         ],
         "inconnues": [
-          "Combien de personnes seront réintégrées, et si les marques interviendront, reste ouvert : elles n'avaient pas répondu à Reuters.",
-          "Les chiffres viennent des syndicats et des ouvriers, et le ministère du Travail dit ne pas être au courant : aucun bilan officiel n'est connu."
+          "Combien de personnes ont réellement perdu leur emploi : les décomptes divergent.",
+          "Si les marques tiendront leur engagement d'intégrer la hausse dans leurs prix."
         ],
         "chiffre": {
-          "valeur": "2 500",
-          "legende": "ouvriers licenciés ou suspendus dans 20 à 25 usines, selon des responsables syndicaux cités par Reuters."
+          "valeur": "36 %",
+          "legende": "La hausse du salaire minimum de la confection, de 12 500 à 17 000 taka par mois."
         }
       },
       "en": {
-        "titre": "One text message, and the factory door closes",
-        "chapo": "In Bangladesh, the wage protests have faded. The punishments are only starting. According to unions quoted by Reuters, nearly 2,500 garment workers have been fired or suspended. They make clothes you may find in your local shops.",
+        "titre": "After the Wage Deal, the Layoffs",
+        "chapo": "Bangladesh raised the garment minimum wage on 25 November. Around Dhaka, dismissal lists followed almost at once. Unions call it punishment, owners call it cost-cutting: here is what sits behind the price of your T-shirt.",
         "corps": [
           {
-            "texte": "Begum is 50. She learns her factory is reopening. Less than an hour later, her phone buzzes: she is suspended. A text message, nothing more. Then comes an official notice. It accuses her of an illegal strike, disorderly conduct and work stoppages from November 1 to November 23. The company adds that this led a buyer to cancel an order and cost it 38 million taka. Begum says she took no part in the protests. She has 8 days to explain herself."
+            "texte": "One text message, and it was over. In Ashulia, 162 workers at Pretty Composite Textiles were told not to come in. The manager says they were merely suspended. The workers say they were dismissed. Between those two words lie severance payments, and that is the whole fight."
           },
           {
-            "intertitre": "2,500 workers, up to 25 factories",
-            "texte": "Begum is not alone. According to Reuters, nearly 2,500 workers across 20 to 25 factories have been dismissed or suspended for joining the November protests. Babul Akhter, a worker representative on the minimum wage board, cites allegations of halting production, illegal strikes and vandalism. He adds that seven local union leaders and 25 to 30 general workers have also been arrested. At Begum's factory, 162 people were first suspended, then more than 200, according to unions. Abdur Rahman Tarafder, secretary of the Ministry of Labour and Employment, said he was unaware of any suspensions or dismissals."
+            "intertitre": "A deal, then the lists",
+            "texte": "On 25 November, the Minimum Wage Board voted four to two to lift the entry-level monthly wage from Tk12,500 to Tk17,000, a 36% rise. According to IntelliNews, that is about $136. Workers had asked for far more. Factories reopened, then the first dismissal lists went up. At Mega Yarn Dyeing Mills in Gazipur, 261 workers were let go from a list posted at the gate. Two other Gazipur factories, Moonlight Garments and Ehsan Garments, dismissed 93 workers and shut indefinitely. Counts differ depending on the union and the outlet."
           },
           {
-            "intertitre": "A win that isn't one",
-            "texte": "The protests subsided when a government-appointed board raised the monthly minimum wage from 12,500 to 17,000 taka, a 36% increase. Reuters calls it the smallest increase in decades, far short of the demand to double it. Aliran points out that the rise is worth less in dollars, the currency in which garments are sold, because the taka has lost value. Begum earned 15,600 taka. Her pay slip should have reached 19,200 taka. She will not see it."
+            "intertitre": "Why the veterans?",
+            "texte": "Workers point to the new pay scale. The wage for grade-one workers rises to Tk21,500, about $172. Experienced staff have become the most expensive to keep. One union says some factories dress up dismissals as suspensions to avoid notice pay and compensation, and circulate blacklists."
           },
           {
-            "texte": "The association of garment manufacturers and exporters says it urged members to avoid arbitrary disciplinary action. Its president, Mahmud Hasan Khan Babu, says he advised factories to notify authorities before any suspension or dismissal. Factories did otherwise. The Fair Labor Association had said on November 20 that no one should face \"dismissal, blacklisting, criminal charges or arrest\" for peacefully exercising their rights."
+            "texte": "Owners deny any revenge. They say most factories cannot afford Tk17,000. Yet the garment manufacturers and exporters association has warned members that mass dismissals could set off fresh unrest. Its president says one factory asked to lay off workers and was refused."
           },
           {
-            "intertitre": "And the brands?",
-            "texte": "The factories involved supply H&M, Inditex (Zara) and Cotton On, according to Reuters. The retailers had not responded to requests for comment. The global union IndustriALL wants brands to pressure suppliers into reinstating every affected worker. Another outlet notes that factories point to thin margins, higher energy costs and the global tariff environment."
+            "intertitre": "The threat of lost orders",
+            "texte": "Behind it all, buyer pressure. According to The Cool Down, citing Reuters, brands moved about $254 million of orders elsewhere, mostly to India. Garments are roughly four-fifths of the country's exports, so every order that leaves is counted in jobs. Brands in a brands-and-unions group, including H&M and Primark, had pledged to build wage rises into the prices they pay. That pledge is now being tested."
+          },
+          {
+            "texte": "The sources differ on one point: The Cool Down reports a Tk18,000 minimum, while IntelliNews and our own figures say Tk17,000. We follow the cross-checked figure. A higher wage still does not say who keeps a job to receive it."
           }
         ],
-        "exergue": "\"I didn't even get the chance to work under that new salary.\" Begum, garment worker",
+        "exergue": "Between “suspended” and “dismissed” lies severance pay.",
         "pour_comprendre": [
           {
-            "terme": "Minimum wage board",
-            "definition": "A body of state, employer and worker representatives that sets the garment sector's minimum wage."
-          },
-          {
-            "terme": "Show-cause notice",
-            "definition": "An official letter giving an employee time to explain why they should not be disciplined."
-          },
-          {
             "terme": "Taka",
-            "definition": "Bangladesh's currency. 17,000 taka is worth $136.44, according to Reuters."
+            "definition": "Bangladesh's currency. Clothes are sold in dollars, but wages are paid in taka."
+          },
+          {
+            "terme": "Suspension",
+            "definition": "A worker kept out of the factory without being formally dismissed. Unions say it lets employers avoid notice pay and compensation."
+          },
+          {
+            "terme": "Blacklist",
+            "definition": "A list of names passed between factories, allegedly to stop dismissed workers being hired elsewhere, according to a union."
           }
         ],
         "ce_que_ca_change": [
-          "A price tag says nothing about what happens after a strike: the suspension text message appears on no garment tag.",
-          "For brands, the question gets concrete: whether to react when suppliers punish workers, now that unions are publicly asking them to.",
-          "For shoppers, the announced pay rise does not tell you who will actually receive it."
+          "For you, nothing changes on the shop tag tomorrow, but the pressure over orders is playing out behind the scenes.",
+          "For brands, the pledge to reflect the rise in the prices they pay becomes a visible test.",
+          "For retailers, the temptation to move orders is real, according to Reuters."
         ],
         "inconnues": [
-          "How many people will be reinstated, and whether brands will step in, is open: they had not replied to Reuters.",
-          "The figures come from unions and workers, and the labour ministry says it was unaware: no official count is known."
+          "How many people actually lost their jobs: the counts differ.",
+          "Whether brands will keep their promise to build the rise into their prices."
         ],
         "chiffre": {
-          "valeur": "2,500",
-          "legende": "workers fired or suspended across 20 to 25 factories, according to union leaders quoted by Reuters."
+          "valeur": "36%",
+          "legende": "The rise in the garment minimum wage, from Tk12,500 to Tk17,000 a month."
         }
       },
       "untranslated": false,
       "rubrique": "travail",
       "citations": [
         {
-          "original": "Under the new wage structure, it would have risen to 19,200 taka. I didn't even get the chance to work under that new salary.",
-          "fr": "Avec la nouvelle grille, il serait monté à 19 200 taka. Je n'ai même pas eu la chance de travailler avec ce nouveau salaire.",
-          "en": "Under the new wage structure, it would have risen to 19,200 taka. I didn't even get the chance to work under that new salary.",
-          "qui": "Begum, ouvrière de 50 ans, licenciée ou suspendue après les manifestations",
-          "media": "Reuters, via Dailyhunt"
-        },
-        {
-          "original": "Dismissing workers who protest low wages is a clear violation of fundamental trade union rights.",
-          "fr": "Licencier des travailleurs qui protestent contre les bas salaires est une violation flagrante des droits syndicaux fondamentaux.",
-          "en": "Dismissing workers who protest low wages is a clear violation of fundamental trade union rights.",
-          "qui": "Atle Hoie, secrétaire général d'IndustriALL Global Union",
-          "media": "Reuters, via Dailyhunt"
+          "original": "The wage increase has pushed up costs at a time when buyers are demanding lower prices and competition from rival producing countries is intensifying.",
+          "fr": "La hausse des salaires a fait grimper les coûts au moment où les acheteurs exigent des prix plus bas et où la concurrence des pays rivaux s'intensifie.",
+          "en": "The wage increase has pushed up costs at a time when buyers are demanding lower prices and competition from rival producing countries is intensifying.",
+          "qui": "M. Mohiuddin Chowdhury, directeur de l'association des fabricants et exportateurs de vêtements",
+          "media": "The Cool Down"
         }
       ],
       "data_links": [
         "salaire-minimum"
       ],
-      "full_text_read": 4,
+      "full_text_read": 3,
       "status": "recoupe",
       "sources": [
         {
-          "outlet": "Aliran",
+          "outlet": "aliran.com",
           "title": "Bangladesh’s garment workers are owed more",
           "url": "https://aliran.com/web-specials/bangladeshs-garment-workers-are-owed-more",
           "published": "2026-12-09T11:07:26+00:00"
         },
         {
-          "outlet": "Daily Voice Of Asia",
-          "title": "Garment factories fire and suspend workers after wage protests",
-          "url": "https://www.dailyvoa.com/business/garment-factories-fire-and-suspend-workers-after-wage-protests",
-          "published": "2026-12-10T13:35:15+00:00"
-        },
-        {
           "outlet": "Dailyhunt",
           "title": "Bangladesh: Nearly 2,500 garment workers fired or suspended after wage protests, unions say",
-          "url": "https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/bangladesh+nearly+2500+garment+workers+fired+or+suspended+after+wage+protests+unions+say-newsid-n736189676",
+          "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxONkpDWXE2NFlmcEFiSHZEeWhKbzJHMGdVNW9iMl9Vck1iQUQ0dUxUc3RtaGVsN1FNZ2hYS2VLeUFNUG9rdU5ILXpnckJNT0pjbVFYOUU5VVdqSFRiN196NWFpUXNnZjZEcWJtWTgzcnhCdjF6NkUyUG9IVlp6Y2JCTHJQQ0x4a0RpWnNCTUs4U2cwMEg2MnNjWllPejJYR3B5aVlyMEFqTUhpZHlTTjk1ZjRDZWl2cDJqakFiM1ZPeE5TWmpZOEdnRkd1SFk5U0NkZUItcmFCNzBjYzNmVGZTYnVESkVOaUVqM0FDZkJNYTFOY3piLW9SQ09LZy1DeGF3dk1zSjhGMGhvUQ?oc=5",
           "published": "2026-12-09T04:28:09+00:00"
         },
         {
-          "outlet": "https://www.tabla.com.sg/",
-          "title": "Bangladesh Garment Staff Let Go After Wage Protests",
-          "url": "https://www.tabla.com.sg/news/world/bangladesh-garment-staff-let-go-after-wage-protests",
-          "published": "2026-12-09T09:09:21+00:00"
-        }
-      ]
-    },
-    {
-      "id": "03868134f5",
-      "fr": {
-        "titre": "Le jean bangladais résiste, mais à prix cassé",
-        "chapo": "Les exportations de vêtements du Bangladesh vers les États-Unis reculent moins que celles de la plupart de leurs rivaux. Mais le pays vend moins cher, et de nouveaux droits de douane se profilent. Derrière les courbes, il y a les t-shirts basiques qui garnissent aussi nos rayons.",
-        "corps": [
-          {
-            "texte": "3,06 dollars. C'est ce que rapporte, en moyenne, un mètre carré de vêtement bangladais vendu aux États-Unis. Pour un mètre carré vietnamien : 3,60 dollars. Indonésien : 3,94. Le Bangladesh remplit ses conteneurs, mais les remplit de produits qui valent peu. Un t-shirt de base, une chemise simple, le genre de pièce qu'on empile sans y penser en boutique."
-          },
-          {
-            "intertitre": "Un recul plus doux que les autres",
-            "texte": "Selon The Daily Star, qui s'appuie sur les données de l'Office américain des textiles et de l'habillement (OTEXA), les exportations bangladaises vers les États-Unis ont baissé de 2,29 % entre janvier et octobre 2026, à 6,92 milliards de dollars. The Financial Express, lui, calcule 2,03 % : les deux médias divergent légèrement sur ce point. Dans les deux cas, c'est peu face à un marché américain qui, au total, perd 4,59 %, faute d'acheteurs en magasin. Résultat : la part du Bangladesh grimpe à 10,88 %, contre 10,62 % un an plus tôt. Le pays reste troisième fournisseur, derrière le Vietnam et la Chine."
-          },
-          {
-            "texte": "Les rivaux ont davantage trébuché. La Chine perd 18,08 % selon The Daily Star, l'Inde 23,12 %. Le Vietnam, le Cambodge et l'Indonésie, eux, progressent."
-          },
-          {
-            "intertitre": "Octobre, un feu de paille ?",
-            "texte": "Le mois d'octobre a fait grimper les chiffres : environ 787 millions de dollars, soit 20,18 % de plus qu'en octobre 2025. Le meilleur rebond mensuel de l'année, après des mois en dents de scie. Le président de l'association des fabricants et exportateurs de vêtements, Mahmud Hasan Khan, y voit surtout des commandes passées en avance. Les articles basiques n'ont pas de saison : les acheteurs ont pu se couvrir avant de nouveaux droits de douane, possiblement fixés en février. Cela pourrait se payer dans les mois à venir, prévient-il."
-          },
-          {
-            "texte": "Car Washington a proposé des droits de douane allant jusqu'à 18 % sur les produits bangladais. Ce qui, pour une marque, veut dire un vêtement plus cher à l'arrivée, ou une marge rognée. Rubana Huq, ancienne présidente de la même association, redoute que la facture revienne vers les usines."
-          },
-          {
-            "texte": "Les analystes cités par The Financial Express pointent aussi des freins internes : goulets d'étranglement dans la chaîne d'approvisionnement, énergie, coûts en hausse, dont les salaires, et une production concentrée sur le basique à bas prix. Le pays ne profite donc pas pleinement du recul chinois."
-          }
-        ],
-        "exergue": "Buyers will not absorb that. It will come back to us as lower prices, smaller orders and orders moving elsewhere and the whole industry will suffer.",
-        "pour_comprendre": [
-          {
-            "terme": "OTEXA",
-            "definition": "L'office américain des textiles et de l'habillement. Il publie les chiffres des importations de vêtements aux États-Unis."
-          },
-          {
-            "terme": "Mètre carré équivalent (SME)",
-            "definition": "Une unité qui permet de comparer des vêtements très différents en les ramenant à une surface de tissu."
-          },
-          {
-            "terme": "Droits de douane",
-            "definition": "Une taxe payée à la frontière sur les produits importés. Elle renchérit le vêtement ou réduit la marge de la marque."
-          }
-        ],
-        "ce_que_ca_change": [
-          "Les basiques bangladais restent bon marché : le pays tient ses volumes en vendant moins cher, ce qui pèse sur les prix payés aux usines.",
-          "Si les droits de douane américains montent, des commandes pourraient se déplacer vers d'autres pays, et les marques revoir leurs fournisseurs.",
-          "Côté européen, les vêtements bangladais entrent sans droits de douane jusqu'au 24 novembre 2029, ce qui garde ce marché attractif."
-        ],
-        "inconnues": [
-          "Les droits de douane américains seront-ils appliqués, et à quel taux ? Les nouveaux taux pourraient tomber en février.",
-          "Le rebond d'octobre vient-il d'achats anticipés ? Les mois suivants le diront."
-        ],
-        "chiffre": {
-          "valeur": "3,06 $",
-          "legende": "Prix moyen d'un mètre carré de vêtement bangladais vendu aux États-Unis, contre 3,19 $ pour la moyenne américaine (janvier-octobre 2026)."
-        }
-      },
-      "en": {
-        "titre": "Bangladesh Holds Its Ground, at Bargain Prices",
-        "chapo": "Bangladesh's clothing exports to the US are falling less than most rivals'. But the country is selling cheaper, and new tariffs loom. Behind the curves sit the basic tees that fill our own shop shelves.",
-        "corps": [
-          {
-            "texte": "$3.06. That is what a square metre of Bangladeshi clothing earns, on average, in the US. A Vietnamese one: $3.60. Indonesian: $3.94. Bangladesh fills its containers, but with goods that fetch little. The basic tee, the plain shirt, the kind of piece you pile up in a shop without thinking."
-          },
-          {
-            "intertitre": "A softer fall than the others",
-            "texte": "According to The Daily Star, citing the US Office of Textiles and Apparel (OTEXA), Bangladesh's exports to the US fell 2.29% between January and October 2026, to $6.92 billion. The Financial Express puts the drop at 2.03%: the two outlets differ slightly. Either way, it is small next to a US market that lost 4.59% overall, amid weaker retail demand. Bangladesh's share rose to 10.88%, from 10.62% a year earlier. It remains the third-largest supplier, behind Vietnam and China."
-          },
-          {
-            "texte": "Rivals stumbled harder. China lost 18.08% according to The Daily Star, India 23.12%. Vietnam, Cambodia and Indonesia grew."
-          },
-          {
-            "intertitre": "October, a flash in the pan?",
-            "texte": "October lifted the numbers: about $787 million, up 20.18% on October 2025. The best monthly rebound of the year, after months of ups and downs. The president of the garment manufacturers and exporters association, Mahmud Hasan Khan, mostly sees early orders. Basics have no season, so buyers may have shipped ahead of new tariffs, possibly set for February. That could show up in the coming months, he warned."
-          },
-          {
-            "texte": "Washington has proposed tariffs of up to 18% on Bangladeshi goods. For a brand, that means a pricier garment on arrival, or a thinner margin. Rubana Huq, former president of the same association, fears the bill will come back to the factories."
-          },
-          {
-            "texte": "Analysts quoted by The Financial Express also point to domestic brakes: supply chain bottlenecks, energy, rising costs including wages, and a focus on low-cost basics. The country is therefore not fully cashing in on China's slide."
-          }
-        ],
-        "exergue": "Buyers will not absorb that. It will come back to us as lower prices, smaller orders and orders moving elsewhere and the whole industry will suffer.",
-        "pour_comprendre": [
-          {
-            "terme": "OTEXA",
-            "definition": "The US Office of Textiles and Apparel. It publishes US clothing import data."
-          },
-          {
-            "terme": "Square metre equivalent (SME)",
-            "definition": "A unit that compares very different garments by converting them into an amount of fabric."
-          },
-          {
-            "terme": "Tariffs",
-            "definition": "A tax paid at the border on imported goods. It makes the garment dearer or squeezes the brand's margin."
-          }
-        ],
-        "ce_que_ca_change": [
-          "Bangladeshi basics stay cheap: the country holds its volumes by selling for less, which weighs on what factories are paid.",
-          "If US tariffs rise, orders could shift to other countries and brands may rethink their suppliers.",
-          "In Europe, Bangladeshi clothing enters duty-free until 24 November 2029, which keeps that market attractive."
-        ],
-        "inconnues": [
-          "Will the US tariffs be applied, and at what rate? New rates could land in February.",
-          "Did October's rebound come from early buying? The coming months will tell."
-        ],
-        "chiffre": {
-          "valeur": "$3.06",
-          "legende": "Average price of a square metre of Bangladeshi clothing sold in the US, against $3.19 for the US average (January-October 2026)."
-        }
-      },
-      "untranslated": false,
-      "rubrique": "commerce",
-      "citations": [
-        {
-          "original": "Buyers will not absorb that. It will come back to us as lower prices, smaller orders and orders moving elsewhere and the whole industry will suffer,",
-          "fr": "Les acheteurs n'absorberont pas ça. Cela nous reviendra sous forme de prix plus bas, de commandes plus petites et de commandes qui partent ailleurs, et toute l'industrie en souffrira.",
-          "en": "Buyers will not absorb that. It will come back to us as lower prices, smaller orders and orders moving elsewhere and the whole industry will suffer,",
-          "qui": "Rubana Huq, ancienne présidente de l'association des fabricants et exportateurs de vêtements",
-          "media": "The Financial Express"
-        }
-      ],
-      "data_links": [
-        "acces-ue"
-      ],
-      "full_text_read": 2,
-      "status": "recoupe",
-      "sources": [
-        {
-          "outlet": "The Daily Star",
-          "title": "Bangladesh's apparel exports to US fall 2.29% in Jan-Oct",
-          "url": "https://www.thedailystar.net/business/news/bangladeshs-apparel-exports-us-fall-229-jan-oct-4356841",
-          "published": "2026-12-09T13:28:44+00:00"
+          "outlet": "IntelliNews",
+          "title": "Bangladesh garment factories shed workers after wage deal",
+          "url": "https://www.intellinews.com/bangladesh-garment-factories-shed-workers-after-wage-deal/",
+          "published": "2026-12-10T00:00:58+00:00"
         },
         {
-          "outlet": "The Financial Express",
-          "title": "RMG exports to US rebound 20.18pc in Oct",
-          "url": "https://today.thefinancialexpress.com.bd/last-page/rmg-exports-to-us-rebound-2018pc-in-oct-1796840589",
-          "published": "2026-12-09T18:33:23+00:00"
+          "outlet": "The Cool Down",
+          "title": "Bangladesh garment workers secure about $145 monthly minimum wage as brands shift orders elsewhere",
+          "url": "https://www.thecooldown.com/green-business/bangladesh-garment-workers-win-minimum-wage/",
+          "published": "2026-12-10T13:46:00+00:00"
         }
       ]
     }
