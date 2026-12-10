@@ -233,6 +233,8 @@ def _system() -> str:
         "3. Attribue les déclarations (« selon le ministère… »). Pas d'adjectifs de jugement.\n"
         f"4. Ne cite jamais ces noms : {avoid}. Écris à la place « {r['avoid_names_hint_fr']} » / « {r['avoid_names_hint_en']} ».\n"
         f"5. Mots interdits en français : {', '.join(r['forbidden_words_fr'])} ; en anglais : {', '.join(r['forbidden_words_en'])}.\n"
+        "7. Si le sujet est au fond le même qu'une des « brèves déjà écrites aujourd'hui » (même marché, mêmes chiffres), "
+        "réponds seulement {\"doublon\": true}.\n"
         "6. Format d'une brève : un titre informatif ; 2 ou 3 phrases qui donnent LE FAIT (qui, quoi, combien, quand), "
         "pas de phrase sur les sources elles-mêmes (le niveau de preuve est affiché à part) ; puis une seule phrase "
         "« pourquoi ça compte » pour une marque ou quelqu'un qui achète des vêtements, sans rien inventer.\n"
@@ -241,15 +243,19 @@ def _system() -> str:
     )
 
 
-def write_item(group: list[dict]) -> dict | None:
+def write_item(group: list[dict], deja: list[str] | None = None) -> dict | None:
     srcs = [{"outlet": g["outlet"], "title": g["title"], "summary": g["summary"], "published": g["published"],
              "text": (g.get("text") or "")[:3000]} for g in group]
     payload = json.dumps(srcs, ensure_ascii=False)
+    if deja:
+        payload += "\n\nBrèves déjà écrites aujourd'hui : " + json.dumps(deja, ensure_ascii=False)
     try:
         res = ai.chat_json(_system(), payload, max_tokens=800)
     except ai.AIError as e:
         log_event("ai_fallback", where="brief", error=str(e)[:200])
         return None
+    if res.get("doublon"):
+        return {"rejected": "Même sujet qu'une autre brève du jour."}
     if not res.get("same_event"):
         return {"rejected": "Les articles ne rapportent pas le même fait (vérification par l'IA)."}
     for lang in ("fr", "en"):
@@ -291,7 +297,7 @@ def run() -> dict:
         group = independent(g)[:4]
         for x in group:
             x["url"], x["text"] = fulltext.article_text(x["url"])
-        text = write_item(group) if ai.provider() else fallback_item(group)
+        text = write_item(group, [c["fr"]["title"] for c in confirmed]) if ai.provider() else fallback_item(group)
         if text is None:
             text = fallback_item(group)
         if text.get("rejected"):
