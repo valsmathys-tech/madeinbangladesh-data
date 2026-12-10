@@ -1,0 +1,437 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T13:50:50+00:00",
+  "ai": "anthropic:claude-sonnet-5-5",
+  "stats": {
+    "articles_read": 93,
+    "relevant": 25,
+    "topics": 15,
+    "confirmed": 3,
+    "single_source": 12,
+    "rejected": 0
+  },
+  "items": [
+    {
+      "id": "16a46ffa12",
+      "fr": {
+        "titre": "Manifester pour son salaire, puis partir",
+        "chapo": "Au Bangladesh, des ouvriers de la confection qui réclamaient de meilleurs salaires auraient été licenciés ou suspendus. Selon les syndicats, cités par Dailyhunt, près de 2 500 personnes sont concernées. L'histoire touche directement la fabrication de ce que vous portez.",
+        "corps": [
+          {
+            "intertitre": "Une paie, puis une porte",
+            "texte": "Imaginez une ligne de production. Des machines à coudre alignées, des piles de manches, une étiquette « Made in Bangladesh » qui attend d'être cousue. Puis, un jour, des ouvriers sortent protester contre leur salaire. Quelques jours plus tard, certains n'ont plus de poste, ou plus de paie en attendant qu'on décide de leur sort."
+          },
+          {
+            "texte": "Voilà ce que rapportent, en décembre 2026, plusieurs médias. Dailyhunt écrit que près de 2 500 ouvriers de la confection ont été licenciés ou suspendus après des manifestations sur les salaires, selon les syndicats. Daily Voice Of Asia et Tabla parlent eux aussi d'usines qui ont renvoyé ou mis à l'écart du personnel. Le média malaisien Aliran, de son côté, plaide que les ouvriers du secteur sont « owed more », c'est-à-dire qu'on leur doit davantage."
+          },
+          {
+            "intertitre": "Un salaire déjà au cœur du débat",
+            "texte": "Le sujet n'est pas neuf. Le salaire minimum mensuel de la confection est passé de 8 000 taka en 2018 à 12 500 taka en décembre 2023, après des semaines de manifestations. Le taka est la monnaie du pays. Selon les chiffres que nous suivons, il doit passer de 12 500 à 17 000 taka par mois, soit +36 %. Il s'applique à partir de décembre 2026, payé pour la première fois en janvier 2027."
+          },
+          {
+            "texte": "Les enjeux dépassent les usines. Les vêtements représentent plus de 80 % des recettes d'exportation du Bangladesh, deuxième exportateur mondial derrière la Chine, selon l'Organisation mondiale du commerce. L'Union européenne est son premier marché, devant les États-Unis. Pour les marques, la question est double : acheter au meilleur prix, et pouvoir dire dans quelles conditions on fabrique. Pour les ouvriers, elle est plus simple : tenir jusqu'à la fin du mois."
+          },
+          {
+            "intertitre": "Ce que l'on attend maintenant",
+            "texte": "Reste à savoir ce que diront les usines, les autorités et les marques clientes. Les articles dont nous disposons résument l'événement sans en détailler les circonstances. Nous nous en tenons donc à ce que disent les syndicats et les médias cités, en attendant des réponses des employeurs."
+          }
+        ],
+        "exergue": "Manifester pour son salaire, puis perdre son poste : l'équation que les syndicats dénoncent.",
+        "pour_comprendre": [
+          {
+            "terme": "Suspension",
+            "definition": "L'ouvrier reste lié à l'usine, mais il est écarté de son poste, souvent sans salaire, le temps qu'une décision soit prise."
+          },
+          {
+            "terme": "Salaire minimum de la confection",
+            "definition": "Le plancher mensuel fixé pour le secteur. Aucun ouvrier ne devrait être payé en dessous."
+          },
+          {
+            "terme": "Taka",
+            "definition": "La monnaie du Bangladesh."
+          }
+        ],
+        "ce_que_ca_change": [
+          "Si vous achetez des vêtements : le prix d'un t-shirt dépend aussi de ces salaires. Les tensions sur la paie peuvent se répercuter sur les délais et les coûts de fabrication.",
+          "Pour une marque : produire au Bangladesh suppose de savoir comment les usines traitent les ouvriers qui protestent, et pas seulement de vérifier les bâtiments.",
+          "Pour tous : un salaire minimum relevé sur le papier ne dit rien de ce qui se passe dans l'atelier quand on le réclame."
+        ],
+        "inconnues": [
+          "Dans quelles usines précisément, et combien de personnes ont été licenciées plutôt que suspendues : les articles disponibles ne le détaillent pas.",
+          "Les employeurs n'ont pas, dans les éléments dont nous disposons, expliqué leur décision ni dit si les ouvriers pourront revenir."
+        ],
+        "chiffre": {
+          "valeur": "2 500",
+          "legende": "Nombre approximatif d'ouvriers de la confection licenciés ou suspendus après les manifestations sur les salaires, selon les syndicats cités par Dailyhunt."
+        }
+      },
+      "en": {
+        "titre": "Protest over pay, then lose the job",
+        "chapo": "In Bangladesh, garment workers who demanded better wages have reportedly been fired or suspended. According to unions quoted by Dailyhunt, nearly 2,500 people are affected. It concerns the making of what you wear.",
+        "corps": [
+          {
+            "intertitre": "A paycheck, then a door",
+            "texte": "Picture a production line. Sewing machines in a row, stacks of sleeves, a \"Made in Bangladesh\" tag waiting to be stitched on. Then one day, workers walk out to protest their pay. A few days later, some have no job, or no wages while someone decides their fate."
+          },
+          {
+            "texte": "That is what several outlets reported in December 2026. Dailyhunt writes that nearly 2,500 garment workers were fired or suspended after wage protests, according to unions. Daily Voice Of Asia and Tabla also describe factories letting go of or sidelining staff. Malaysia's Aliran argues that the sector's workers are \"owed more\"."
+          },
+          {
+            "intertitre": "A wage already at the centre of the debate",
+            "texte": "The issue is not new. The monthly minimum wage in garments rose from 8,000 taka in 2018 to 12,500 taka in December 2023, after weeks of protests. The taka is the country's currency. According to figures we track, it is due to rise from 12,500 to 17,000 taka a month, up 36%. It applies from December 2026, paid for the first time in January 2027."
+          },
+          {
+            "texte": "The stakes go beyond the factory floor. Clothing accounts for more than 80% of Bangladesh's export earnings, and the country is the world's second-largest clothing exporter after China, according to the World Trade Organization. The European Union is its largest market, ahead of the United States. For brands, the question is twofold: buy at the best price, and be able to say under what conditions the clothes are made. For workers, it is simpler: getting to the end of the month."
+          },
+          {
+            "intertitre": "What to watch next",
+            "texte": "We still need to hear from factories, authorities and the brands that buy from them. The articles available summarise the event without detailing the circumstances. We therefore stick to what the unions and the cited outlets say, pending responses from employers."
+          }
+        ],
+        "exergue": "Protest over pay, then lose the job: the equation unions are denouncing.",
+        "pour_comprendre": [
+          {
+            "terme": "Suspension",
+            "definition": "The worker remains tied to the factory but is taken off the job, often unpaid, until a decision is made."
+          },
+          {
+            "terme": "Garment minimum wage",
+            "definition": "The monthly floor set for the sector. No worker should be paid below it."
+          },
+          {
+            "terme": "Taka",
+            "definition": "Bangladesh's currency."
+          }
+        ],
+        "ce_que_ca_change": [
+          "If you buy clothes: the price of a T-shirt also depends on these wages. Pay tensions can affect lead times and production costs.",
+          "For a brand: producing in Bangladesh means knowing how factories treat workers who protest, not just inspecting buildings.",
+          "For everyone: a higher minimum wage on paper says nothing about what happens on the shop floor when people ask for it."
+        ],
+        "inconnues": [
+          "Which factories exactly, and how many people were fired rather than suspended: the available articles do not say.",
+          "In the material we have, employers have not explained their decision or said whether workers can return."
+        ],
+        "chiffre": {
+          "valeur": "2,500",
+          "legende": "Approximate number of garment workers fired or suspended after the wage protests, according to unions quoted by Dailyhunt."
+        }
+      },
+      "untranslated": false,
+      "rubrique": "travail",
+      "citations": [],
+      "data_links": [
+        "salaire-minimum",
+        "importations-ue"
+      ],
+      "full_text_read": 0,
+      "status": "recoupe",
+      "sources": [
+        {
+          "outlet": "Aliran",
+          "title": "Bangladesh’s garment workers are owed more",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5FRkcxa0UzbTkxZjIzRHdLYVdLb3F3V3pwQUc0SWNwdllneDkyQjVPUXpRU2NZTmxicW15V0JXQW9OdG50VE1MUWNtX2Y2Z0NSWDNwbTg0M3VIaXdTM1BJblRIR3puOTB2bFQ0bVdVUGFVaEh1ZGF2Y3MtT1pYdw?oc=5",
+          "published": "2026-12-09T11:07:26+00:00"
+        },
+        {
+          "outlet": "Daily Voice Of Asia",
+          "title": "Garment factories fire and suspend workers after wage protests",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOR1lUSkJ6ZnkwdW51T0lGWmVvZ3BibDhIS2phVDZNWFZyM1FZQy01YlBONDVrYWdnS2N3TjY4Xy02ejRCcmJoX29FQzR3TXNGZzZ2OXpNQlZCQ0pjcmVZQ1pCVXd4U1pScXFVZ25qbjVMRFVXMHpscGR4Q0RaWUZjdkM2ZGtMMW13UXBZVGpRUmpMbThlOG9rZUxzQWw?oc=5",
+          "published": "2026-12-10T13:35:15+00:00"
+        },
+        {
+          "outlet": "Dailyhunt",
+          "title": "Bangladesh: Nearly 2,500 garment workers fired or suspended after wage protests, unions say",
+          "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxONkpDWXE2NFlmcEFiSHZEeWhKbzJHMGdVNW9iMl9Vck1iQUQ0dUxUc3RtaGVsN1FNZ2hYS2VLeUFNUG9rdU5ILXpnckJNT0pjbVFYOUU5VVdqSFRiN196NWFpUXNnZjZEcWJtWTgzcnhCdjF6NkUyUG9IVlp6Y2JCTHJQQ0x4a0RpWnNCTUs4U2cwMEg2MnNjWllPejJYR3B5aVlyMEFqTUhpZHlTTjk1ZjRDZWl2cDJqakFiM1ZPeE5TWmpZOEdnRkd1SFk5U0NkZUItcmFCNzBjYzNmVGZTYnVESkVOaUVqM0FDZkJNYTFOY3piLW9SQ09LZy1DeGF3dk1zSjhGMGhvUQ?oc=5",
+          "published": "2026-12-09T04:28:09+00:00"
+        },
+        {
+          "outlet": "https://www.tabla.com.sg/",
+          "title": "Bangladesh Garment Staff Let Go After Wage Protests",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTkhlYTdrZFVjLTlhV0ZXbVJfckdMbUJKSWRVeVZMY1N4MmJDRVVlRVFaTGxqWmwzcGxZc0E5aHp6aWpDb3ZScmZwOFM0UkpBS0hEblV3RVRSSU9GNmk1VlBmR3hhTVJOUmdiemxkWnNzWjJKNF9MbnlYTUxycS1fWmJnV3liV2V1WVZqaUp3dnA?oc=5",
+          "published": "2026-12-09T09:09:21+00:00"
+        }
+      ]
+    },
+    {
+      "id": "8abda150e3",
+      "fr": {
+        "titre": "Le Bangladesh gagne du terrain, pas de marge",
+        "chapo": "Sur le marché américain, les vêtements bangladais prennent des parts à des concurrents qui reculent. Mais ils se vendent moins cher, et c'est là que le bât blesse. Un détail de prix qui dit beaucoup de ce que rapporte, ou pas, la confection.",
+        "corps": [
+          {
+            "texte": "Retournez l'étiquette de votre dernier t-shirt acheté aux États-Unis. Chine, Vietnam, Inde, Bangladesh… Entre ces pays, une bataille silencieuse se joue en centimes. Sur les dix premiers mois de 2026, le Bangladesh en sort avec une part de 10,88 % des importations américaines de vêtements, contre 10,62 % un an plus tôt."
+          },
+          {
+            "texte": "Pourquoi ce gain ? D'abord parce que les autres reculent. Selon The Business Standard, qui s'appuie sur les données du département américain du Commerce (Otexa) compilées par Bangladesh Apparel Voice, les importations américaines depuis la Chine ont chuté de 18,08 %, à 7,78 milliards de dollars. Celles venues d'Inde ont baissé de 23,12 %, à 3,38 milliards. Le Mexique perd 8 %, le Pakistan 3,79 %. Le Vietnam, lui, progresse de 0,62 %, à 14,26 milliards de dollars. Le Cambodge gagne 5,49 % et l'Indonésie 4,87 %. Le Bangladesh reste le troisième fournisseur, derrière le Vietnam et la Chine."
+          },
+          {
+            "texte": "Octobre a donné un coup de fouet : environ 787 millions de dollars de vêtements expédiés, en hausse de 20,18 % sur un an. Le recul cumulé des ventes est ainsi passé de 4,58 % à fin septembre à 2,29 % à fin octobre.",
+            "intertitre": "Une place gagnée, un prix qui baisse"
+          },
+          {
+            "texte": "Reste le revers. Le prix moyen d'un vêtement bangladais a reculé de 1,53 %, à 3,06 dollars par SME. Le SME, ou équivalent mètre carré, est une unité qui ramène toutes les pièces (chemise, jean, pull) à une même surface de tissu, pour pouvoir les comparer. Pendant ce temps, le prix moyen de l'ensemble des importations américaines montait de 1,87 %, à 3,19 dollars. Le Vietnam est à 3,60 dollars, l'Indonésie à 3,94, l'Inde à 3,44, le Cambodge à 3,09. La Chine, à 1,49 dollar, a vu son prix reculer de 6,11 %, et le Pakistan, à 2,81, de 1,60 %."
+          },
+          {
+            "texte": "Le Business Standard en tire une lecture : avec des volumes plutôt stables, ces gains tiendraient en partie à la compétitivité-prix, plutôt qu'à des produits plus chers. Le journal juge difficile de transformer des commandes conservées en recettes plus élevées. Il avance une piste : davantage de vêtements en fibres synthétiques ou chimiques, de produits à plus forte valeur et de modèles plus élaborés.",
+            "intertitre": "Vendre plus, gagner autant"
+          },
+          {
+            "texte": "L'enjeu dépasse l'Amérique. Selon l'Organisation mondiale du commerce, le Bangladesh est le deuxième exportateur mondial de vêtements, et ceux-ci représentent plus de 80 % de ses recettes d'exportation, selon l'Export Promotion Bureau. L'Union européenne reste son premier client : 19,5 milliards d'euros de vêtements importés en 2025, selon Eurostat, un chiffre encore à confirmer. Autre échéance : le salaire minimum de la confection passe de 12 500 à 17 000 takas par mois à partir de décembre 2026. Et le Bangladesh quittera la catégorie des pays les moins avancés le 24 novembre 2029, ce qui mettra fin à l'entrée sans droits de douane dans l'UE."
+          }
+        ],
+        "exergue": "Gagner des parts de marché, c'est une chose. Les transformer en recettes en est une autre.",
+        "pour_comprendre": [
+          {
+            "terme": "SME",
+            "definition": "Équivalent mètre carré : une unité qui convertit chaque vêtement en surface de tissu, pour comparer les prix entre pays."
+          },
+          {
+            "terme": "Otexa",
+            "definition": "Le bureau américain des textiles et de l'habillement, rattaché au département du Commerce, qui publie les chiffres d'importation."
+          },
+          {
+            "terme": "Part de marché",
+            "definition": "La proportion des achats américains de vêtements venue d'un pays donné."
+          },
+          {
+            "terme": "Fibres synthétiques",
+            "definition": "Des matières fabriquées par l'industrie, comme le polyester, par opposition au coton."
+          }
+        ],
+        "ce_que_ca_change": [
+          "Votre t-shirt à petit prix a de fortes chances de venir d'un pays où l'on gagne des commandes en baissant le tarif, pas en montant en gamme.",
+          "Pour une marque, les fournisseurs chinois et indiens reculent aux États-Unis : le Bangladesh devient une option plus visible, mais sur des prix serrés.",
+          "Si les usines bangladaises misent sur des pièces plus élaborées ou en fibres synthétiques, la facture pourrait évoluer, pour les marques comme pour nous."
+        ],
+        "inconnues": [
+          "Les articles ne disent pas si la baisse du prix moyen reflète des produits moins chers, un changement de mix de vêtements ou des négociations plus dures.",
+          "On ignore si les gains d'octobre dureront, et si le salaire minimum plus élevé de décembre 2026 pèsera sur les prix demandés."
+        ],
+        "chiffre": {
+          "valeur": "10,88 %",
+          "legende": "Part du Bangladesh dans les importations américaines de vêtements de janvier à octobre 2026, contre 10,62 % un an plus tôt (Otexa, via The Business Standard)."
+        }
+      },
+      "en": {
+        "titre": "Bangladesh Gains Ground, Not Margin",
+        "chapo": "In the US market, Bangladeshi clothing is taking share from rivals that are shrinking. But it sells for less, and that is the catch. One pricing detail says a lot about what garment-making does, or does not, earn.",
+        "corps": [
+          {
+            "texte": "Turn over the tag on the last T-shirt you bought in the United States. China, Vietnam, India, Bangladesh... Between these countries, a quiet fight is played out in cents. Over the first ten months of 2026, Bangladesh came out with 10.88% of US apparel imports, up from 10.62% a year earlier."
+          },
+          {
+            "texte": "Why the gain? First, because others are slipping. According to The Business Standard, drawing on US Department of Commerce data (Otexa) compiled by Bangladesh Apparel Voice, US imports from China fell 18.08% to $7.78 billion. Imports from India dropped 23.12% to $3.38 billion. Mexico lost 8%, Pakistan 3.79%. Vietnam grew 0.62% to $14.26 billion. Cambodia gained 5.49% and Indonesia 4.87%. Bangladesh remains the third-largest supplier, behind Vietnam and China."
+          },
+          {
+            "texte": "October gave a boost: about $787 million of clothing shipped, up 20.18% year on year. The cumulative decline in sales narrowed from 4.58% at the end of September to 2.29% at the end of October.",
+            "intertitre": "A place won, a price falling"
+          },
+          {
+            "texte": "Then comes the flip side. The average price of Bangladeshi clothing fell 1.53% to $3.06 per SME. SME, or square meter equivalent, is a unit that turns every garment (shirt, jeans, sweater) into a surface of fabric so they can be compared. Meanwhile the average price across all US imports rose 1.87% to $3.19. Vietnam sits at $3.60, Indonesia at $3.94, India at $3.44, Cambodia at $3.09. China, at $1.49, saw its price drop 6.11%, and Pakistan, at $2.81, 1.60%."
+          },
+          {
+            "texte": "The Business Standard draws a conclusion: with fairly stable volumes, the gains seem partly driven by price competitiveness rather than pricier products. The paper says turning retained orders into higher earnings is the challenge. It suggests a way forward: more man-made fibre garments, higher-value products and more sophisticated designs.",
+            "intertitre": "Selling more, earning the same"
+          },
+          {
+            "texte": "The stakes go beyond America. According to the World Trade Organization, Bangladesh is the world's second-largest clothing exporter, and clothing makes up more than 80% of its export earnings, per the Export Promotion Bureau. The European Union remains its biggest customer: 19.5 billion euros of clothing imported in 2025, according to Eurostat, a figure still to be confirmed. Another date looms: the garment minimum wage rises from 12,500 to 17,000 taka a month from December 2026. And Bangladesh will leave the least developed countries category on 24 November 2029, ending duty-free entry into the EU."
+          }
+        ],
+        "exergue": "Gaining market share is one thing. Turning it into earnings is another.",
+        "pour_comprendre": [
+          {
+            "terme": "SME",
+            "definition": "Square meter equivalent: a unit that converts each garment into a surface of fabric, so prices can be compared across countries."
+          },
+          {
+            "terme": "Otexa",
+            "definition": "The US Office of Textiles and Apparel, part of the Department of Commerce, which publishes import figures."
+          },
+          {
+            "terme": "Market share",
+            "definition": "The proportion of US clothing purchases that comes from a given country."
+          },
+          {
+            "terme": "Man-made fibres",
+            "definition": "Materials produced by industry, such as polyester, as opposed to cotton."
+          }
+        ],
+        "ce_que_ca_change": [
+          "Your low-priced T-shirt is quite likely from a country that wins orders by cutting its price, not by moving upmarket.",
+          "For a brand, Chinese and Indian suppliers are shrinking in the US: Bangladesh becomes a more visible option, but on tight prices.",
+          "If Bangladeshi factories bet on more elaborate or man-made fibre pieces, the bill could change, for brands and for us."
+        ],
+        "inconnues": [
+          "The articles do not say whether the lower average price reflects cheaper products, a different mix of garments or tougher negotiations.",
+          "It is unclear whether October's gains will last, and whether the higher minimum wage from December 2026 will weigh on the prices factories ask."
+        ],
+        "chiffre": {
+          "valeur": "10.88%",
+          "legende": "Bangladesh's share of US apparel imports in January-October 2026, up from 10.62% a year earlier (Otexa, via The Business Standard)."
+        }
+      },
+      "untranslated": false,
+      "rubrique": "commerce",
+      "citations": [],
+      "data_links": [
+        "salaire-minimum",
+        "importations-ue",
+        "acces-ue"
+      ],
+      "full_text_read": 1,
+      "status": "recoupe",
+      "sources": [
+        {
+          "outlet": "bdnews24.com",
+          "title": "Bangladesh gains US garment market share but falling prices squeeze export earnings",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBUOXA0eHRSbGFiVWxEYUZnVVhCRDZlckplQkQwUTdFSTlTV3hzWjNvdU9IWmxuT3pKU3p6eGlUejhhRy1CY3ZISlJpRkpoSGFRX3c?oc=5",
+          "published": "2026-12-09T19:11:00+00:00"
+        },
+        {
+          "outlet": "The Business Standard",
+          "title": "Bangladesh gains US apparel market share as imports from China, India decline",
+          "url": "https://www.tbsnews.net/economy/rmg/bangladesh-gains-us-apparel-market-share-imports-china-india-decline-1628521",
+          "published": "2026-12-09T21:30:00+06:00"
+        },
+        {
+          "outlet": "Traders Union",
+          "title": "Bangladesh apparel exports gain U.S. market share as prices stay under pressure",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNd21lWUVPd1R2Y2RFWkczeVNka2ktMlRhb3BQUXd0MEFXUGFWRzFnU2diaVBUb3loQ2F6ZWZrcXp0Nnd2TkpnakRLakNUd3RIelk0WWxTRFRxVmpObWE4N2RtcHQ1clVFbnBuSzVHMnZPYndfbU92SDBRTWFLaVFCUi1iTmxtT3FFbXFaZjRVTWpGS1Vxb3gzVmJOSXI?oc=5",
+          "published": "2026-12-09T15:40:54+00:00"
+        }
+      ]
+    },
+    {
+      "id": "2a659fd69b",
+      "fr": {
+        "titre": "Vêtements bangladais : l'Amérique tousse, puis rebondit",
+        "chapo": "Sur les dix premiers mois, les exportations de vêtements du Bangladesh vers les États-Unis reculent de 2,29 %, selon The Daily Star. Mais octobre affiche un rebond de 20,18 %, rapporte The Financial Express. Deux chiffres, une même courbe : celle qui décide de ce qui garnit les portants de vos magasins.",
+        "corps": [
+          {
+            "intertitre": "Deux chiffres, une seule histoire",
+            "texte": "Imaginez deux tableaux de bord posés côte à côte. Sur le premier, une courbe qui plonge doucement : -2,29 % pour les vêtements bangladais expédiés aux États-Unis entre janvier et octobre, d'après The Daily Star. Sur le second, un coup de rein : +20,18 % en octobre, selon The Financial Express. Même marché, même secteur, deux humeurs. Les deux médias ont publié leurs chiffres le même jour."
+          },
+          {
+            "texte": "Pas de contradiction ici. L'un regarde dix mois, l'autre un seul. Un mois fort ne efface pas une année hésitante, mais il rappelle qu'une moyenne cache toujours des montagnes russes. Les textes complets des deux articles ne nous sont pas accessibles : nous ne savons donc pas ce qui explique ce rebond, et nous ne le devinerons pas."
+          },
+          {
+            "intertitre": "Pourquoi ce chiffre compte",
+            "texte": "Le secteur, que la presse bangladaise désigne par le sigle RMG (ready-made garments, la confection de vêtements prêts à porter), pèse lourd. Les vêtements représentent plus de 80 % des recettes d'exportation du pays, selon l'Export Promotion Bureau. Le Bangladesh est aussi le deuxième exportateur mondial de vêtements, derrière la Chine, d'après l'Organisation mondiale du commerce. Quand un client important hésite, des milliers de lignes de couture le ressentent."
+          },
+          {
+            "texte": "Les États-Unis ne sont pourtant pas le premier client. L'Union européenne reste le premier marché des vêtements bangladais, devant eux. Selon Eurostat, ces importations atteignent 19,5 milliards d'euros par an en 2025, un chiffre que nous devons encore confirmer. Elle bénéficie du régime « Tout sauf les armes » : pas de droits de douane ni de quotas pour les pays les moins avancés. Le Bangladesh quittera cette catégorie le 24 novembre 2029, et non plus le 24 novembre 2026. Jusque-là, ses vêtements entrent dans l'UE sans droits de douane."
+          },
+          {
+            "intertitre": "La suite",
+            "texte": "Pour les usines, la question est simple : comment payer plus, quand les commandes tanguent ? Le salaire minimum de la confection passe de 12 500 à 17 000 taka par mois, soit +36 %. Il s'applique à partir de décembre 2026, payé pour la première fois en janvier 2027. Un mois d'octobre vigoureux aide. Il ne dit pas encore si la tendance tiendra."
+          }
+        ],
+        "exergue": "Un mois fort n'efface pas dix mois hésitants, mais il rappelle qu'une moyenne cache des montagnes russes.",
+        "pour_comprendre": [
+          {
+            "terme": "RMG",
+            "definition": "Ready-made garments : les vêtements prêts à porter, c'est-à-dire la confection industrielle."
+          },
+          {
+            "terme": "Tout sauf les armes",
+            "definition": "Régime européen qui permet aux pays les moins avancés d'exporter vers l'UE sans droits de douane ni quotas."
+          },
+          {
+            "terme": "Pays moins avancé",
+            "definition": "Catégorie de pays définie par les Nations unies, qui ouvre l'accès à certains avantages commerciaux."
+          }
+        ],
+        "ce_que_ca_change": [
+          "Pour vous : rien en rayon à court terme. Un mois de hausse ou de baisse ne modifie pas les étiquettes, mais il pèse sur les carnets de commandes des usines.",
+          "Pour une marque : le marché américain est un client parmi d'autres, et l'Europe reste devant. Diversifier les débouchés compte autant que négocier les prix.",
+          "Pour une marque encore : la hausse du salaire minimum à 17 000 taka entre en vigueur à partir de décembre 2026, et la facture ne se discutera pas seulement à l'export."
+        ],
+        "inconnues": [
+          "Les raisons du rebond d'octobre ne figurent pas dans les éléments dont nous disposons.",
+          "On ignore si ce mois fort marque un vrai retournement ou un simple décalage de livraisons."
+        ],
+        "chiffre": {
+          "valeur": "-2,29 %",
+          "legende": "Évolution des exportations de vêtements bangladais vers les États-Unis, de janvier à octobre, selon The Daily Star."
+        }
+      },
+      "en": {
+        "titre": "Bangladesh's US Sales: A Dip, Then a Jolt",
+        "chapo": "Over the first ten months, Bangladesh's apparel exports to the United States fell 2.29%, according to The Daily Star. But October shows a 20.18% rebound, reports The Financial Express. Two numbers, one curve, and it helps decide what fills the racks in your local shop.",
+        "corps": [
+          {
+            "intertitre": "Two numbers, one story",
+            "texte": "Picture two dashboards side by side. On the first, a gently sinking line: -2.29% for Bangladeshi clothing shipped to the United States between January and October, according to The Daily Star. On the second, a sudden kick: +20.18% in October, says The Financial Express. Same market, same industry, two moods. Both outlets published on the same day."
+          },
+          {
+            "texte": "No contradiction here. One looks at ten months, the other at one. A strong month does not erase a hesitant stretch, but it reminds us that an average always hides a roller coaster. The full texts of both articles were not available to us, so we do not know what explains the rebound, and we won't guess."
+          },
+          {
+            "intertitle": "",
+            "intertitre": "Why it matters",
+            "texte": "The sector, which the Bangladeshi press calls RMG (ready-made garments, meaning industrial clothing production), carries enormous weight. Clothing accounts for more than 80% of Bangladesh's export earnings, according to the Export Promotion Bureau. The country is also the world's second-largest clothing exporter, after China, according to the World Trade Organization. When a major customer hesitates, thousands of sewing lines feel it."
+          },
+          {
+            "texte": "The United States is not the biggest customer, though. The European Union is the largest market for Bangladeshi clothing, ahead of it. According to Eurostat, those imports reach 19.5 billion euros a year in 2025, a figure we still need to confirm. They benefit from the Everything But Arms scheme: no duties and no quotas for least developed countries. Bangladesh will leave that category on 24 November 2029, not 24 November 2026 as previously planned. Until then, its clothing enters the EU duty-free."
+          },
+          {
+            "intertitre": "What comes next",
+            "texte": "For factories, the question is simple: how do you pay more when orders wobble? The minimum wage in garments rises from 12,500 to 17,000 taka a month, up 36%. It applies from December 2026, paid for the first time in January 2027. A strong October helps. It does not yet say whether the trend will hold."
+          }
+        ],
+        "exergue": "A strong month does not erase ten hesitant ones, but it reminds us that an average hides a roller coaster.",
+        "pour_comprendre": [
+          {
+            "terme": "RMG",
+            "definition": "Ready-made garments: industrial clothing production."
+          },
+          {
+            "terme": "Everything But Arms",
+            "definition": "A European scheme letting least developed countries export to the EU without duties or quotas."
+          },
+          {
+            "terme": "Least developed country",
+            "definition": "A United Nations category that opens access to certain trade advantages."
+          }
+        ],
+        "ce_que_ca_change": [
+          "For you: nothing on the shelf in the short term. One month up or down does not change price tags, but it weighs on factory order books.",
+          "For a brand: the US is one customer among others, and Europe still comes first. Spreading out markets matters as much as negotiating prices.",
+          "For a brand again: the rise of the minimum wage to 17,000 taka applies from December 2026, and the bill will not be settled by export figures alone."
+        ],
+        "inconnues": [
+          "The reasons for October's rebound are not in the material we have.",
+          "It is unclear whether this strong month marks a real turnaround or just a shift in delivery timing."
+        ],
+        "chiffre": {
+          "valeur": "-2.29%",
+          "legende": "Change in Bangladesh's apparel exports to the United States, January to October, according to The Daily Star."
+        }
+      },
+      "untranslated": false,
+      "rubrique": "commerce",
+      "citations": [],
+      "data_links": [
+        "acces-ue",
+        "importations-ue"
+      ],
+      "full_text_read": 0,
+      "status": "recoupe",
+      "sources": [
+        {
+          "outlet": "The Daily Star",
+          "title": "Bangladesh's apparel exports to US fall 2.29% in Jan-Oct",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR19yZXpnOUxLRmk0YkZKWjBlSFpHTGVRQlpsaGtQeUlmRnlPYXZqTThfMzd4RUd6dWprNzJYa05TQmYxVExqTEhWb1NrdHkzdDhWZ3NVOFZfUXlQLVloeE9QdkZkYUtPUzVYaHA3V2d6NDlJMXRaemVBcnVXYWZqNF81U1dIOGp5VVNHNDFzUDcyaERBT01EY2lYdEdQSjg?oc=5",
+          "published": "2026-12-09T13:33:56+00:00"
+        },
+        {
+          "outlet": "The Financial Express",
+          "title": "RMG exports to US rebound 20.18pc in Oct",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZG9Ga01qU1lMMUFHanJ0VzRzR0s0WHZ6U3MxSFVjOWFvNzh6dVRUb1hBa1JTR3lzaXJ6NmNCWi1BTGZqVEhoNW5RMzNUa0xfcTFpM2tBY0hXNlM4cWFyaHdPOUR1bm1HYzdVeGZQeFJwTGFCbU1iYklIVVFhSldneUhwR0NkQnFxT0cwRXZBX0stRjJQQXk4cUs5X2dXTURSMnhF0gGvAUFVX3lxTE81Qm04WVY2UU4xYl8xWGlBOEZKQ3Z0bjNrUW03LXV1azF1N0xxNHZNT1dWMGl6NllyelljMHhwWjBPMWppd1lLak1QelBSYzQ0WjlhZ1VMTjhmX0cyeVlRMHNUQ1hZN3lpd1pYSmNOX0JDSHI2RWEzbC1WazBTWFh1dmcxOXZOdmxYNFRFcDBxQ3g5eWlVdzBDRmlBUjRWN25xb3JGVFMzc3dscDBHOTg?oc=5",
+          "published": "2026-12-09T18:33:23+00:00"
+        }
+      ]
+    }
+  ]
+}
