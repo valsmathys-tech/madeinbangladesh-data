@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T13:28:20+00:00",
-  "ai": "anthropic:claude-sonnet-5-5",
+  "generated_at": "2026-12-10T14:11:37+00:00",
+  "ai": "anthropic:claude-haiku-5-5",
   "indicators": [
     {
       "id": "salaire-minimum",
@@ -184,7 +184,7 @@
           "publisher_en": "World Bank",
           "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BD",
           "api_url": "https://api.worldbank.org/v2/country/BGD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=80",
-          "retrieved_at": "2026-12-10T13:28:17+00:00",
+          "retrieved_at": "2026-12-10T14:11:35+00:00",
           "note": null,
           "source_updated": "2026-11-11",
           "entries": null,
@@ -218,7 +218,7 @@
           "publisher_en": "International Monetary Fund",
           "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO/BGD",
           "api_url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH/BGD",
-          "retrieved_at": "2026-12-10T13:28:17+00:00",
+          "retrieved_at": "2026-12-10T14:11:35+00:00",
           "note": "Les années futures du FMI sont des prévisions : elles sont écartées.",
           "source_updated": null,
           "entries": null,
@@ -328,7 +328,7 @@
           "publisher_en": "Eurostat (Comext)",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table",
           "api_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&reporter=EU&partner=BD&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62",
-          "retrieved_at": "2026-12-10T13:28:18+00:00",
+          "retrieved_at": "2026-12-10T14:11:36+00:00",
           "note": "Importations de l'UE depuis le Bangladesh, chapitres 61 et 62, en euros. Seules les années complètes sont gardées.",
           "source_updated": null,
           "entries": null,
@@ -493,8 +493,8 @@
         },
         "valid_from": "2026-10-30",
         "claim": {
-          "fr": "Le Bangladesh quittera la catégorie des pays les moins avancés le 24 novembre 2029, et non plus le 24 novembre 2026. Jusque-là, ses vêtements entrent dans l'UE sans droits de douane.",
-          "en": "Bangladesh will leave the least developed country category on 24 November 2029, instead of 24 November 2026. Until then, its garments enter the EU duty-free."
+          "fr": "Le Bangladesh quittera la catégorie des pays les moins avancés le 24 novembre 2029 : la sortie, prévue au départ en novembre 2026, a été repoussée de trois ans. Jusque-là, ses vêtements entrent dans l'UE sans droits de douane.",
+          "en": "Bangladesh will leave the least developed country category on 24 November 2029: the exit, first set for November 2026, has been pushed back three years. Until then, its garments enter the EU duty-free."
         },
         "unknowns": {
           "fr": "Les règles européennes prévoient une période de transition de trois ans après la sortie, ce qui mènerait à fin 2032. Cette date n'est pas encore confirmée par deux sources et dépend de la révision en cours du système européen de préférences.",
