@@ -23,3 +23,27 @@
 {"at": "2026-12-10T11:52:41+00:00", "kind": "fetch", "url": "https://news.google.com/rss/search?q=Bangladesh+textile+workers+OR+wage+OR+factory+when:2d&hl=en&gl=US&ceid=US:en", "status": 200, "sha256": "2993bf9048d0a954", "bytes": 46233}
 {"at": "2026-12-10T11:52:48+00:00", "kind": "ai", "provider": "mistral", "ok": false, "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
 {"at": "2026-12-10T11:52:48+00:00", "kind": "ai_fallback", "where": "brief", "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:56:40+00:00", "kind": "fetch", "url": "https://api.worldbank.org/v2/country/BGD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=80", "status": 200, "sha256": "8df73263bf0751b3", "bytes": 14944}
+{"at": "2026-12-10T11:56:41+00:00", "kind": "fetch", "url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH/BGD", "status": 200, "sha256": "e36fb78dc58c5b50", "bytes": 121340}
+{"at": "2026-12-10T11:56:47+00:00", "kind": "ai", "provider": "mistral", "ok": false, "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:56:47+00:00", "kind": "ai_fallback", "indicator": "inflation", "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:56:48+00:00", "kind": "fetch", "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&reporter=EU&partner=BD&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62", "status": 200, "sha256": "58147d8afa03e7d6", "bytes": 35707}
+{"at": "2026-12-10T11:56:54+00:00", "kind": "ai", "provider": "mistral", "ok": false, "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:56:54+00:00", "kind": "ai_fallback", "indicator": "importations-ue", "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:57:02+00:00", "kind": "ai", "provider": "mistral", "ok": false, "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:57:02+00:00", "kind": "ai_fallback", "indicator": "usines", "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:57:04+00:00", "kind": "fetch", "url": "https://www.thedailystar.net/business/rss.xml", "status": 200, "sha256": "347714d8437b0d30", "bytes": 9560}
+{"at": "2026-12-10T11:57:05+00:00", "kind": "fetch", "url": "https://www.tbsnews.net/economy/rmg/rss.xml", "status": 200, "sha256": "e9c59c8a0603309a", "bytes": 21599}
+{"at": "2026-12-10T11:57:05+00:00", "kind": "fetch", "url": "https://www.tbsnews.net/rss.xml", "status": 200, "sha256": "bd2211432be5673b", "bytes": 82249}
+{"at": "2026-12-10T11:57:05+00:00", "kind": "fetch", "url": "https://www.dhakatribune.com/feed/business", "status": 200, "sha256": "5b9247571cb70000", "bytes": 144203}
+{"at": "2026-12-10T11:57:05+00:00", "kind": "fetch", "url": "https://en.prothomalo.com/feed", "status": 200, "sha256": "4ce671ea5313ffef", "bytes": 57746}
+{"at": "2026-12-10T11:57:06+00:00", "kind": "fetch", "url": "https://bdnews24.com/feed", "status": 200, "sha256": "2f5f492dcb9a656b", "bytes": 145889}
+{"at": "2026-12-10T11:57:06+00:00", "kind": "fetch", "url": "https://news.google.com/rss/search?q=Bangladesh+garment+OR+RMG+OR+apparel+when:2d&hl=en&gl=US&ceid=US:en", "status": 200, "sha256": "d1424aef09e266da", "bytes": 68801}
+{"at": "2026-12-10T11:57:07+00:00", "kind": "fetch", "url": "https://news.google.com/rss/search?q=Bangladesh+textile+workers+OR+wage+OR+factory+when:2d&hl=en&gl=US&ceid=US:en", "status": 200, "sha256": "d111e5a997a1a62c", "bytes": 46233}
+{"at": "2026-12-10T11:57:07+00:00", "kind": "fetch", "url": "https://news.google.com/rss/search?q=Bangladesh+garment+EU+OR+Europe+OR+buyers+when:2d&hl=en&gl=GB&ceid=GB:en", "status": 200, "sha256": "cc5c21572231710f", "bytes": 65023}
+{"at": "2026-12-10T11:57:14+00:00", "kind": "ai", "provider": "mistral", "ok": false, "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:57:14+00:00", "kind": "ai_fallback", "where": "brief", "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:57:20+00:00", "kind": "ai", "provider": "mistral", "ok": false, "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:57:20+00:00", "kind": "ai_fallback", "where": "brief", "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:57:27+00:00", "kind": "ai", "provider": "mistral", "ok": false, "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}
+{"at": "2026-12-10T11:57:27+00:00", "kind": "ai_fallback", "where": "brief", "error": "https://api.mistral.ai/v1/chat/completions: HTTP Error 402: Payment Required"}

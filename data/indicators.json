@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T11:52:37+00:00",
+  "generated_at": "2026-12-10T11:57:02+00:00",
   "ai": "mistral:mistral-small-latest",
   "indicators": [
     {
@@ -184,7 +184,7 @@
           "publisher_en": "World Bank",
           "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BD",
           "api_url": "https://api.worldbank.org/v2/country/BGD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=80",
-          "retrieved_at": "2026-12-10T11:52:05+00:00",
+          "retrieved_at": "2026-12-10T11:56:40+00:00",
           "note": null,
           "source_updated": "2026-11-11",
           "entries": null,
@@ -218,7 +218,7 @@
           "publisher_en": "International Monetary Fund",
           "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO/BGD",
           "api_url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH/BGD",
-          "retrieved_at": "2026-12-10T11:52:05+00:00",
+          "retrieved_at": "2026-12-10T11:56:40+00:00",
           "note": "Les années futures du FMI sont des prévisions : elles sont écartées.",
           "source_updated": null,
           "entries": null,
@@ -247,6 +247,10 @@
           }
         }
       ],
+      "unknowns": {
+        "fr": "Les deux sources ne mesurent pas la même période : la Banque mondiale compte en année civile, le FMI en année budgétaire du Bangladesh (juillet à juin). Un écart entre elles ne veut donc pas dire qu'une des deux se trompe. Le chiffre affiché est celui de la Banque mondiale.",
+        "en": "The two sources do not measure the same period: the World Bank uses the calendar year, the IMF uses Bangladesh's fiscal year (July to June). A gap between them does not mean either is wrong. The figure shown is the World Bank's."
+      },
       "history": {
         "2011": 11.3951651552399,
         "2012": 6.21750422069283,
@@ -299,8 +303,8 @@
         }
       },
       "plain_by": "modèle",
-      "fingerprint": "40cdb9e3219253ad",
-      "updated_at": "2026-12-10T11:52:12+00:00"
+      "fingerprint": "e74d2e620e124c67",
+      "updated_at": "2026-12-10T11:56:47+00:00"
     },
     {
       "id": "importations-ue",
@@ -324,32 +328,32 @@
           "publisher_en": "Eurostat (Comext)",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table",
           "api_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&reporter=EU&partner=BD&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62",
-          "retrieved_at": "2026-12-10T11:52:12+00:00",
+          "retrieved_at": "2026-12-10T11:56:47+00:00",
           "note": "Importations de l'UE depuis le Bangladesh, chapitres 61 et 62, en euros. Seules les années complètes sont gardées.",
           "source_updated": null,
           "entries": null,
           "values": {
-            "2011": 15925827254.0,
-            "2012": 17754636320.0,
-            "2013": 19532539156.0,
-            "2014": 22194837006.0,
-            "2015": 27792899839.0,
-            "2016": 30011561264.0,
-            "2017": 30814120139.0,
-            "2018": 32718479946.0,
-            "2019": 35336698843.0,
-            "2020": 25159633210.0,
-            "2021": 28590088758.0,
-            "2022": 43837736025.0,
-            "2023": 34899645347.0,
-            "2024": 36644264351.0,
-            "2025": 38958413454.0
+            "2011": 7962913627.0,
+            "2012": 8877318160.0,
+            "2013": 9766269578.0,
+            "2014": 11097418509.0,
+            "2015": 13896449885.0,
+            "2016": 15005780628.0,
+            "2017": 15407060066.0,
+            "2018": 16359239963.0,
+            "2019": 17668349429.0,
+            "2020": 12579816605.0,
+            "2021": 14295044362.0,
+            "2022": 21918868023.0,
+            "2023": 17449822683.0,
+            "2024": 18322132200.0,
+            "2025": 19479206745.0
           },
           "ok": true,
-          "value": 38958413454.0,
+          "value": 19479206745.0,
           "value_display": {
-            "fr": "39,0",
-            "en": "39.0"
+            "fr": "19,5",
+            "en": "19.5"
           }
         },
         {
@@ -365,59 +369,64 @@
           }
         }
       ],
+      "unknowns": {
+        "fr": "La seconde source, les exportations déclarées par le Bangladesh (Export Promotion Bureau), est publiée en PDF : elle est relevée à la main. Tant qu'elle n'est pas saisie, le chiffre reste « à confirmer ».",
+        "en": "The second source, exports reported by Bangladesh (Export Promotion Bureau), is published as PDF and recorded by hand. Until it is entered, the figure remains “to be confirmed”."
+      },
       "history": {
-        "2011": 15925827254.0,
-        "2012": 17754636320.0,
-        "2013": 19532539156.0,
-        "2014": 22194837006.0,
-        "2015": 27792899839.0,
-        "2016": 30011561264.0,
-        "2017": 30814120139.0,
-        "2018": 32718479946.0,
-        "2019": 35336698843.0,
-        "2020": 25159633210.0,
-        "2021": 28590088758.0,
-        "2022": 43837736025.0,
-        "2023": 34899645347.0,
-        "2024": 36644264351.0,
-        "2025": 38958413454.0
+        "2011": 7962913627.0,
+        "2012": 8877318160.0,
+        "2013": 9766269578.0,
+        "2014": 11097418509.0,
+        "2015": 13896449885.0,
+        "2016": 15005780628.0,
+        "2017": 15407060066.0,
+        "2018": 16359239963.0,
+        "2019": 17668349429.0,
+        "2020": 12579816605.0,
+        "2021": 14295044362.0,
+        "2022": 21918868023.0,
+        "2023": 17449822683.0,
+        "2024": 18322132200.0,
+        "2025": 19479206745.0
       },
       "status": "a_confirmer",
       "year": "2025",
-      "value": 38958413454.0,
+      "value": 19479206745.0,
       "reason": {
         "fr": "Une seule source disponible pour l'instant.",
         "en": "Only one source available so far."
       },
       "divergence": null,
       "values_by_source": {
-        "Eurostat (Comext)": 38958413454.0
+        "Eurostat (Comext)": 19479206745.0
       },
       "display": {
-        "fr": "39,0",
-        "en": "39.0"
+        "fr": "19,5",
+        "en": "19.5"
       },
       "plain": {
         "fr": {
           "keywords": [
-            "39,0 milliards d'euros par an",
+            "19,5 milliards d'euros par an",
             "2025",
             "À confirmer"
           ],
-          "sentence": "Vêtements bangladais importés dans l'UE : 39,0 milliards d'euros par an en 2025, selon Eurostat (Comext)."
+          "sentence": "Vêtements bangladais importés dans l'UE : 19,5 milliards d'euros par an en 2025, selon Eurostat (Comext)."
         },
         "en": {
           "keywords": [
-            "39.0 billion euros per year",
+            "19.5 billion euros per year",
             "2025",
             "To be confirmed"
           ],
-          "sentence": "Bangladeshi garments imported into the EU: 39.0 billion euros per year in 2025, according to Eurostat (Comext)."
+          "sentence": "Bangladeshi garments imported into the EU: 19.5 billion euros per year in 2025, according to Eurostat (Comext)."
         }
       },
       "plain_by": "modèle",
-      "fingerprint": "70715ac86fb62ab3",
-      "updated_at": "2026-12-10T11:52:23+00:00"
+      "fingerprint": "11a4c7675fd73e07",
+      "anomaly": true,
+      "updated_at": "2026-12-10T11:56:54+00:00"
     },
     {
       "id": "acces-ue",
@@ -603,6 +612,10 @@
           }
         }
       ],
+      "unknowns": {
+        "fr": "L'accès à l'API d'Open Supply Hub est sur demande. Une seconde source indépendante reste à trouver.",
+        "en": "Access to the Open Supply Hub API is on request. A second independent source is still to be found."
+      },
       "history": {},
       "status": "en_attente",
       "year": null,
@@ -632,8 +645,8 @@
         }
       },
       "plain_by": "modèle",
-      "fingerprint": "fe3b6b72a47c4c43",
-      "updated_at": "2026-12-10T11:52:37+00:00"
+      "fingerprint": "6b3ed8e2c2c3f50a",
+      "updated_at": "2026-12-10T11:57:02+00:00"
     }
   ]
 }
