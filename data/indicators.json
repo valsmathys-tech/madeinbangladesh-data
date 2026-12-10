@@ -1,0 +1,639 @@
+{
+  "generated_at": "2026-12-10T11:52:37+00:00",
+  "ai": "mistral:mistral-small-latest",
+  "indicators": [
+    {
+      "id": "salaire-minimum",
+      "kind": "fact",
+      "title": {
+        "fr": "Salaire minimum de la confection",
+        "en": "Garment minimum wage"
+      },
+      "why": {
+        "fr": "Le plancher légal payé aux ouvrières et ouvriers du vêtement. C'est le point de départ de toute discussion sur les conditions de travail.",
+        "en": "The legal floor paid to garment workers. It is the starting point of any discussion of working conditions."
+      },
+      "unit": {
+        "fr": "takas par mois (grade 4, le plus bas)",
+        "en": "taka per month (grade 4, the lowest)"
+      },
+      "sources": [
+        {
+          "publisher": "The Financial Express (Bangladesh)",
+          "url": "https://thefinancialexpress.com.bd/trade/minister-defends-tk-17000-minimum-wage-for-rmg-workers",
+          "published": "2026-11-25",
+          "value": 17000,
+          "quote": "Tk 17,000 for Grade-4 workers",
+          "ok": true,
+          "value_display": {
+            "fr": "17 000",
+            "en": "17,000"
+          }
+        },
+        {
+          "publisher": "Asia News Network",
+          "url": "https://asianews.network/?p=317076",
+          "published": "2026-11-25",
+          "value": 17000,
+          "quote": "the minimum monthly wage for workers in grade four has been fixed at Tk 17,000",
+          "ok": true,
+          "value_display": {
+            "fr": "17 000",
+            "en": "17,000"
+          }
+        },
+        {
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/25/bangladesh-garment-workers-win-36-pay-rise-after-weeks-of-protest",
+          "published": "2026-11-25",
+          "value": 17500,
+          "quote": "17,500 taka ($136) per month, up from 12,500 taka",
+          "note": "Effective date: “The wage hike will take effect in December, with workers receiving the new salaries in January.”",
+          "ok": true,
+          "value_display": {
+            "fr": "17 500",
+            "en": "17,500"
+          }
+        }
+      ],
+      "fact": {
+        "id": "salaire-minimum-confection",
+        "value": 17000,
+        "unit": {
+          "fr": "takas par mois (grade 4, le plus bas)",
+          "en": "taka per month (grade 4, the lowest)"
+        },
+        "previous": {
+          "value": 12500,
+          "since": "2023-12-01"
+        },
+        "valid_from": "2026-12-01",
+        "claim": {
+          "fr": "Le salaire minimum de la confection passe de 12 500 à 17 000 takas par mois, soit +36 %. Il s'applique à partir de décembre 2026, payé pour la première fois en janvier 2027.",
+          "en": "The garment minimum wage rises from 12,500 to 17,000 taka per month, a 36% increase. It applies from December 2026 and is first paid in January 2027."
+        },
+        "unknowns": {
+          "fr": "La publication au journal officiel n'a pas été retrouvée à ce jour. Un média international annonce 17 500 takas : le chiffre de 17 000 est retenu car deux sources le donnent et il correspond à la hausse de 36 % annoncée.",
+          "en": "Publication in the official gazette has not been found to date. One international outlet reports 17,500 taka: 17,000 is kept because two sources give it and it matches the announced 36% rise."
+        },
+        "keywords": {
+          "fr": [
+            "17 000 takas",
+            "+36 %",
+            "décembre 2026",
+            "grade 4"
+          ],
+          "en": [
+            "17,000 taka",
+            "+36%",
+            "December 2026",
+            "grade 4"
+          ]
+        },
+        "sources": [
+          {
+            "publisher": "The Financial Express (Bangladesh)",
+            "url": "https://thefinancialexpress.com.bd/trade/minister-defends-tk-17000-minimum-wage-for-rmg-workers",
+            "published": "2026-11-25",
+            "value": 17000,
+            "quote": "Tk 17,000 for Grade-4 workers"
+          },
+          {
+            "publisher": "Asia News Network",
+            "url": "https://asianews.network/?p=317076",
+            "published": "2026-11-25",
+            "value": 17000,
+            "quote": "the minimum monthly wage for workers in grade four has been fixed at Tk 17,000"
+          },
+          {
+            "publisher": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/25/bangladesh-garment-workers-win-36-pay-rise-after-weeks-of-protest",
+            "published": "2026-11-25",
+            "value": 17500,
+            "quote": "17,500 taka ($136) per month, up from 12,500 taka",
+            "note": "Effective date: “The wage hike will take effect in December, with workers receiving the new salaries in January.”"
+          }
+        ],
+        "checked_on": "2026-12-10"
+      },
+      "unknowns": {
+        "fr": "La publication au journal officiel n'a pas été retrouvée à ce jour. Un média international annonce 17 500 takas : le chiffre de 17 000 est retenu car deux sources le donnent et il correspond à la hausse de 36 % annoncée.",
+        "en": "Publication in the official gazette has not been found to date. One international outlet reports 17,500 taka: 17,000 is kept because two sources give it and it matches the announced 36% rise."
+      },
+      "checked_on": "2026-12-10",
+      "status": "recoupe",
+      "year": "2026",
+      "value": 17000,
+      "reason": {
+        "fr": "2 sources indépendantes donnent cette valeur. 1 source(s) donne(nt) une autre valeur : voir le détail.",
+        "en": "2 independent sources give this value. 1 source(s) give another value: see details."
+      },
+      "divergence": true,
+      "values_by_source": {
+        "The Financial Express (Bangladesh)": 17000,
+        "Asia News Network": 17000,
+        "Al Jazeera": 17500
+      },
+      "display": {
+        "fr": "17 000",
+        "en": "17,000"
+      },
+      "plain": {
+        "fr": {
+          "keywords": [
+            "17 000 takas",
+            "+36 %",
+            "décembre 2026",
+            "grade 4"
+          ],
+          "sentence": "Le salaire minimum de la confection passe de 12 500 à 17 000 takas par mois, soit +36 %. Il s'applique à partir de décembre 2026, payé pour la première fois en janvier 2027."
+        },
+        "en": {
+          "keywords": [
+            "17,000 taka",
+            "+36%",
+            "December 2026",
+            "grade 4"
+          ],
+          "sentence": "The garment minimum wage rises from 12,500 to 17,000 taka per month, a 36% increase. It applies from December 2026 and is first paid in January 2027."
+        }
+      },
+      "plain_by": "modèle",
+      "fingerprint": "c4c11dbbbd27c5e7",
+      "updated_at": "2026-12-10T11:52:05+00:00"
+    },
+    {
+      "id": "inflation",
+      "kind": "series",
+      "title": {
+        "fr": "Inflation au Bangladesh",
+        "en": "Inflation in Bangladesh"
+      },
+      "why": {
+        "fr": "Elle dit ce que vaut réellement un salaire : quand les prix montent plus vite que la paie, le pouvoir d'achat baisse.",
+        "en": "It shows what a wage is really worth: when prices rise faster than pay, purchasing power falls."
+      },
+      "unit": {
+        "fr": "% sur un an",
+        "en": "% year on year"
+      },
+      "sources": [
+        {
+          "type": "worldbank",
+          "publisher": "Banque mondiale",
+          "publisher_en": "World Bank",
+          "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BD",
+          "api_url": "https://api.worldbank.org/v2/country/BGD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=80",
+          "retrieved_at": "2026-12-10T11:52:05+00:00",
+          "note": null,
+          "source_updated": "2026-11-11",
+          "entries": null,
+          "values": {
+            "2011": 11.3951651552399,
+            "2012": 6.21750422069283,
+            "2013": 7.53040640913172,
+            "2014": 6.99163889220848,
+            "2015": 6.19428022984983,
+            "2016": 5.51352572692995,
+            "2017": 5.70207015717238,
+            "2018": 5.54362139486476,
+            "2019": 5.59199639930629,
+            "2020": 5.69107474746211,
+            "2021": 5.54565430773473,
+            "2022": 7.69695437176898,
+            "2023": 9.8835030377921,
+            "2024": 10.4657482763412,
+            "2025": 8.7687628116114
+          },
+          "ok": true,
+          "value": 8.7687628116114,
+          "value_display": {
+            "fr": "8,8",
+            "en": "8.8"
+          }
+        },
+        {
+          "type": "imf",
+          "publisher": "Fonds monétaire international",
+          "publisher_en": "International Monetary Fund",
+          "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO/BGD",
+          "api_url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH/BGD",
+          "retrieved_at": "2026-12-10T11:52:05+00:00",
+          "note": "Les années futures du FMI sont des prévisions : elles sont écartées.",
+          "source_updated": null,
+          "entries": null,
+          "values": {
+            "2011": 8.8,
+            "2012": 8.9,
+            "2013": 6.8,
+            "2014": 7.3,
+            "2015": 6.4,
+            "2016": 5.9,
+            "2017": 5.4,
+            "2018": 5.8,
+            "2019": 5.5,
+            "2020": 5.6,
+            "2021": 5.6,
+            "2022": 6.1,
+            "2023": 9.0,
+            "2024": 9.7,
+            "2025": 10.0
+          },
+          "ok": true,
+          "value": 10.0,
+          "value_display": {
+            "fr": "10,0",
+            "en": "10.0"
+          }
+        }
+      ],
+      "history": {
+        "2011": 11.3951651552399,
+        "2012": 6.21750422069283,
+        "2013": 7.53040640913172,
+        "2014": 6.99163889220848,
+        "2015": 6.19428022984983,
+        "2016": 5.51352572692995,
+        "2017": 5.70207015717238,
+        "2018": 5.54362139486476,
+        "2019": 5.59199639930629,
+        "2020": 5.69107474746211,
+        "2021": 5.54565430773473,
+        "2022": 7.69695437176898,
+        "2023": 9.8835030377921,
+        "2024": 10.4657482763412,
+        "2025": 8.7687628116114
+      },
+      "status": "a_confirmer",
+      "year": "2025",
+      "value": 8.7687628116114,
+      "reason": {
+        "fr": "Les sources ne concordent pas pour 2025 : l'écart dépasse la tolérance.",
+        "en": "Sources disagree for 2025: the gap exceeds the tolerance."
+      },
+      "divergence": true,
+      "values_by_source": {
+        "Banque mondiale": 8.7687628116114,
+        "Fonds monétaire international": 10.0
+      },
+      "display": {
+        "fr": "8,8",
+        "en": "8.8"
+      },
+      "plain": {
+        "fr": {
+          "keywords": [
+            "8,8 % sur un an",
+            "2025",
+            "À confirmer"
+          ],
+          "sentence": "Inflation au Bangladesh : 8,8 % sur un an en 2025, selon Banque mondiale et Fonds monétaire international."
+        },
+        "en": {
+          "keywords": [
+            "8.8 % year on year",
+            "2025",
+            "To be confirmed"
+          ],
+          "sentence": "Inflation in Bangladesh: 8.8 % year on year in 2025, according to World Bank and International Monetary Fund."
+        }
+      },
+      "plain_by": "modèle",
+      "fingerprint": "40cdb9e3219253ad",
+      "updated_at": "2026-12-10T11:52:12+00:00"
+    },
+    {
+      "id": "importations-ue",
+      "kind": "series",
+      "title": {
+        "fr": "Vêtements bangladais importés dans l'UE",
+        "en": "Bangladeshi garments imported into the EU"
+      },
+      "why": {
+        "fr": "La taille du lien entre le Bangladesh et les acheteurs européens : chapitres 61 (maille) et 62 (chaîne et trame) de la nomenclature douanière.",
+        "en": "The size of the link between Bangladesh and European buyers: customs chapters 61 (knitted) and 62 (woven)."
+      },
+      "unit": {
+        "fr": "milliards d'euros par an",
+        "en": "billion euros per year"
+      },
+      "sources": [
+        {
+          "type": "eurostat_comext",
+          "publisher": "Eurostat (Comext)",
+          "publisher_en": "Eurostat (Comext)",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table",
+          "api_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&reporter=EU&partner=BD&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62",
+          "retrieved_at": "2026-12-10T11:52:12+00:00",
+          "note": "Importations de l'UE depuis le Bangladesh, chapitres 61 et 62, en euros. Seules les années complètes sont gardées.",
+          "source_updated": null,
+          "entries": null,
+          "values": {
+            "2011": 15925827254.0,
+            "2012": 17754636320.0,
+            "2013": 19532539156.0,
+            "2014": 22194837006.0,
+            "2015": 27792899839.0,
+            "2016": 30011561264.0,
+            "2017": 30814120139.0,
+            "2018": 32718479946.0,
+            "2019": 35336698843.0,
+            "2020": 25159633210.0,
+            "2021": 28590088758.0,
+            "2022": 43837736025.0,
+            "2023": 34899645347.0,
+            "2024": 36644264351.0,
+            "2025": 38958413454.0
+          },
+          "ok": true,
+          "value": 38958413454.0,
+          "value_display": {
+            "fr": "39,0",
+            "en": "39.0"
+          }
+        },
+        {
+          "type": "manual",
+          "publisher": "Export Promotion Bureau (Bangladesh)",
+          "publisher_en": "Export Promotion Bureau (Bangladesh)",
+          "ok": false,
+          "error": "Aucun relevé manuel saisi pour l'instant (data/manual.json).",
+          "value": null,
+          "value_display": {
+            "fr": "—",
+            "en": "—"
+          }
+        }
+      ],
+      "history": {
+        "2011": 15925827254.0,
+        "2012": 17754636320.0,
+        "2013": 19532539156.0,
+        "2014": 22194837006.0,
+        "2015": 27792899839.0,
+        "2016": 30011561264.0,
+        "2017": 30814120139.0,
+        "2018": 32718479946.0,
+        "2019": 35336698843.0,
+        "2020": 25159633210.0,
+        "2021": 28590088758.0,
+        "2022": 43837736025.0,
+        "2023": 34899645347.0,
+        "2024": 36644264351.0,
+        "2025": 38958413454.0
+      },
+      "status": "a_confirmer",
+      "year": "2025",
+      "value": 38958413454.0,
+      "reason": {
+        "fr": "Une seule source disponible pour l'instant.",
+        "en": "Only one source available so far."
+      },
+      "divergence": null,
+      "values_by_source": {
+        "Eurostat (Comext)": 38958413454.0
+      },
+      "display": {
+        "fr": "39,0",
+        "en": "39.0"
+      },
+      "plain": {
+        "fr": {
+          "keywords": [
+            "39,0 milliards d'euros par an",
+            "2025",
+            "À confirmer"
+          ],
+          "sentence": "Vêtements bangladais importés dans l'UE : 39,0 milliards d'euros par an en 2025, selon Eurostat (Comext)."
+        },
+        "en": {
+          "keywords": [
+            "39.0 billion euros per year",
+            "2025",
+            "To be confirmed"
+          ],
+          "sentence": "Bangladeshi garments imported into the EU: 39.0 billion euros per year in 2025, according to Eurostat (Comext)."
+        }
+      },
+      "plain_by": "modèle",
+      "fingerprint": "70715ac86fb62ab3",
+      "updated_at": "2026-12-10T11:52:23+00:00"
+    },
+    {
+      "id": "acces-ue",
+      "kind": "fact",
+      "title": {
+        "fr": "Accès au marché européen",
+        "en": "Access to the European market"
+      },
+      "why": {
+        "fr": "Tant que le Bangladesh est un pays moins avancé, ses vêtements entrent dans l'UE sans droits de douane. La date de sortie change le coût de chaque pièce.",
+        "en": "As long as Bangladesh is a least developed country, its garments enter the EU duty-free. The exit date changes the cost of every piece."
+      },
+      "unit": {
+        "fr": "date",
+        "en": "date"
+      },
+      "sources": [
+        {
+          "publisher": "Prothom Alo",
+          "url": "https://en.prothomalo.com/bangladesh/addcsizr3s",
+          "published": "2026-10-30",
+          "value": "2029-11-24",
+          "quote": "Instead of 24 November 2026, the country will now graduate in November 2029.",
+          "ok": true,
+          "value_display": {
+            "fr": "24 novembre 2029",
+            "en": "24 November 2029"
+          }
+        },
+        {
+          "publisher": "The Financial Express (Bangladesh)",
+          "url": "https://thefinancialexpress.com.bd/economy/bangladeshs-ldc-graduation-deferred-by-three-years",
+          "published": "2026-10-30",
+          "value": "2029-11-24",
+          "quote": "will now graduate to developing-country status on November 24, 2029",
+          "ok": true,
+          "value_display": {
+            "fr": "24 novembre 2029",
+            "en": "24 November 2029"
+          }
+        },
+        {
+          "publisher": "bdnews24.com",
+          "url": "https://bdnews24.com/economy/qro0l7696k",
+          "published": "2026-10-30",
+          "value": "2029-11-24",
+          "quote": "",
+          "note": "Not re-read on 2026-12-10, listed for reference.",
+          "ok": true,
+          "value_display": {
+            "fr": "24 novembre 2029",
+            "en": "24 November 2029"
+          }
+        }
+      ],
+      "fact": {
+        "id": "sortie-pma",
+        "value": "2029-11-24",
+        "unit": {
+          "fr": "date",
+          "en": "date"
+        },
+        "previous": {
+          "value": "2026-11-24"
+        },
+        "valid_from": "2026-10-30",
+        "claim": {
+          "fr": "Le Bangladesh quittera la catégorie des pays les moins avancés le 24 novembre 2029, et non plus le 24 novembre 2026. Jusque-là, ses vêtements entrent dans l'UE sans droits de douane.",
+          "en": "Bangladesh will leave the least developed country category on 24 November 2029, instead of 24 November 2026. Until then, its garments enter the EU duty-free."
+        },
+        "unknowns": {
+          "fr": "Les règles européennes prévoient une période de transition de trois ans après la sortie, ce qui mènerait à fin 2032. Cette date n'est pas encore confirmée par deux sources et dépend de la révision en cours du système européen de préférences.",
+          "en": "EU rules provide a three-year transition after graduation, which would lead to late 2032. This date is not yet confirmed by two sources and depends on the ongoing revision of the EU preference system."
+        },
+        "keywords": {
+          "fr": [
+            "24 novembre 2029",
+            "0 % de droits",
+            "report de 3 ans"
+          ],
+          "en": [
+            "24 November 2029",
+            "0% duties",
+            "3-year deferral"
+          ]
+        },
+        "sources": [
+          {
+            "publisher": "Prothom Alo",
+            "url": "https://en.prothomalo.com/bangladesh/addcsizr3s",
+            "published": "2026-10-30",
+            "value": "2029-11-24",
+            "quote": "Instead of 24 November 2026, the country will now graduate in November 2029."
+          },
+          {
+            "publisher": "The Financial Express (Bangladesh)",
+            "url": "https://thefinancialexpress.com.bd/economy/bangladeshs-ldc-graduation-deferred-by-three-years",
+            "published": "2026-10-30",
+            "value": "2029-11-24",
+            "quote": "will now graduate to developing-country status on November 24, 2029"
+          },
+          {
+            "publisher": "bdnews24.com",
+            "url": "https://bdnews24.com/economy/qro0l7696k",
+            "published": "2026-10-30",
+            "value": "2029-11-24",
+            "quote": "",
+            "note": "Not re-read on 2026-12-10, listed for reference."
+          }
+        ],
+        "checked_on": "2026-12-10"
+      },
+      "unknowns": {
+        "fr": "Les règles européennes prévoient une période de transition de trois ans après la sortie, ce qui mènerait à fin 2032. Cette date n'est pas encore confirmée par deux sources et dépend de la révision en cours du système européen de préférences.",
+        "en": "EU rules provide a three-year transition after graduation, which would lead to late 2032. This date is not yet confirmed by two sources and depends on the ongoing revision of the EU preference system."
+      },
+      "checked_on": "2026-12-10",
+      "status": "recoupe",
+      "year": "2026",
+      "value": "2029-11-24",
+      "reason": {
+        "fr": "3 sources indépendantes donnent cette valeur.",
+        "en": "3 independent sources give this value."
+      },
+      "divergence": null,
+      "values_by_source": {
+        "Prothom Alo": "2029-11-24",
+        "The Financial Express (Bangladesh)": "2029-11-24",
+        "bdnews24.com": "2029-11-24"
+      },
+      "display": {
+        "fr": "24 novembre 2029",
+        "en": "24 November 2029"
+      },
+      "plain": {
+        "fr": {
+          "keywords": [
+            "24 novembre 2029",
+            "0 % de droits",
+            "report de 3 ans"
+          ],
+          "sentence": "Le Bangladesh quittera la catégorie des pays les moins avancés le 24 novembre 2029, et non plus le 24 novembre 2026. Jusque-là, ses vêtements entrent dans l'UE sans droits de douane."
+        },
+        "en": {
+          "keywords": [
+            "24 November 2029",
+            "0% duties",
+            "3-year deferral"
+          ],
+          "sentence": "Bangladesh will leave the least developed country category on 24 November 2029, instead of 24 November 2026. Until then, its garments enter the EU duty-free."
+        }
+      },
+      "plain_by": "modèle",
+      "fingerprint": "e3cda0e245eb11a1",
+      "updated_at": "2026-12-10T11:52:30+00:00"
+    },
+    {
+      "id": "usines",
+      "kind": "series",
+      "title": {
+        "fr": "Usines de confection recensées",
+        "en": "Garment facilities listed"
+      },
+      "why": {
+        "fr": "Le nombre de sites textiles publiquement identifiés au Bangladesh, avec leur adresse : la base de toute traçabilité.",
+        "en": "The number of publicly identified textile sites in Bangladesh, with their address: the basis of any traceability."
+      },
+      "unit": {
+        "fr": "sites",
+        "en": "sites"
+      },
+      "sources": [
+        {
+          "type": "oshub",
+          "publisher": "Open Supply Hub",
+          "publisher_en": "Open Supply Hub",
+          "ok": false,
+          "error": "Clé Open Supply Hub absente (secret OSHUB_API_TOKEN) : accès à demander.",
+          "value": null,
+          "value_display": {
+            "fr": "—",
+            "en": "—"
+          }
+        }
+      ],
+      "history": {},
+      "status": "en_attente",
+      "year": null,
+      "value": null,
+      "reason": {
+        "fr": "Aucune source n'a encore pu être lue.",
+        "en": "No source could be read yet."
+      },
+      "divergence": null,
+      "values_by_source": null,
+      "display": {
+        "fr": "—",
+        "en": "—"
+      },
+      "plain": {
+        "fr": {
+          "keywords": [
+            "En attente"
+          ],
+          "sentence": "Donnée en cours de collecte."
+        },
+        "en": {
+          "keywords": [
+            "Pending"
+          ],
+          "sentence": "Data being collected."
+        }
+      },
+      "plain_by": "modèle",
+      "fingerprint": "fe3b6b72a47c4c43",
+      "updated_at": "2026-12-10T11:52:37+00:00"
+    }
+  ]
+}
