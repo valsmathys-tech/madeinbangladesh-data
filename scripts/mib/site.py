@@ -48,7 +48,7 @@ def qx(t: str) -> str:
         m = re.match(r"^(.*[»\"”])\s*(.*)$", t, re.S)
         q, who = (m.group(1), m.group(2)) if m else (t, "")
         return E(q) + (f'<span class="qwho">{E(who)}</span>' if who else "")
-    return f"<q>{E(t)}</q>"
+    return E(t)
 
 
 def kv(val) -> str:
