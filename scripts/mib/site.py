@@ -164,6 +164,7 @@ html.en .band q,html.en .pull q{quotes:"“" "”"}
 .ahead h1{font:400 clamp(52px,8vw,132px)/.9 var(--display);margin:22px 0 28px;letter-spacing:-.02em;max-width:1200px}
 .ahead .chapo{font:400 clamp(20px,2vw,27px)/1.38 var(--sans);max-width:900px;margin:0 0 28px}
 .byline{display:flex;gap:18px;flex-wrap:wrap;font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:600px){.ahead h1{font-size:10.5vw;hyphens:auto;overflow-wrap:break-word}.lead h3,.sechead h2{hyphens:auto;overflow-wrap:break-word}}
 .abody{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:72px;padding:48px 0 20px}
 @media(max-width:1000px){.abody{grid-template-columns:1fr;gap:30px}}
 .text{max-width:690px;font-size:19px;line-height:1.62}
