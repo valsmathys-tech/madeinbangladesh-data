@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:11:37+00:00",
+  "generated_at": "2026-12-10T14:19:38+00:00",
   "ai": "anthropic:claude-haiku-5-5",
   "indicators": [
     {
@@ -184,7 +184,7 @@
           "publisher_en": "World Bank",
           "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BD",
           "api_url": "https://api.worldbank.org/v2/country/BGD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=80",
-          "retrieved_at": "2026-12-10T14:11:35+00:00",
+          "retrieved_at": "2026-12-10T14:19:36+00:00",
           "note": null,
           "source_updated": "2026-11-11",
           "entries": null,
@@ -218,7 +218,7 @@
           "publisher_en": "International Monetary Fund",
           "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO/BGD",
           "api_url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH/BGD",
-          "retrieved_at": "2026-12-10T14:11:35+00:00",
+          "retrieved_at": "2026-12-10T14:19:36+00:00",
           "note": "Les années futures du FMI sont des prévisions : elles sont écartées.",
           "source_updated": null,
           "entries": null,
@@ -328,7 +328,7 @@
           "publisher_en": "Eurostat (Comext)",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table",
           "api_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&reporter=EU&partner=BD&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62",
-          "retrieved_at": "2026-12-10T14:11:36+00:00",
+          "retrieved_at": "2026-12-10T14:19:37+00:00",
           "note": "Importations de l'UE depuis le Bangladesh, chapitres 61 et 62, en euros. Seules les années complètes sont gardées.",
           "source_updated": null,
           "entries": null,
