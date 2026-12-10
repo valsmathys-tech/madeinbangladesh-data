@@ -64,6 +64,8 @@ def parse_feed(xml_bytes: bytes, outlet: str, aggregator: bool = False) -> list[
             s = it.find("source")
             if s is not None and (s.text or "").strip():
                 src_outlet = s.text.strip()
+                if src_outlet.startswith("http"):  # certains médias n'ont que leur adresse comme nom
+                    src_outlet = re.sub(r"^https?://(www\.)?|/.*$", "", src_outlet)
             title = re.sub(r"\s+-\s+" + re.escape(src_outlet) + r"$", "", title)
         title = title.strip(" |–-")
         if not title:
