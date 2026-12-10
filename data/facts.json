@@ -1,0 +1,49 @@
+{
+  "_comment": "Faits relevés à la main. Chaque source est un média ou une institution distincte. Le statut est recalculé par le robot (scripts/mib/crosscheck.py) : jamais saisi à la main.",
+  "facts": [
+    {
+      "id": "salaire-minimum-confection",
+      "value": 17000,
+      "unit": {"fr": "takas par mois (grade 4, le plus bas)", "en": "taka per month (grade 4, the lowest)"},
+      "previous": {"value": 12500, "since": "2023-12-01"},
+      "valid_from": "2026-12-01",
+      "claim": {
+        "fr": "Le salaire minimum de la confection passe de 12 500 à 17 000 takas par mois, soit +36 %. Il s'applique à partir de décembre 2026, payé pour la première fois en janvier 2027.",
+        "en": "The garment minimum wage rises from 12,500 to 17,000 taka per month, a 36% increase. It applies from December 2026 and is first paid in January 2027."
+      },
+      "unknowns": {
+        "fr": "La publication au journal officiel n'a pas été retrouvée à ce jour. Un média international annonce 17 500 takas : le chiffre de 17 000 est retenu car deux sources le donnent et il correspond à la hausse de 36 % annoncée.",
+        "en": "Publication in the official gazette has not been found to date. One international outlet reports 17,500 taka: 17,000 is kept because two sources give it and it matches the announced 36% rise."
+      },
+      "keywords": {"fr": ["17 000 takas", "+36 %", "décembre 2026", "grade 4"], "en": ["17,000 taka", "+36%", "December 2026", "grade 4"]},
+      "sources": [
+        {"publisher": "The Financial Express (Bangladesh)", "url": "https://thefinancialexpress.com.bd/trade/minister-defends-tk-17000-minimum-wage-for-rmg-workers", "published": "2026-11-25", "value": 17000, "quote": "Tk 17,000 for Grade-4 workers"},
+        {"publisher": "Asia News Network", "url": "https://asianews.network/?p=317076", "published": "2026-11-25", "value": 17000, "quote": "the minimum monthly wage for workers in grade four has been fixed at Tk 17,000"},
+        {"publisher": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/11/25/bangladesh-garment-workers-win-36-pay-rise-after-weeks-of-protest", "published": "2026-11-25", "value": 17500, "quote": "17,500 taka ($136) per month, up from 12,500 taka", "note": "Effective date: “The wage hike will take effect in December, with workers receiving the new salaries in January.”"}
+      ],
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "sortie-pma",
+      "value": "2029-11-24",
+      "unit": {"fr": "date", "en": "date"},
+      "previous": {"value": "2026-11-24"},
+      "valid_from": "2026-10-30",
+      "claim": {
+        "fr": "Le Bangladesh quittera la catégorie des pays les moins avancés le 24 novembre 2029, et non plus le 24 novembre 2026. Jusque-là, ses vêtements entrent dans l'UE sans droits de douane.",
+        "en": "Bangladesh will leave the least developed country category on 24 November 2029, instead of 24 November 2026. Until then, its garments enter the EU duty-free."
+      },
+      "unknowns": {
+        "fr": "Les règles européennes prévoient une période de transition de trois ans après la sortie, ce qui mènerait à fin 2032. Cette date n'est pas encore confirmée par deux sources et dépend de la révision en cours du système européen de préférences.",
+        "en": "EU rules provide a three-year transition after graduation, which would lead to late 2032. This date is not yet confirmed by two sources and depends on the ongoing revision of the EU preference system."
+      },
+      "keywords": {"fr": ["24 novembre 2029", "0 % de droits", "report de 3 ans"], "en": ["24 November 2029", "0% duties", "3-year deferral"]},
+      "sources": [
+        {"publisher": "Prothom Alo", "url": "https://en.prothomalo.com/bangladesh/addcsizr3s", "published": "2026-10-30", "value": "2029-11-24", "quote": "Instead of 24 November 2026, the country will now graduate in November 2029."},
+        {"publisher": "The Financial Express (Bangladesh)", "url": "https://thefinancialexpress.com.bd/economy/bangladeshs-ldc-graduation-deferred-by-three-years", "published": "2026-10-30", "value": "2029-11-24", "quote": "will now graduate to developing-country status on November 24, 2029"},
+        {"publisher": "bdnews24.com", "url": "https://bdnews24.com/economy/qro0l7696k", "published": "2026-10-30", "value": "2029-11-24", "quote": "", "note": "Not re-read on 2026-12-10, listed for reference."}
+      ],
+      "checked_on": "2026-12-10"
+    }
+  ]
+}

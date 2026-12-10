@@ -1,0 +1,16 @@
+{
+  "min_independent_sources": 2,
+  "status": {
+    "recoupe": {"fr": "Recoupé", "en": "Cross-checked", "help_fr": "Au moins deux sources indépendantes donnent la même valeur.", "help_en": "At least two independent sources give the same value."},
+    "a_confirmer": {"fr": "À confirmer", "en": "To be confirmed", "help_fr": "Une seule source, ou des sources qui ne concordent pas.", "help_en": "A single source, or sources that disagree."},
+    "en_attente": {"fr": "En attente", "en": "Pending", "help_fr": "La donnée n'est pas encore collectée.", "help_en": "The data has not been collected yet."}
+  },
+  "avoid_names": ["BGMEA", "BUFT"],
+  "avoid_names_hint_fr": "l'association des fabricants et exportateurs de vêtements",
+  "avoid_names_hint_en": "the garment manufacturers and exporters association",
+  "forbidden_words_fr": ["label", "score", "note éthique", "certifié éthique", "100 % éthique", "durable", "écoresponsable", "scandale", "honte", "esclave"],
+  "forbidden_words_en": ["label", "score", "ethical rating", "certified ethical", "100% ethical", "sustainable", "eco-friendly", "scandal", "shame", "slave"],
+  "style_fr": "Factuel, précis, sobre. Phrases courtes. On montre sans juger. Chaque chiffre est daté. On dit ce qu'on ne sait pas. Jamais condescendant : le lecteur est intelligent, il manque seulement de contexte.",
+  "style_en": "Factual, precise, sober. Short sentences. Show, don't judge. Every figure is dated. Say what we don't know. Never condescending: the reader is smart and only lacks context.",
+  "anomaly_relative_change": 0.25
+}

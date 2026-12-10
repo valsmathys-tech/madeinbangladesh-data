@@ -1,0 +1,16 @@
+{
+  "id": "MIB-001",
+  "status": "en_preparation",
+  "product": {"fr": "T-shirt jersey 220 g", "en": "220 gsm jersey t-shirt"},
+  "quantity": null,
+  "workshop": {"name": null, "city": null, "oshub_id": null, "proof": "declare"},
+  "dates": {"order": null, "production_end": null, "delivery": null},
+  "lead_time_days": null,
+  "defect_rate": null,
+  "unit_cost_eur": null,
+  "people": [
+    {"field": {"fr": "Salaire le plus bas pratiqué", "en": "Lowest wage paid"}, "value": null, "proof": "declare", "source": null}
+  ],
+  "photos": [],
+  "confirmations": []
+}

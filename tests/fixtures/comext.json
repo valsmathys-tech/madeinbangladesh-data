@@ -1,0 +1,3 @@
+{"version":"2.0","class":"dataset","id":["freq","reporter","partner","product","flow","indicators","time"],"size":[1,1,1,2,1,1,3],
+"dimension":{"time":{"category":{"index":{"2023":0,"2024":1,"2025":2}}}},
+"value":{"0":11000000000,"1":10500000000,"2":5000000000,"3":8000000000,"4":7900000000,"5":4000000000}}

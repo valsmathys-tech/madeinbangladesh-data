@@ -1,0 +1,83 @@
+name: Veille quotidienne
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # 6 h à Paris en hiver, 7 h en été
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Relever, croiser, rédiger
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OSHUB_API_TOKEN: ${{ secrets.OSHUB_API_TOKEN }}
+        run: python scripts/run.py daily
+
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Chiffres publiés directement, brief envoyé en relecture
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+        run: |
+          set -e
+          DAY=$(date -u +%F)
+          git config user.name "Made in Bangladesh (robot)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # 1. Les chiffres, l'historique et le journal partent directement : ils sont tracés et recoupés.
+          git add data/indicators.json data/history data/logs
+          if ! git diff --cached --quiet; then
+            git commit -m "Chiffres du $DAY"
+            git push origin HEAD:main
+          fi
+
+          # 2. Le brief.
+          if [ "$AUTO_PUBLISH" = "true" ]; then
+            git add data/briefs
+            git diff --cached --quiet || { git commit -m "Brief du $DAY (publication automatique)"; git push origin HEAD:main; }
+          elif [ -f "data/briefs/$DAY.json" ]; then
+            BR="brief/$DAY"
+            git checkout -b "$BR"
+            git add "data/briefs/$DAY.json"
+            git commit -m "Brief du $DAY"
+            git push -f origin "$BR"
+            if ! gh pr list --head "$BR" --state open --json number -q '.[0].number' | grep -q .; then
+              gh pr create --base main --head "$BR" --title "Brief du $DAY à relire" --body-file _report.md \
+                --assignee "${{ github.repository_owner }}" || gh pr create --base main --head "$BR" --title "Brief du $DAY à relire" --body-file _report.md
+            fi
+            git checkout -
+          fi
+
+          # 3. Les briefs non relus depuis plusieurs jours sont fermés sans être publiés.
+          STALE=$(python -c "import json;print(json.load(open('config/site.json'))['stale_pr_days'])")
+          LIMIT=$(date -u -d "-$STALE days" +%F)
+          gh pr list --state open --json number,headRefName -q '.[] | select(.headRefName|startswith("brief/")) | "\(.number) \(.headRefName)"' |
+          while read N REF; do
+            D=${REF#brief/}
+            if [[ "$D" < "$LIMIT" ]]; then gh pr close "$N" --delete-branch --comment "Non relu à temps : ce brief n'est pas publié."; fi
+          done
+
+          # 4. Mise en ligne du site.
+          gh workflow run publish.yml --ref main

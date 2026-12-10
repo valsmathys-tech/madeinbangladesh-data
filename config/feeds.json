@@ -1,0 +1,17 @@
+{
+  "max_age_hours": 36,
+  "feeds": [
+    {"outlet": "The Daily Star", "url": "https://www.thedailystar.net/business/rss.xml"},
+    {"outlet": "The Business Standard", "url": "https://www.tbsnews.net/economy/rmg/rss.xml"},
+    {"outlet": "The Business Standard", "url": "https://www.tbsnews.net/rss.xml"},
+    {"outlet": "Dhaka Tribune", "url": "https://www.dhakatribune.com/feed/business"},
+    {"outlet": "The Financial Express", "url": "https://thefinancialexpress.com.bd/feed"},
+    {"outlet": "New Age", "url": "https://www.newagebd.net/rss/business"},
+    {"outlet": "Prothom Alo English", "url": "https://en.prothomalo.com/feed"},
+    {"outlet": "bdnews24.com", "url": "https://bdnews24.com/feed"},
+    {"outlet": "Google News", "url": "https://news.google.com/rss/search?q=Bangladesh+garment+OR+RMG+OR+apparel+when:2d&hl=en&gl=US&ceid=US:en", "aggregator": true},
+    {"outlet": "Google News", "url": "https://news.google.com/rss/search?q=Bangladesh+textile+workers+OR+wage+OR+factory+when:2d&hl=en&gl=US&ceid=US:en", "aggregator": true}
+  ],
+  "keywords": ["garment", "rmg", "apparel", "textile", "knitwear", "woven", "clothing", "fashion", "factory", "factories", "worker", "workers", "wage", "wages", "epz", "export", "exports", "eu", "gsp", "eba", "ldc", "tariff", "denim", "cotton", "spinning", "fabric", "buyer", "buyers", "brand", "brands", "accord", "rsc", "labour", "labor", "union", "strike", "unrest"],
+  "min_keyword_hits": 2
+}

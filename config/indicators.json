@@ -1,0 +1,55 @@
+[
+  {
+    "id": "salaire-minimum",
+    "kind": "fact",
+    "fact": "salaire-minimum-confection",
+    "title": {"fr": "Salaire minimum de la confection", "en": "Garment minimum wage"},
+    "why": {"fr": "Le plancher légal payé aux ouvrières et ouvriers du vêtement. C'est le point de départ de toute discussion sur les conditions de travail.", "en": "The legal floor paid to garment workers. It is the starting point of any discussion of working conditions."}
+  },
+  {
+    "id": "inflation",
+    "kind": "series",
+    "title": {"fr": "Inflation au Bangladesh", "en": "Inflation in Bangladesh"},
+    "unit": {"fr": "% sur un an", "en": "% year on year"},
+    "decimals": 1,
+    "why": {"fr": "Elle dit ce que vaut réellement un salaire : quand les prix montent plus vite que la paie, le pouvoir d'achat baisse.", "en": "It shows what a wage is really worth: when prices rise faster than pay, purchasing power falls."},
+    "tolerance_abs": 0.5,
+    "sources": [
+      {"type": "worldbank", "indicator": "FP.CPI.TOTL.ZG", "publisher": "Banque mondiale", "publisher_en": "World Bank"},
+      {"type": "imf", "indicator": "PCPIPCH", "publisher": "Fonds monétaire international", "publisher_en": "International Monetary Fund"}
+    ]
+  },
+  {
+    "id": "importations-ue",
+    "kind": "series",
+    "title": {"fr": "Vêtements bangladais importés dans l'UE", "en": "Bangladeshi garments imported into the EU"},
+    "unit": {"fr": "milliards d'euros par an", "en": "billion euros per year"},
+    "scale": 1e-9,
+    "decimals": 1,
+    "why": {"fr": "La taille du lien entre le Bangladesh et les acheteurs européens : chapitres 61 (maille) et 62 (chaîne et trame) de la nomenclature douanière.", "en": "The size of the link between Bangladesh and European buyers: customs chapters 61 (knitted) and 62 (woven)."},
+    "tolerance_rel": 0.15,
+    "sources": [
+      {"type": "eurostat_comext", "products": ["61", "62"], "publisher": "Eurostat (Comext)", "publisher_en": "Eurostat (Comext)"},
+      {"type": "manual", "key": "importations-ue", "publisher": "Export Promotion Bureau (Bangladesh)", "publisher_en": "Export Promotion Bureau (Bangladesh)"}
+    ]
+  },
+  {
+    "id": "acces-ue",
+    "kind": "fact",
+    "fact": "sortie-pma",
+    "title": {"fr": "Accès au marché européen", "en": "Access to the European market"},
+    "why": {"fr": "Tant que le Bangladesh est un pays moins avancé, ses vêtements entrent dans l'UE sans droits de douane. La date de sortie change le coût de chaque pièce.", "en": "As long as Bangladesh is a least developed country, its garments enter the EU duty-free. The exit date changes the cost of every piece."}
+  },
+  {
+    "id": "usines",
+    "kind": "series",
+    "title": {"fr": "Usines de confection recensées", "en": "Garment facilities listed"},
+    "unit": {"fr": "sites", "en": "sites"},
+    "decimals": 0,
+    "why": {"fr": "Le nombre de sites textiles publiquement identifiés au Bangladesh, avec leur adresse : la base de toute traçabilité.", "en": "The number of publicly identified textile sites in Bangladesh, with their address: the basis of any traceability."},
+    "tolerance_rel": 0.1,
+    "sources": [
+      {"type": "oshub", "publisher": "Open Supply Hub", "publisher_en": "Open Supply Hub", "secret": "OSHUB_API_TOKEN"}
+    ]
+  }
+]
