@@ -147,7 +147,7 @@ def run() -> dict:
 
         if is_anomaly(old, rec, rules["anomaly_relative_change"]):
             rec["anomaly"] = True
-            report["anomalies"].append(f"{ind['title']['fr']} : {old.get('value')} → {rec['value']} pour {rec['year']}")
+            report["anomalies"].append(f"{ind['title']['fr']} : {fmt_number(old.get('value'))} → {fmt_number(rec['value'])} pour {rec['year']} (valeurs brutes de la source)")
         if not old or (old.get("value"), old.get("year"), old.get("status")) != (rec["value"], rec["year"], rec["status"]):
             unit_fr = (rec.get("unit") or {}).get("fr", "") if ind["kind"] == "series" else ""
             report["changes"].append(f"{ind['title']['fr']} : {rec['display']['fr']} {unit_fr} ({rec['year'] or 'pas encore de valeur'}), {rules['status'][rec['status']]['fr'].lower()}".replace("  ", " "))

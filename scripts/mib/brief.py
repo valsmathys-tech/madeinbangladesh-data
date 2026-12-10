@@ -43,7 +43,11 @@ def parse_feed(xml_bytes: bytes, outlet: str, aggregator: bool = False) -> list[
         # Flux mal formés (esperluettes nues, entités HTML) : on les répare avant de relire.
         txt = xml_bytes.decode("utf-8", "replace")
         txt = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;", txt)
-        root = ET.fromstring(txt.encode("utf-8"))
+        txt = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", txt)
+        try:
+            root = ET.fromstring(txt.encode("utf-8"))
+        except ET.ParseError:
+            return _parse_feed_loose(txt, outlet, aggregator)
     ns = {"atom": "http://www.w3.org/2005/Atom"}
     items = root.findall(".//item") or root.findall(".//atom:entry", ns)
     out = []
@@ -61,12 +65,32 @@ def parse_feed(xml_bytes: bytes, outlet: str, aggregator: bool = False) -> list[
             if s is not None and (s.text or "").strip():
                 src_outlet = s.text.strip()
             title = re.sub(r"\s+-\s+" + re.escape(src_outlet) + r"$", "", title)
+        title = title.strip(" |–-")
         if not title:
             continue
         if aggregator or desc.lower().startswith(title.lower()[:40]):
             desc = ""  # le résumé des agrégateurs ne fait que répéter le titre
         out.append({"outlet": src_outlet, "title": title, "url": link, "summary": desc[:600],
                     "published": _parse_date(pub), "via": outlet if aggregator else None})
+    return out
+
+
+def _parse_feed_loose(txt: str, outlet: str, aggregator: bool) -> list[dict]:
+    """Dernier recours pour un flux cassé : on lit chaque article séparément, on ignore ceux qui sont illisibles."""
+    def tag(block, name):
+        m = re.search(rf"<{name}\b[^>]*>(.*?)</{name}>", block, re.S)
+        if not m:
+            return ""
+        v = re.sub(r"^\s*<!\[CDATA\[(.*)\]\]>\s*$", r"\1", m.group(1), flags=re.S)
+        return html.unescape(re.sub(r"<[^>]+>", " ", v))
+    out = []
+    for block in re.findall(r"<item\b.*?</item>", txt, re.S):
+        title = _clean(tag(block, "title")).strip(" |–-")
+        if not title:
+            continue
+        desc = "" if aggregator else _clean(tag(block, "description"))[:600]
+        out.append({"outlet": outlet, "title": title, "url": tag(block, "link").strip(), "summary": desc,
+                    "published": _parse_date(tag(block, "pubDate").strip()), "via": None})
     return out
 
 
