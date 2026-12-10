@@ -126,17 +126,23 @@ def parse_jsonstat_by_year(payload) -> dict:
         t = (int(k) // stride) % sizes[tpos]
         label = inv[t]
         per_period[label] = per_period.get(label, 0.0) + float(v)
-    years: dict[str, float] = {}
+    annual: dict[str, float] = {}
+    monthly: dict[str, float] = {}
     months: dict[str, set] = {}
     for label, v in per_period.items():
         m = _MONTH.match(label.replace(" ", ""))
         if not m:
             continue
         y, mo = m.group(1), m.group(2)
-        years[y] = years.get(y, 0.0) + v
         if mo:
+            monthly[y] = monthly.get(y, 0.0) + v
             months.setdefault(y, set()).add(mo)
-    return {y: v for y, v in years.items() if y not in months or len(months[y]) == 12}
+        else:
+            annual[y] = annual.get(y, 0.0) + v
+    # Une année publiée en total annuel ET en mois ne doit pas être comptée deux fois : le total annuel prime.
+    out = {y: v for y, v in monthly.items() if len(months[y]) == 12}
+    out.update(annual)
+    return out
 
 
 # ---------------------------------------------------------------- Open Supply Hub

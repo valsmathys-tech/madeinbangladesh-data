@@ -104,6 +104,7 @@ def run() -> dict:
                     "fr": _display(ind, s.get("value"), "fr"), "en": _display(ind, s.get("value"), "en")}})
             rec["checked_on"] = fact.get("checked_on")
         else:
+            rec["unknowns"] = ind.get("unknowns")
             results = []
             for src in ind["sources"]:
                 entry = {"type": src["type"], "publisher": src["publisher"], "publisher_en": src.get("publisher_en")}

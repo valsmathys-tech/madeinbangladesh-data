@@ -25,7 +25,7 @@ def write(rc: dict, rb: dict) -> str:
             L.append(f"*EN : {it['en']['title']} — {it['en']['summary']}*")
             L.append("Sources : " + " · ".join(f"[{s['outlet']}]({s['url']})" for s in it["sources"]))
             if it.get("untranslated"):
-                L.append("> Traduction en attente : la clé d'IA n'est pas configurée.")
+                L.append("> Traduction en attente : l'IA n'a pas répondu. Le texte anglais est celui de la source.")
             L.append("")
     else:
         L.append("_Aucun sujet recoupé aujourd'hui : rien ne sera publié dans le brief._")

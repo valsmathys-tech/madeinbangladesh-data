@@ -13,7 +13,13 @@ from .common import DATA, FetchError, config, fetch, log_event, now, save, today
 
 STOP = set("""a an the and or of to in on for at by with from as is are was were be been has have had it its this that
 these those will would could should may might not no new says said say after over amid into about than more most up out
-bangladesh bangladeshi dhaka govt government country year years per cent percent tk taka us""".split())
+bangladesh bangladeshi dhaka govt government country year years per cent percent tk taka""".split())
+
+# Variantes ramenées à un même mot, pour reconnaître le même sujet sous deux titres différents.
+NORMALIZE = {"apparel": "garment", "apparels": "garment", "rmg": "garment", "garments": "garment", "clothing": "garment",
+             "readymade": "garment", "exports": "export", "exporters": "export", "exported": "export", "imports": "import",
+             "workers": "worker", "factories": "factory", "wages": "wage", "salaries": "wage", "salary": "wage",
+             "pc": "percent", "u.s.": "us", "usa": "us", "europe": "eu", "european": "eu", "union": "eu"}
 
 
 # ------------------------------------------------------------------ lecture des flux
@@ -31,7 +37,13 @@ def _clean(s: str) -> str:
 
 
 def parse_feed(xml_bytes: bytes, outlet: str, aggregator: bool = False) -> list[dict]:
-    root = ET.fromstring(xml_bytes)
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError:
+        # Flux mal formés (esperluettes nues, entités HTML) : on les répare avant de relire.
+        txt = xml_bytes.decode("utf-8", "replace")
+        txt = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;", txt)
+        root = ET.fromstring(txt.encode("utf-8"))
     ns = {"atom": "http://www.w3.org/2005/Atom"}
     items = root.findall(".//item") or root.findall(".//atom:entry", ns)
     out = []
@@ -49,6 +61,10 @@ def parse_feed(xml_bytes: bytes, outlet: str, aggregator: bool = False) -> list[
             if s is not None and (s.text or "").strip():
                 src_outlet = s.text.strip()
             title = re.sub(r"\s+-\s+" + re.escape(src_outlet) + r"$", "", title)
+        if not title:
+            continue
+        if aggregator or desc.lower().startswith(title.lower()[:40]):
+            desc = ""  # le résumé des agrégateurs ne fait que répéter le titre
         out.append({"outlet": src_outlet, "title": title, "url": link, "summary": desc[:600],
                     "published": _parse_date(pub), "via": outlet if aggregator else None})
     return out
@@ -100,7 +116,12 @@ def read_feeds(conf: dict) -> tuple[list[dict], list[str]]:
 # ------------------------------------------------------------------ pertinence et regroupement
 def tokens(s: str) -> set[str]:
     words = re.findall(r"[a-z0-9]+", (s or "").lower())
-    return {w for w in words if (len(w) > 2 or w.isdigit()) and w not in STOP}
+    out = set()
+    for w in words:
+        w = NORMALIZE.get(w, w)
+        if (len(w) > 2 or w.isdigit() or w in ("us", "eu")) and w not in STOP:
+            out.add(w)
+    return out
 
 
 def relevant(it: dict, conf: dict) -> bool:
@@ -112,7 +133,11 @@ def similarity(a: dict, b: dict) -> float:
     ta, tb = tokens(a["title"]), tokens(b["title"])
     if not ta or not tb:
         return 0.0
+    shared = len(ta & tb)
     j = len(ta & tb) / len(ta | tb)
+    # Deux titres courts qui partagent l'essentiel de leurs mots parlent du même sujet.
+    if shared >= 3 and shared / min(len(ta), len(tb)) >= 0.5:
+        j = max(j, 0.3)
     # bonus si les résumés partagent des nombres (même montant, même date)
     na = set(re.findall(r"\d[\d,.]*", a["title"] + " " + a["summary"]))
     nb = set(re.findall(r"\d[\d,.]*", b["title"] + " " + b["summary"]))
@@ -141,7 +166,28 @@ def cluster(items: list[dict], threshold: float = 0.28) -> list[list[dict]]:
 
 
 def outlets(group: list[dict]) -> set[str]:
-    return {g["outlet"].strip().lower() for g in group}
+    """Médias indépendants d'un groupe. Un même titre repris mot pour mot par plusieurs sites est une reprise
+    (agence, syndication) : il ne compte que pour une source."""
+    seen_titles, out = [], set()
+    for g in sorted(group, key=lambda x: x["outlet"].lower()):
+        t = tokens(g["title"])
+        if any(t and len(t & s) / len(t | s) >= 0.85 for s in seen_titles):
+            continue
+        seen_titles.append(t)
+        out.add(g["outlet"].strip().lower())
+    return out
+
+
+def independent(group: list[dict]) -> list[dict]:
+    """Une entrée par média indépendant (les reprises mot pour mot sont écartées)."""
+    keep = outlets(group)
+    seen, out = set(), []
+    for g in sorted(group, key=lambda x: x["outlet"].lower()):
+        k = g["outlet"].strip().lower()
+        if k in keep and k not in seen:
+            seen.add(k)
+            out.append(g)
+    return out
 
 
 # ------------------------------------------------------------------ rédaction
@@ -189,7 +235,7 @@ def fallback_item(group: list[dict]) -> dict:
     """Sans IA : le titre du premier article, sans traduction, signalé comme tel."""
     first = group[0]
     return {
-        "fr": {"title": first["title"], "summary": "Résumé et traduction en attente : la clé d'IA n'est pas configurée.", "keywords": []},
+        "fr": {"title": first["title"], "summary": "Résumé et traduction en attente : l'IA n'a pas répondu (voir le journal du jour).", "keywords": []},
         "en": {"title": first["title"], "summary": first["summary"][:280], "keywords": []},
         "untranslated": True,
     }
@@ -211,10 +257,7 @@ def run() -> dict:
         if len(confirmed) >= site["max_brief_items"]:
             break
         # une source par média, deux à quatre sources par sujet
-        per_outlet = {}
-        for x in g:
-            per_outlet.setdefault(x["outlet"].lower(), x)
-        group = list(per_outlet.values())[:4]
+        group = independent(g)[:4]
         text = write_item(group) if ai.provider() else fallback_item(group)
         if text is None:
             text = fallback_item(group)

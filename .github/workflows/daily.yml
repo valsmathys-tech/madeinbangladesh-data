@@ -59,15 +59,22 @@ jobs:
             git diff --cached --quiet || { git commit -m "Brief du $DAY (publication automatique)"; git push origin HEAD:main; }
           elif [ -f "data/briefs/$DAY.json" ]; then
             BR="brief/$DAY"
-            git checkout -b "$BR"
-            git add "data/briefs/$DAY.json"
-            git commit -m "Brief du $DAY"
-            git push -f origin "$BR"
+            REPO="${{ github.repository }}"
+            # La branche du brief est créée par l'API GitHub (plus fiable qu'un push depuis un clone partiel).
+            BASE=$(git rev-parse HEAD)
+            gh api "repos/$REPO/git/refs" -f ref="refs/heads/$BR" -f sha="$BASE" >/dev/null 2>&1 \
+              || gh api -X PATCH "repos/$REPO/git/refs/heads/$BR" -f sha="$BASE" -F force=true >/dev/null
+            OLD=$(gh api "repos/$REPO/contents/data/briefs/$DAY.json?ref=$BR" -q .sha 2>/dev/null || true)
+            ARGS=(-f message="Brief du $DAY" -f branch="$BR" -f content="$(base64 -w0 "data/briefs/$DAY.json")")
+            [ -n "$OLD" ] && ARGS+=(-f sha="$OLD")
+            gh api -X PUT "repos/$REPO/contents/data/briefs/$DAY.json" "${ARGS[@]}" >/dev/null
             if ! gh pr list --head "$BR" --state open --json number -q '.[0].number' | grep -q .; then
               gh pr create --base main --head "$BR" --title "Brief du $DAY à relire" --body-file _report.md \
                 --assignee "${{ github.repository_owner }}" || gh pr create --base main --head "$BR" --title "Brief du $DAY à relire" --body-file _report.md
+            else
+              N=$(gh pr list --head "$BR" --state open --json number -q '.[0].number')
+              gh pr edit "$N" --body-file _report.md
             fi
-            git checkout -
           fi
 
           # 3. Les briefs non relus depuis plusieurs jours sont fermés sans être publiés.
