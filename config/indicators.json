@@ -102,35 +102,5 @@
       "fr": "Tant que le Bangladesh est un pays moins avancé, ses vêtements entrent dans l'UE sans droits de douane. La date de sortie change le coût de chaque pièce.",
       "en": "As long as Bangladesh is a least developed country, its garments enter the EU duty-free. The exit date changes the cost of every piece."
     }
-  },
-  {
-    "id": "usines",
-    "kind": "series",
-    "title": {
-      "fr": "Usines de confection recensées",
-      "en": "Garment facilities listed"
-    },
-    "unit": {
-      "fr": "sites",
-      "en": "sites"
-    },
-    "decimals": 0,
-    "why": {
-      "fr": "Le nombre de sites textiles publiquement identifiés au Bangladesh, avec leur adresse : la base de toute traçabilité.",
-      "en": "The number of publicly identified textile sites in Bangladesh, with their address: the basis of any traceability."
-    },
-    "tolerance_rel": 0.1,
-    "sources": [
-      {
-        "type": "oshub",
-        "publisher": "Open Supply Hub",
-        "publisher_en": "Open Supply Hub",
-        "secret": "OSHUB_API_TOKEN"
-      }
-    ],
-    "unknowns": {
-      "fr": "L'accès à l'API d'Open Supply Hub est sur demande. Une seconde source indépendante reste à trouver.",
-      "en": "Access to the Open Supply Hub API is on request. A second independent source is still to be found."
-    }
   }
 ]

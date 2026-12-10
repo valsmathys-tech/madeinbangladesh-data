@@ -21,7 +21,12 @@ MONTHS = {"fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet
 def date_txt(iso: str | None, lang: str) -> str:
     if not iso:
         return "—"
-    y, m, d = iso[:10].split("-")
+    parts = iso[:10].split("-")
+    if len(parts) == 1:
+        return parts[0]
+    if len(parts) == 2:
+        return f"{MONTHS[lang][int(parts[1]) - 1]} {parts[0]}"
+    y, m, d = parts
     return f"{int(d)} {MONTHS[lang][int(m) - 1]} {y}"
 
 
