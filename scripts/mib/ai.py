@@ -17,9 +17,9 @@ PROVIDERS = {
     "mistral": {"env": "MISTRAL_API_KEY", "url": "https://api.mistral.ai/v1/chat/completions",
                 "model": os.environ.get("MIB_AI_MODEL", "mistral-small-latest")},
     "openai": {"env": "OPENAI_API_KEY", "url": "https://api.openai.com/v1/chat/completions",
-               "model": os.environ.get("MIB_AI_MODEL", "gpt-4o-mini")},
+               "model": os.environ.get("MIB_AI_MODEL", "gpt-5.4-nano")},
     "anthropic": {"env": "ANTHROPIC_API_KEY", "url": "https://api.anthropic.com/v1/messages",
-                  "model": os.environ.get("MIB_AI_MODEL", "claude-haiku-4-5")},
+                  "model": os.environ.get("MIB_AI_MODEL", "claude-haiku-5-5")},
 }
 
 
@@ -46,10 +46,16 @@ def chat_json(system: str, user: str, *, max_tokens: int = 1500) -> dict:
     conf = PROVIDERS[p]
     key = os.environ[conf["env"]]
     if p == "anthropic":
-        body = {"model": conf["model"], "max_tokens": max_tokens, "temperature": 0.2,
+        body = {"model": conf["model"], "max_tokens": max_tokens + 4000,
+                "output_config": {"effort": "low"},
                 "system": system + "\nRéponds uniquement par un objet JSON valide.",
                 "messages": [{"role": "user", "content": user}]}
         headers = {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
+    elif p == "openai":
+        body = {"model": conf["model"], "max_completion_tokens": max_tokens + 4000,
+                "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     else:
         body = {"model": conf["model"], "max_tokens": max_tokens, "temperature": 0.2,
                 "response_format": {"type": "json_object"},
