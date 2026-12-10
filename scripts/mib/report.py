@@ -20,12 +20,21 @@ def write(rc: dict, rb: dict) -> str:
     L.append("")
     if b["items"]:
         for i, it in enumerate(b["items"], 1):
-            L.append(f"### {i}. {it['fr']['title']}")
-            L.append(it["fr"]["summary"])
-            L.append(f"*EN : {it['en']['title']} — {it['en']['summary']}*")
-            L.append("Sources : " + " · ".join(f"[{s['outlet']}]({s['url']})" for s in it["sources"]))
+            fr, en = it["fr"], it["en"]
+            L.append(f"### {i}. {fr.get('titre') or fr.get('title')}")
+            L.append(f"**{fr.get('chapo') or fr.get('summary', '')}**")
+            if fr.get("exergue"):
+                L.append(f"> {fr['exergue']}")
+            body = "\n\n".join((f"**{p['intertitre']}**\n\n" if p.get("intertitre") else "") + p.get("texte", "") for p in fr.get("corps") or [])
+            if body:
+                L.append(f"<details><summary>Lire l'article complet en français</summary>\n\n{body}\n\n</details>")
+            for c in it.get("citations") or []:
+                L.append(f"- Citation vérifiée mot pour mot ({c.get('media')}) : « {c.get('original')} » — {c.get('qui')}")
+            L.append(f"*EN : {en.get('titre') or en.get('title')}*")
+            L.append("Sources : " + " · ".join(f"[{s['outlet']}]({s['url']})" for s in it["sources"])
+                     + f" · texte complet lu pour {it.get('full_text_read', 0)} sur {len(it['sources'])}")
             if it.get("untranslated"):
-                L.append("> Traduction en attente : l'IA n'a pas répondu. Le texte anglais est celui de la source.")
+                L.append("> Article en attente : l'IA n'a pas répondu.")
             L.append("")
     else:
         L.append("_Aucun sujet recoupé aujourd'hui : rien ne sera publié dans le brief._")

@@ -9,7 +9,8 @@ import re
 import xml.etree.ElementTree as ET
 
 from . import ai
-from .common import DATA, FetchError, config, fetch, log_event, now, save, today
+from . import fulltext
+from .common import DATA, FetchError, config, fetch, load, log_event, now, save, today
 
 STOP = set("""a an the and or of to in on for at by with from as is are was were be been has have had it its this that
 these those will would could should may might not no new says said say after over amid into about than more most up out
@@ -215,53 +216,138 @@ def independent(group: list[dict]) -> list[dict]:
 
 
 # ------------------------------------------------------------------ rédaction
+RUBRIQUES = {"travail": ("Travail", "Labour"), "commerce": ("Commerce", "Trade"), "usines": ("Usines", "Factories"),
+             "europe": ("Europe", "Europe"), "politique": ("Politique", "Politics"), "matieres": ("Matières", "Materials"),
+             "climat": ("Climat", "Climate"), "mode": ("Mode", "Fashion")}
+
+
+def _context_pack() -> dict:
+    """Ce que la rédaction peut utiliser en plus des articles : faits de fond et chiffres du site."""
+    ctx = config("contexte")["faits"]
+    inds = load(DATA / "indicators.json", {"indicators": []})["indicators"]
+    data = [{"id": i["id"], "titre": i["title"]["fr"], "valeur": i.get("display", {}).get("fr"), "annee": i.get("year"),
+             "statut": i["status"], "phrase": (i.get("plain") or {}).get("fr", {}).get("sentence")} for i in inds]
+    return {"faits_de_fond": ctx, "chiffres_du_site": data}
+
+
 def _system() -> str:
     r = config("rules")
     avoid = ", ".join(r["avoid_names"])
-    return (
-        "Tu rédiges le brief quotidien de Made in Bangladesh : l'actualité du textile et de la confection au Bangladesh, "
-        "pour des marques, des agences et des lecteurs européens.\n"
-        f"Style français : {r['style_fr']}\nStyle anglais : {r['style_en']}\n"
-        "Règles absolues :\n"
-        "1. Tu reçois plusieurs articles de médias différents. Vérifie d'abord qu'ils rapportent bien le même fait. "
-        "Si ce n'est pas le cas, réponds {\"same_event\": false}.\n"
-        "2. N'écris que ce que les articles disent tous les deux. Aucun fait, aucun nombre, aucune cause ou opinion ajoutés. "
-        "Les nombres doivent apparaître tels quels dans les articles.\n"
-        "3. Attribue les déclarations (« selon le ministère… »). Pas d'adjectifs de jugement.\n"
-        f"4. Ne cite jamais ces noms : {avoid}. Écris à la place « {r['avoid_names_hint_fr']} » / « {r['avoid_names_hint_en']} ».\n"
-        f"5. Mots interdits en français : {', '.join(r['forbidden_words_fr'])} ; en anglais : {', '.join(r['forbidden_words_en'])}.\n"
-        'Réponds en JSON : {"same_event": true, "fr": {"title": "titre de 10 mots maximum", "summary": "2 phrases maximum", '
-        '"keywords": ["3 mots-clés"]}, "en": {"title": "...", "summary": "...", "keywords": ["..."]}}'
-    )
+    rub = ", ".join(RUBRIQUES)
+    return f"""Tu es la rédaction du Fil, le média de Made in Bangladesh. Sa mission : rendre visible ce qui se cache derrière nos vêtements.
+Tu écris un vrai article de magazine, pas une dépêche. Le lecteur est curieux, intelligent, il aime la mode, il ne connaît pas le Bangladesh.
+
+LE TON
+- Celui d'un chroniqueur de mode qui revient des coulisses et raconte ce qu'il a vu : précis, vivant, drôle à froid, jamais méchant.
+- Phrases courtes. Du rythme. Des phrases nominales quand ça claque. Une question de temps en temps.
+- Du concret et du visuel : un t-shirt, une étiquette, une machine à coudre, un conteneur, une fiche de paie. Fais voir.
+- Relie toujours l'information à ce que le lecteur porte ou achète. « Votre jean » plutôt que « le secteur ».
+- Explique chaque mot technique dès qu'il apparaît, sans en faire un cours.
+- Une pointe d'ironie sur les absurdités du système, jamais sur les personnes. Jamais moralisateur, jamais alarmiste, jamais publicitaire.
+- Interdits : « dans un monde où », « il est important de noter », « en conclusion », les superlatifs vides, les points d'exclamation.
+
+LA CONSTRUCTION
+1. Un titre qui donne envie (8 mots maximum), pas un résumé administratif.
+2. Un chapô de 2 ou 3 phrases : le fait et pourquoi on devrait s'y intéresser.
+3. Le corps, 350 à 550 mots, en 4 à 6 paragraphes, avec 1 ou 2 intertitres courts :
+   l'accroche (une image, un détail), le fait, le contexte (d'où ça vient, pourquoi maintenant), les enjeux (pour les personnes qui fabriquent, pour les usines, pour les marques, pour nous), la suite.
+4. Une exergue : la phrase la plus forte de l'article, ou une citation.
+5. Les citations : seulement des phrases présentes MOT POUR MOT dans le texte des articles fournis, avec qui parle. Copie-les exactement dans leur langue d'origine. Zéro, une ou deux. Si aucune n'est disponible, n'en mets pas.
+6. « Pour comprendre » : 2 à 4 mots ou sigles expliqués simplement.
+7. « Ce que ça change » : 2 ou 3 points, du point de vue de quelqu'un qui achète des vêtements ou d'une marque.
+8. « Ce qu'on ne sait pas encore » : 1 ou 2 points honnêtes.
+9. Un chiffre clé, avec sa légende.
+
+LES FAITS (règles absolues)
+- Tu reçois plusieurs articles de médias différents. Ils doivent parler du même sujet. Sinon, réponds {{"same_subject": false}}.
+- N'écris que ce que disent les articles, les « faits de fond » et les « chiffres du site » fournis. Rien d'autre. Pas d'invention, pas de supposition présentée comme un fait.
+- Chaque nombre que tu écris doit figurer tel quel dans ce matériel (les années comprises). Écris les nombres en chiffres.
+- Attribue ce qui est déclaré (« selon The Daily Star… »). Si deux médias divergent, dis-le.
+- Ne cite jamais ces noms : {avoid}. Écris à la place « {r['avoid_names_hint_fr']} » / « {r['avoid_names_hint_en']} ».
+- Mots interdits en français : {', '.join(r['forbidden_words_fr'])} ; en anglais : {', '.join(r['forbidden_words_en'])}.
+
+LA VERSION ANGLAISE : le même article adapté en anglais, mêmes faits, même ton, pas une traduction mot à mot.
+
+Réponds uniquement en JSON :
+{{"same_subject": true, "rubrique": "une de : {rub}", "data_links": ["identifiants des chiffres du site liés au sujet"],
+ "citations": [{{"original": "phrase exacte copiée de l'article", "fr": "traduction française", "en": "English version", "qui": "nom et fonction", "media": "nom du média"}}],
+ "fr": {{"titre": "", "chapo": "", "corps": [{{"intertitre": "facultatif", "texte": "paragraphe"}}], "exergue": "",
+        "pour_comprendre": [{{"terme": "", "definition": ""}}], "ce_que_ca_change": [""], "inconnues": [""],
+        "chiffre": {{"valeur": "", "legende": ""}}}},
+ "en": {{même structure, en anglais}}}}"""
+
+
+def _flatten(part: dict) -> str:
+    bits = [part.get("titre", ""), part.get("chapo", ""), part.get("exergue", "")]
+    bits += [f"{b.get('intertitre', '')} {b.get('texte', '')}" for b in part.get("corps") or []]
+    bits += [f"{x.get('terme', '')} {x.get('definition', '')}" for x in part.get("pour_comprendre") or []]
+    bits += list(part.get("ce_que_ca_change") or []) + list(part.get("inconnues") or [])
+    ch = part.get("chiffre") or {}
+    bits += [str(ch.get("valeur", "")), ch.get("legende", "")]
+    return " ".join(bits)
+
+
+def _norm_quote(s: str) -> str:
+    s = s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    return re.sub(r"\s+", " ", s).strip().strip('"\'').lower()
+
+
+def _check_article(res: dict, material: str, sources_text: str) -> list[str]:
+    problems = []
+    for lang in ("fr", "en"):
+        part = res.get(lang) or {}
+        if not part.get("titre") or not part.get("corps"):
+            problems.append(f"article {lang} incomplet")
+            continue
+        # les citations traduites sont vérifiées via leur original
+        problems += [f"{lang} : {p}" for p in ai.check_text(_flatten(part), material, lang)]
+    src = _norm_quote(sources_text)
+    keep = []
+    for c in res.get("citations") or []:
+        o = _norm_quote(c.get("original", ""))
+        if len(o) >= 20 and o in src:
+            keep.append(c)
+        else:
+            log_event("ai_quote_dropped", quote=c.get("original", "")[:160])
+    res["citations"] = keep
+    return problems
 
 
 def write_item(group: list[dict]) -> dict | None:
-    srcs = [{"outlet": g["outlet"], "title": g["title"], "summary": g["summary"], "published": g["published"]} for g in group]
-    payload = json.dumps(srcs, ensure_ascii=False)
-    try:
-        res = ai.chat_json(_system(), payload, max_tokens=800)
-    except ai.AIError as e:
-        log_event("ai_fallback", where="brief", error=str(e)[:200])
-        return None
-    if not res.get("same_event"):
-        return {"rejected": "Les articles ne rapportent pas le même fait (vérification par l'IA)."}
-    for lang in ("fr", "en"):
-        part = res.get(lang) or {}
-        txt = " ".join([part.get("title", ""), part.get("summary", ""), " ".join(part.get("keywords") or [])])
-        problems = ai.check_text(txt, payload, lang)
-        if problems or not part.get("summary"):
-            log_event("ai_rejected", where="brief", lang=lang, problems=problems)
-            return {"rejected": "Texte refusé par les garde-fous : " + "; ".join(problems or ["résumé vide"])}
-    return {"fr": res["fr"], "en": res["en"]}
+    srcs = [{"media": g["outlet"], "titre": g["title"], "date": g["published"], "resume": g["summary"],
+             "texte": g.get("text") or "(texte complet non disponible)"} for g in group]
+    ctx = _context_pack()
+    payload = json.dumps({"articles": srcs, **ctx}, ensure_ascii=False)
+    sources_text = " ".join(f"{g['title']} {g['summary']} {g.get('text') or ''}" for g in group)
+    material = payload
+    messages_extra = ""
+    for attempt in range(2):
+        try:
+            res = ai.chat_json(_system(), payload + messages_extra, max_tokens=9000)
+        except ai.AIError as e:
+            log_event("ai_fallback", where="brief", error=str(e)[:200])
+            return None
+        if not res.get("same_subject"):
+            return {"rejected": "Les articles ne parlent pas du même sujet (vérification par l'IA)."}
+        problems = _check_article(res, material, sources_text)
+        if not problems:
+            rub = res.get("rubrique") if res.get("rubrique") in RUBRIQUES else "commerce"
+            return {"fr": res["fr"], "en": res["en"], "citations": res.get("citations") or [], "rubrique": rub,
+                    "data_links": [d for d in res.get("data_links") or [] if isinstance(d, str)]}
+        log_event("ai_rejected", where="brief", attempt=attempt, problems=problems[:10])
+        messages_extra = ("\n\nTA VERSION PRÉCÉDENTE A ÉTÉ REFUSÉE PAR LA VÉRIFICATION AUTOMATIQUE pour ces raisons : "
+                          + "; ".join(problems[:15]) + ". Réécris l'article entier en corrigeant ces points : retire ou remplace "
+                          "chaque nombre absent du matériel, chaque mot interdit et chaque nom à ne pas citer.")
+    return {"rejected": "Texte refusé par les garde-fous : " + "; ".join(problems[:6])}
 
 
 def fallback_item(group: list[dict]) -> dict:
     """Sans IA : le titre du premier article, sans traduction, signalé comme tel."""
     first = group[0]
     return {
-        "fr": {"title": first["title"], "summary": "Résumé et traduction en attente : l'IA n'a pas répondu (voir le journal du jour).", "keywords": []},
-        "en": {"title": first["title"], "summary": first["summary"][:280], "keywords": []},
-        "untranslated": True,
+        "fr": {"titre": first["title"], "chapo": "Article en attente : l'IA n'a pas répondu (voir le journal du jour).", "corps": []},
+        "en": {"titre": first["title"], "chapo": first["summary"][:280], "corps": []},
+        "untranslated": True, "citations": [], "rubrique": "commerce", "data_links": [],
     }
 
 
@@ -282,6 +368,8 @@ def run() -> dict:
             break
         # une source par média, deux à quatre sources par sujet
         group = independent(g)[:4]
+        for x in group:
+            x["url"], x["text"] = fulltext.article_text(x["url"])
         text = write_item(group) if ai.provider() else fallback_item(group)
         if text is None:
             text = fallback_item(group)
@@ -291,6 +379,8 @@ def run() -> dict:
         item_id = hashlib.sha256("|".join(sorted(x["url"] for x in group)).encode()).hexdigest()[:10]
         confirmed.append({
             "id": item_id, **{k: text[k] for k in ("fr", "en")}, "untranslated": text.get("untranslated", False),
+            "rubrique": text.get("rubrique", "commerce"), "citations": text.get("citations", []),
+            "data_links": text.get("data_links", []), "full_text_read": sum(1 for x in group if x.get("text")),
             "status": "recoupe",
             "sources": [{"outlet": x["outlet"], "title": x["title"], "url": x["url"], "published": x["published"]} for x in group],
         })

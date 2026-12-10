@@ -62,7 +62,7 @@ def chat_json(system: str, user: str, *, max_tokens: int = 1500) -> dict:
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     try:
-        raw = fetch(conf["url"], headers=headers, data=json.dumps(body).encode(), timeout=120, retries=2, log=False)
+        raw = fetch(conf["url"], headers=headers, data=json.dumps(body).encode(), timeout=300, retries=2, log=False)
     except FetchError as e:
         log_event("ai", provider=p, ok=False, error=str(e)[:200])
         raise AIError(str(e)) from e

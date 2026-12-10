@@ -1,0 +1,53 @@
+name: Aperçu (rédaction et mise en page)
+
+# Lance la rédaction sur une branche, construit le site et en prend des captures,
+# sans rien publier. Les captures et le brief sont déposés sur la branche « apercu ».
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apercu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rédaction
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          MIB_AI_MODEL: ${{ vars.MIB_AI_MODEL }}
+        run: python scripts/run.py brief
+      - name: Site
+        run: python scripts/run.py build
+      - name: Captures
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium >/dev/null
+          (cd _site && python -m http.server 8000 >/dev/null 2>&1 &)
+          sleep 2
+          python scripts/apercu.py
+      - name: Dépôt sur la branche apercu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="${{ github.repository }}"
+          gh api "repos/$R/git/refs/heads/apercu" >/dev/null 2>&1 || \
+            gh api "repos/$R/git/refs" -f ref=refs/heads/apercu -f sha="$(git rev-parse HEAD)" >/dev/null
+          for f in _apercu/* data/briefs/*.json; do
+            name="apercu/$(basename "$f")"
+            OLD=$(gh api "repos/$R/contents/$name?ref=apercu" -q .sha 2>/dev/null || true)
+            python - "$f" "$name" "$OLD" > /tmp/body.json <<'PY'
+          import base64, json, sys
+          f, name, old = sys.argv[1:4]
+          body = {"message": f"Aperçu : {name}", "branch": "apercu", "content": base64.b64encode(open(f, "rb").read()).decode()}
+          if old: body["sha"] = old
+          print(json.dumps(body))
+          PY
+            gh api -X PUT "repos/$R/contents/$name" --input /tmp/body.json >/dev/null && echo "déposé : $name"
+          done
