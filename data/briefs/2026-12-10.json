@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T14:29:47+00:00",
+  "ai": "anthropic:claude-haiku-5-5",
+  "stats": {
+    "articles_read": 94,
+    "relevant": 26,
+    "topics": 16,
+    "confirmed": 2,
+    "single_source": 13,
+    "rejected": 1
+  },
+  "items": [
+    {
+      "id": "4c963add0d",
+      "fr": {
+        "title": "Bangladesh : ouvriers du textile licenciés ou suspendus après les grèves",
+        "summary": "Selon Babul Akhter, représentant des ouvriers au comité du salaire minimum, environ 2 500 ouvriers de 20 à 25 usines ont été licenciés ou suspendus, selon Reuters daté du 9 décembre 2026. Le décompte de Dhaka Tribune, repris par IntelliNews, recense 1 841 ouvriers dans 19 usines, et une liste obtenue par bdnews24.com en compte 1 573. Les syndicats y voient des représailles ; un directeur d'usine d'Ashulia affirme que les ouvriers ont seulement été suspendus.",
+        "why": "Selon Reuters, les usines concernées fournissent des marques dont H&M et Inditex, qui n'avaient pas répondu à la demande de commentaire.",
+        "keywords": [
+          "Bangladesh",
+          "salaire minimum",
+          "licenciements"
+        ]
+      },
+      "en": {
+        "title": "Bangladesh: garment workers dismissed or suspended after strikes",
+        "summary": "According to Babul Akhter, a worker representative on the Minimum Wage Board, about 2,500 workers at 20 to 25 factories were dismissed or suspended, as reported by Reuters on 9 December 2026. A count by Dhaka Tribune, cited by IntelliNews, lists 1,841 workers at 19 factories, while a list obtained by bdnews24.com records 1,573 cases. Unions describe the moves as reprisals; a manager at Pretty Composite Textiles in Ashulia says workers were only suspended.",
+        "why": "According to Reuters, the affected factories supply brands including H&M and Inditex, which did not immediately respond to requests for comment.",
+        "keywords": [
+          "Bangladesh",
+          "minimum wage",
+          "dismissals"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "full_text_read": 4,
+      "sources": [
+        {
+          "outlet": "Aliran",
+          "title": "Bangladesh’s garment workers are owed more",
+          "url": "https://aliran.com/web-specials/bangladeshs-garment-workers-are-owed-more",
+          "published": "2026-12-09T11:07:26+00:00"
+        },
+        {
+          "outlet": "Daily Voice Of Asia",
+          "title": "Garment factories fire and suspend workers after wage protests",
+          "url": "https://www.dailyvoa.com/business/garment-factories-fire-and-suspend-workers-after-wage-protests",
+          "published": "2026-12-10T13:35:15+00:00"
+        },
+        {
+          "outlet": "Dailyhunt",
+          "title": "Bangladesh: Nearly 2,500 garment workers fired or suspended after wage protests, unions say",
+          "url": "https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/bangladesh+nearly+2500+garment+workers+fired+or+suspended+after+wage+protests+unions+say-newsid-n736189676",
+          "published": "2026-12-09T04:28:09+00:00"
+        },
+        {
+          "outlet": "IntelliNews",
+          "title": "Bangladesh garment factories shed workers after wage deal",
+          "url": "https://www.intellinews.com/bangladesh-garment-factories-shed-workers-after-wage-deal/",
+          "published": "2026-12-10T00:00:58+00:00"
+        }
+      ]
+    },
+    {
+      "id": "26a5b3b951",
+      "fr": {
+        "title": "Vêtements vers les États-Unis : +20,18 % en octobre",
+        "summary": "Les exportations de vêtements du Bangladesh vers les États-Unis ont atteint 786,74 millions de dollars en octobre 2026, en hausse de 20,18 % sur un an, selon les données de l'OTEXA. Sur janvier-octobre 2026, elles totalisent 6,92 milliards de dollars, contre 7,06 milliards sur la même période de 2025. Sur ces dix mois, la part du Bangladesh dans les importations américaines de vêtements passe à 10,88 %, contre 10,62 % un an plus tôt.",
+        "why": "Pour un acheteur de basiques, le prix moyen au Bangladesh recule de 1,53 % à 3,06 dollars le mètre carré équivalent sur janvier-octobre 2026, selon l'OTEXA.",
+        "keywords": [
+          "exportations textile",
+          "États-Unis",
+          "OTEXA"
+        ]
+      },
+      "en": {
+        "title": "Bangladesh apparel exports to US up 20.18% in October",
+        "summary": "Bangladesh's apparel exports to the United States reached $786.74 million in October 2026, up 20.18% year on year, according to OTEXA data. For January-October 2026, they total $6.92 billion, against $7.06 billion in the same period of 2025. Over the ten months, Bangladesh's share of US apparel imports rose to 10.88%, from 10.62% a year earlier.",
+        "why": "For a buyer of basics, Bangladesh's average unit price fell 1.53% to $3.06 per square metre equivalent over January-October 2026, according to OTEXA.",
+        "keywords": [
+          "apparel exports",
+          "United States",
+          "OTEXA"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "full_text_read": 2,
+      "sources": [
+        {
+          "outlet": "Fibre2Fashion",
+          "title": "Bangladesh's RMG exports to US rise 20.18% in October",
+          "url": "https://www.fibre2fashion.com/news/apparel-news/bangladesh-s-rmg-exports-to-us-rise-20-18-in-october-315817-newsdetails.htm",
+          "published": "2026-12-10T13:24:20+00:00"
+        },
+        {
+          "outlet": "The Daily Star",
+          "title": "Bangladesh's apparel exports to US fall 2.29% in Jan-Oct",
+          "url": "https://www.thedailystar.net/business/news/bangladeshs-apparel-exports-us-fall-229-jan-oct-4356841",
+          "published": "2026-12-09T13:28:44+00:00"
+        },
+        {
+          "outlet": "The Financial Express",
+          "title": "RMG exports to US rebound 20.18pc in Oct",
+          "url": "https://today.thefinancialexpress.com.bd/last-page/rmg-exports-to-us-rebound-2018pc-in-oct-1796840589",
+          "published": "2026-12-09T18:33:23+00:00"
+        }
+      ]
+    }
+  ]
+}
