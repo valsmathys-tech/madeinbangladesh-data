@@ -246,7 +246,8 @@ def build() -> None:
     (OUT / "methode.html").write_text(page("Méthode", f"<h1>Méthode / Method</h1>{bi(method_fr, method_en)}", "method", site), encoding="utf-8")
 
     # données ouvertes
-    shutil.copy(DATA / "indicators.json", OUT / "data" / "indicators.json")
+    if (DATA / "indicators.json").exists():
+        shutil.copy(DATA / "indicators.json", OUT / "data" / "indicators.json")
     if briefs:
         shutil.copy(briefs[0], OUT / "data" / "brief-latest.json")
     buf = io.StringIO()
