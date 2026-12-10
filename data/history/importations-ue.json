@@ -1,8 +1,14 @@
 [
- {
-  "date": "2026-12-10",
-  "year": "2025",
-  "value": 19479206745.0,
-  "status": "a_confirmer"
- }
+  {
+    "date": "2026-12-10",
+    "year": "2025",
+    "value": 19479206745.0,
+    "status": "a_confirmer"
+  },
+  {
+    "date": "2026-12-10",
+    "year": "2025",
+    "value": 19479206745.0,
+    "status": "recoupe"
+  }
 ]
