@@ -15,7 +15,7 @@ from .common import FetchError, config, fetch, log_event
 
 PROVIDERS = {
     "anthropic": {"env": "ANTHROPIC_API_KEY", "url": "https://api.anthropic.com/v1/messages",
-                  "model": (os.environ.get("MIB_AI_MODEL") or "claude-sonnet-5-5")},
+                  "model": (os.environ.get("MIB_AI_MODEL") or "claude-haiku-5-5")},
     "openai": {"env": "OPENAI_API_KEY", "url": "https://api.openai.com/v1/chat/completions",
                "model": (os.environ.get("MIB_AI_MODEL") or "gpt-5.4-nano")},
     "mistral": {"env": "MISTRAL_API_KEY", "url": "https://api.mistral.ai/v1/chat/completions",
@@ -47,7 +47,7 @@ def chat_json(system: str, user: str, *, max_tokens: int = 1500) -> dict:
     key = os.environ[conf["env"]]
     if p == "anthropic":
         body = {"model": conf["model"], "max_tokens": max_tokens + 4000,
-                "output_config": {"effort": "medium"},
+                "output_config": {"effort": "low"},
                 "system": system + "\nRéponds uniquement par un objet JSON valide.",
                 "messages": [{"role": "user", "content": user}]}
         headers = {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
