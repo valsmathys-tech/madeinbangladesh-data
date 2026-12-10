@@ -41,6 +41,13 @@ def T(fr: str, en: str) -> str:
     return f'<span class="l-fr">{fr}</span><span class="l-en" lang="en">{en}</span>'
 
 
+def kv(val) -> str:
+    """Grand chiffre : espace insécable avant l'unité, corps réduit si la valeur est longue."""
+    t = E(str(val or "")).replace(" %", "\u00a0%").replace(" $", "\u00a0$").replace(" €", "\u00a0€")
+    t = re.sub(r"(\d) (\d{3})", "\\1\u202f\\2", t)
+    return f'<div class="v{" l" if len(t) > 6 else ""}">{t}</div>'
+
+
 def TB(fr: str, en: str, tag: str = "div", cls: str = "") -> str:
     c = f" {cls}" if cls else ""
     return f'<{tag} class="l-fr{c}">{fr}</{tag}><{tag} class="l-en{c}" lang="en">{en}</{tag}>'
@@ -57,7 +64,8 @@ CSS = r"""
 --display:"snaga-unicase-display","Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif;
 --sans:"neue-haas-grotesk-display","Neue Haas Grotesk Display Pro","Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-feature-settings:"kern","liga"}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);letter-spacing:.012em;font-feature-settings:"kern","liga"}
+p,li,td,.c,.u,.meta{letter-spacing:.015em}
 html:not(.en) .l-en{display:none!important}html.en .l-fr{display:none!important}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 img{max-width:100%}
@@ -78,6 +86,8 @@ img{max-width:100%}
 .bar nav a:hover{text-decoration:underline}
 .lang{border:1px solid var(--ink);background:none;border-radius:999px;font:500 11px var(--sans);letter-spacing:.12em;padding:5px 10px;cursor:pointer;color:var(--ink)}
 @media(max-width:820px){.bar nav a.opt{display:none}}
+@media(max-width:560px){.bar nav a:not(.keep){display:none}.bar nav{gap:14px}}
+html,body{overflow-x:hidden}
 /* titre du média */
 .mast{padding:34px 0 26px;text-align:center;border-bottom:1px solid var(--ink)}
 .mast .name{font:400 clamp(96px,17vw,250px)/.82 var(--display);letter-spacing:-.02em;margin:0}
@@ -95,7 +105,8 @@ img{max-width:100%}
 .lead .more{font:500 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding-bottom:3px}
 .lead:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.08em}
 .keyfig{background:var(--ink);color:var(--paper);padding:30px 28px 26px;position:relative}
-.keyfig .v{font:400 clamp(56px,7vw,112px)/.9 var(--display);letter-spacing:-.02em;word-break:break-word}
+.keyfig .v{font:400 clamp(56px,7vw,112px)/.9 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.keyfig .v.l{font-size:clamp(44px,4.6vw,72px)}
 .keyfig .c{font-size:16px;margin-top:16px;line-height:1.4}
 .keyfig .kick{color:#bdb8ad;margin-bottom:22px}
 .keyfig:after{content:"";position:absolute;right:22px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--red)}
@@ -206,7 +217,7 @@ def page(title: str, body: str, site: dict, depth: int = 0, desc: str = "") -> s
     font = f'<link rel="preconnect" href="https://use.typekit.net"><link rel="stylesheet" href="https://use.typekit.net/{E(kit)}.css">' if kit else ""
     name = site["name"]
     nav = (f'<a href="{pre}index.html#lire">{T("Lire", "Read")}</a><a href="{pre}donnees.html">{T("Voir", "Show")}</a>'
-           f'<a href="{pre}methode.html">{T("Prouver", "Prove")}</a><a class="opt" href="{pre}archives.html">{T("Archives", "Archive")}</a>'
+           f'<a href="{pre}methode.html">{T("Prouver", "Prove")}</a><a class="keep" href="{pre}archives.html">{T("Archives", "Archive")}</a>'
            f'<button class="lang" onclick="filLang()" aria-label="Changer de langue / Switch language">{T("EN", "FR")}</button>')
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -368,7 +379,7 @@ def article_page(it: dict, all_items: list[dict], inds: dict, site: dict) -> str
         r = []
         ch = a["chiffre"]
         if ch.get("valeur"):
-            r.append(f'<div class="keyfig"><div class="kick">{"Le chiffre" if a is fr else "The figure"}</div><div class="v">{E(str(ch["valeur"]))}</div><div class="c">{E(ch.get("legende", ""))}</div></div>')
+            r.append(f'<div class="keyfig"><div class="kick">{"Le chiffre" if a is fr else "The figure"}</div>{kv(ch["valeur"])}<div class="c">{E(ch.get("legende", ""))}</div></div>')
         if a["pour_comprendre"]:
             items = "".join(f"<dt>{E(g.get('terme', ''))}</dt><dd>{E(g.get('definition', ''))}</dd>" for g in a["pour_comprendre"])
             r.append(f'<div><h4>{"Pour comprendre" if a is fr else "Key terms"}</h4><dl class="gloss">{items}</dl></div>')
@@ -424,7 +435,7 @@ def home(arts: list[dict], inds: list[dict], latest: dict | None, site: dict) ->
     day = [a for a in arts if a["date"] == today] if today else []
     ed = (f'<div class="ed"><span>{T(E(date_txt(today, "fr", True)), E(date_txt(today, "en", True)))}</span>'
           f'<span>{T("Édition du matin", "Morning edition")}</span></div>') if today else ""
-    prov = f'<div class="meta" style="margin-top:6px">{T("nom provisoire", "provisional name")}</div>' if site.get("name_is_provisional") else ""
+    prov = ""
     mast = (f'<section class="mast"><div class="wrap">{T(f"<h1 class=name>{E(name["fr"].lower())}</h1>", f"<h1 class=name>{E(name["en"].lower())}</h1>")}{prov}'
             f'<p class="tag">{T("Ce qui se cache derrière nos vêtements, raconté chaque matin depuis le Bangladesh. Sourcé, daté, vérifiable.", "What lies behind our clothes, told every morning from Bangladesh. Sourced, dated, verifiable.")}</p>{ed}</div></section>')
 
@@ -434,8 +445,8 @@ def home(arts: list[dict], inds: list[dict], latest: dict | None, site: dict) ->
         fr, en = art(lead, "fr"), art(lead, "en")
         fig = ""
         if fr["chiffre"].get("valeur"):
-            fig = TB(f'<div class="keyfig"><div class="kick">Le chiffre</div><div class="v">{E(str(fr["chiffre"]["valeur"]))}</div><div class="c">{E(fr["chiffre"].get("legende", ""))}</div></div>',
-                     f'<div class="keyfig"><div class="kick">The figure</div><div class="v">{E(str(en["chiffre"].get("valeur", "")))}</div><div class="c">{E(en["chiffre"].get("legende", ""))}</div></div>')
+            fig = TB(f'<div class="keyfig"><div class="kick">Le chiffre</div>{kv(fr["chiffre"]["valeur"])}<div class="c">{E(fr["chiffre"].get("legende", ""))}</div></div>',
+                     f'<div class="keyfig"><div class="kick">The figure</div>{kv(en["chiffre"].get("valeur", ""))}<div class="c">{E(en["chiffre"].get("legende", ""))}</div></div>')
         lire = (f'<a class="lead" href="articles/{E(lead["slug"])}.html"><div>{kicker(lead)}{TB(E(fr["titre"]), E(en["titre"]), "h3")}'
                 f'{TB(E(fr["chapo"]), E(en["chapo"]), "p", "chapo")}<span class="more">{T("Lire l’article", "Read the story")}</span></div><div>{fig}</div></a>')
         rest = day[1:4]
@@ -457,7 +468,7 @@ def home(arts: list[dict], inds: list[dict], latest: dict | None, site: dict) ->
     # VOIR
     sec_voir = (f'<section class="sec" id="voir"><div class="wrap"><div class="sechead"><h2>{T("voir", "show")}</h2>'
                 f'<p>{T("Les chiffres qui comptent, relevés chaque matin et recoupés entre plusieurs sources.", "The figures that matter, collected every morning and cross-checked across sources.")}</p></div>'
-                f'<div class="figs">{"".join(fig_tile(i) for i in inds)}</div>'
+                f'<div class="figs">{"".join(fig_tile(i) for i in inds if i.get("value") is not None)}</div>'
                 f'<p style="margin-top:24px"><a class="kick" href="donnees.html">{T("Toutes les données et leurs sources →", "All the data and its sources →")}</a></p></div></section>')
 
     # PROUVER

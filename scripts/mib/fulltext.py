@@ -6,7 +6,9 @@ seules de courtes citations, attribuées, apparaissent sur le site.
 from __future__ import annotations
 
 import html
+import json
 import re
+import urllib.parse
 from html.parser import HTMLParser
 
 from .common import FetchError, fetch, log_event
@@ -57,18 +59,45 @@ def extract(page: str) -> str:
     return "\n".join(out)[:7000]
 
 
+def _gn_id(url: str) -> str | None:
+    m = re.search(r"news\.google\.com/(?:rss/)?(?:articles|read)/([^?/#]+)", url)
+    return m.group(1) if m else None
+
+
 def resolve_google_news(url: str) -> str | None:
-    """Les liens Google News renvoient vers l'article d'origine : on cherche cette adresse dans la page."""
-    try:
-        page = fetch(url, timeout=20, retries=1, log=False).decode("utf-8", "replace")
-    except FetchError:
+    """Les liens Google News sont chiffrés : on demande l'adresse d'origine à Google News
+    (signature + horodatage lus dans la page, puis appel « garturlreq »)."""
+    gid = _gn_id(url)
+    if not gid:
         return None
-    for pat in (r'data-n-au="(https?://[^"]+)"', r'<a[^>]+href="(https?://(?!news\.google|www\.google|policies\.google|support\.google)[^"]+)"',
-                r'URL=(https?://[^"\'>]+)'):
-        m = re.search(pat, page)
-        if m:
-            return html.unescape(m.group(1))
-    return None
+    try:
+        page = fetch(f"https://news.google.com/rss/articles/{gid}", timeout=20, retries=1, log=False,
+                     headers={"Accept-Language": "en-US,en;q=0.8"}).decode("utf-8", "replace")
+    except FetchError:
+        page = ""
+    m = re.search(r'data-n-au="(https?://[^"]+)"', page)
+    if m:
+        return html.unescape(m.group(1))
+    sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+    ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+    if sg and ts:
+        inner = json.dumps(["garturlreq", [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None,
+                            None, None, None, 0, 1], "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
+                            gid, int(ts.group(1)), sg.group(1)], separators=(",", ":"))
+        freq = json.dumps([[["Fbv4je", inner, None, "generic"]]], separators=(",", ":"))
+        try:
+            body = fetch("https://news.google.com/_/DotsSplashUi/data/batchexecute", timeout=20, retries=1,
+                         log=False, data=urllib.parse.urlencode({"f.req": freq}).encode(),
+                         headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"}
+                         ).decode("utf-8", "replace")
+            for line in body.splitlines():
+                if "garturlres" in line:
+                    outer = json.loads(line)
+                    return json.loads(outer[0][2])[1]
+        except (FetchError, ValueError, IndexError, TypeError):
+            pass
+    m = re.search(r'URL=(https?://[^"\'>]+)', page)
+    return html.unescape(m.group(1)) if m else None
 
 
 def article_text(url: str) -> tuple[str, str]:

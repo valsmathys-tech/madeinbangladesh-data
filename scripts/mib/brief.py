@@ -244,6 +244,10 @@ LE TON
 - Relie toujours l'information à ce que le lecteur porte ou achète. « Votre jean » plutôt que « le secteur ».
 - Explique chaque mot technique dès qu'il apparaît, sans en faire un cours.
 - Une pointe d'ironie sur les absurdités du système, jamais sur les personnes. Jamais moralisateur, jamais alarmiste, jamais publicitaire.
+- Le lecteur vit en France ou en Europe : parle de ce qu'il voit, lui (une boutique, une étiquette « Made in Bangladesh », un prix en euros si le matériel le donne), pas d'un acheteur américain.
+- Varie les attaques : un détail, une scène, un chiffre, une phrase de quelqu'un. Jamais « Imaginez », « Retournez l'étiquette », « Et si ».
+- N'empile pas les faits de fond : n'en garde que 1 ou 2, ceux qui éclairent CE sujet. Le reste est déjà sur le site.
+- Ne recopie pas les phrases des « chiffres du site » : reformule.
 - Interdits : « dans un monde où », « il est important de noter », « en conclusion », les superlatifs vides, les points d'exclamation.
 
 LA CONSTRUCTION
@@ -251,7 +255,7 @@ LA CONSTRUCTION
 2. Un chapô de 2 ou 3 phrases : le fait et pourquoi on devrait s'y intéresser.
 3. Le corps, 350 à 550 mots, en 4 à 6 paragraphes, avec 1 ou 2 intertitres courts :
    l'accroche (une image, un détail), le fait, le contexte (d'où ça vient, pourquoi maintenant), les enjeux (pour les personnes qui fabriquent, pour les usines, pour les marques, pour nous), la suite.
-4. Une exergue : la phrase la plus forte de l'article, ou une citation.
+4. Une exergue : la phrase la plus forte de l'article, ou une citation. Si une citation est disponible, préfère-la.
 5. Les citations : seulement des phrases présentes MOT POUR MOT dans le texte des articles fournis, avec qui parle. Copie-les exactement dans leur langue d'origine. Zéro, une ou deux. Si aucune n'est disponible, n'en mets pas.
 6. « Pour comprendre » : 2 à 4 mots ou sigles expliqués simplement.
 7. « Ce que ça change » : 2 ou 3 points, du point de vue de quelqu'un qui achète des vêtements ou d'une marque.
@@ -265,6 +269,10 @@ LES FAITS (règles absolues)
 - Attribue ce qui est déclaré (« selon The Daily Star… »). Si deux médias divergent, dis-le.
 - Ne cite jamais ces noms : {avoid}. Écris à la place « {r['avoid_names_hint_fr']} » / « {r['avoid_names_hint_en']} ».
 - Mots interdits en français : {', '.join(r['forbidden_words_fr'])} ; en anglais : {', '.join(r['forbidden_words_en'])}.
+
+LES AUTRES ARTICLES DU JOUR (« deja_publie_aujourdhui »)
+- Si ce sujet est au fond le même qu'un article déjà publié aujourd'hui, réponds seulement {{"doublon": true}}.
+- Sinon, ne répète ni leurs faits ni leurs chiffres : prends un autre angle.
 
 LA VERSION ANGLAISE : le même article adapté en anglais, mêmes faits, même ton, pas une traduction mot à mot.
 
@@ -313,11 +321,11 @@ def _check_article(res: dict, material: str, sources_text: str) -> list[str]:
     return problems
 
 
-def write_item(group: list[dict]) -> dict | None:
+def write_item(group: list[dict], deja: list[dict] | None = None) -> dict | None:
     srcs = [{"media": g["outlet"], "titre": g["title"], "date": g["published"], "resume": g["summary"],
              "texte": g.get("text") or "(texte complet non disponible)"} for g in group]
     ctx = _context_pack()
-    payload = json.dumps({"articles": srcs, **ctx}, ensure_ascii=False)
+    payload = json.dumps({"articles": srcs, **ctx, "deja_publie_aujourdhui": deja or []}, ensure_ascii=False)
     sources_text = " ".join(f"{g['title']} {g['summary']} {g.get('text') or ''}" for g in group)
     material = payload
     messages_extra = ""
@@ -327,6 +335,8 @@ def write_item(group: list[dict]) -> dict | None:
         except ai.AIError as e:
             log_event("ai_fallback", where="brief", error=str(e)[:200])
             return None
+        if res.get("doublon"):
+            return {"rejected": "Sujet déjà traité dans un autre article du jour."}
         if not res.get("same_subject"):
             return {"rejected": "Les articles ne parlent pas du même sujet (vérification par l'IA)."}
         problems = _check_article(res, material, sources_text)
@@ -370,7 +380,8 @@ def run() -> dict:
         group = independent(g)[:4]
         for x in group:
             x["url"], x["text"] = fulltext.article_text(x["url"])
-        text = write_item(group) if ai.provider() else fallback_item(group)
+        deja = [{"titre": c["fr"].get("titre"), "chapo": c["fr"].get("chapo")} for c in confirmed]
+        text = write_item(group, deja) if ai.provider() else fallback_item(group)
         if text is None:
             text = fallback_item(group)
         if text.get("rejected"):
