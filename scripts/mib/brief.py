@@ -9,6 +9,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from . import ai
+from . import fulltext
 from .common import DATA, FetchError, config, fetch, log_event, now, save, today
 
 STOP = set("""a an the and or of to in on for at by with from as is are was were be been has have had it its this that
@@ -227,18 +228,22 @@ def _system() -> str:
         "Règles absolues :\n"
         "1. Tu reçois plusieurs articles de médias différents. Vérifie d'abord qu'ils rapportent bien le même fait. "
         "Si ce n'est pas le cas, réponds {\"same_event\": false}.\n"
-        "2. N'écris que ce que les articles disent tous les deux. Aucun fait, aucun nombre, aucune cause ou opinion ajoutés. "
+        "2. N'écris que ce que disent les articles. Aucun fait, aucun nombre, aucune cause ou opinion ajoutés. "
         "Les nombres doivent apparaître tels quels dans les articles.\n"
         "3. Attribue les déclarations (« selon le ministère… »). Pas d'adjectifs de jugement.\n"
         f"4. Ne cite jamais ces noms : {avoid}. Écris à la place « {r['avoid_names_hint_fr']} » / « {r['avoid_names_hint_en']} ».\n"
         f"5. Mots interdits en français : {', '.join(r['forbidden_words_fr'])} ; en anglais : {', '.join(r['forbidden_words_en'])}.\n"
-        'Réponds en JSON : {"same_event": true, "fr": {"title": "titre de 10 mots maximum", "summary": "2 phrases maximum", '
-        '"keywords": ["3 mots-clés"]}, "en": {"title": "...", "summary": "...", "keywords": ["..."]}}'
+        "6. Format d'une brève : un titre informatif ; 2 ou 3 phrases qui donnent LE FAIT (qui, quoi, combien, quand), "
+        "pas de phrase sur les sources elles-mêmes (le niveau de preuve est affiché à part) ; puis une seule phrase "
+        "« pourquoi ça compte » pour une marque ou quelqu'un qui achète des vêtements, sans rien inventer.\n"
+        'Réponds en JSON : {"same_event": true, "fr": {"title": "titre de 10 mots maximum", "summary": "2 ou 3 phrases", '
+        '"why": "1 phrase", "keywords": ["3 mots-clés"]}, "en": {"title": "...", "summary": "...", "why": "...", "keywords": ["..."]}}'
     )
 
 
 def write_item(group: list[dict]) -> dict | None:
-    srcs = [{"outlet": g["outlet"], "title": g["title"], "summary": g["summary"], "published": g["published"]} for g in group]
+    srcs = [{"outlet": g["outlet"], "title": g["title"], "summary": g["summary"], "published": g["published"],
+             "text": (g.get("text") or "")[:3000]} for g in group]
     payload = json.dumps(srcs, ensure_ascii=False)
     try:
         res = ai.chat_json(_system(), payload, max_tokens=800)
@@ -249,7 +254,7 @@ def write_item(group: list[dict]) -> dict | None:
         return {"rejected": "Les articles ne rapportent pas le même fait (vérification par l'IA)."}
     for lang in ("fr", "en"):
         part = res.get(lang) or {}
-        txt = " ".join([part.get("title", ""), part.get("summary", ""), " ".join(part.get("keywords") or [])])
+        txt = " ".join([part.get("title", ""), part.get("summary", ""), part.get("why", ""), " ".join(part.get("keywords") or [])])
         problems = ai.check_text(txt, payload, lang)
         if problems or not part.get("summary"):
             log_event("ai_rejected", where="brief", lang=lang, problems=problems)
@@ -284,6 +289,8 @@ def run() -> dict:
             break
         # une source par média, deux à quatre sources par sujet
         group = independent(g)[:4]
+        for x in group:
+            x["url"], x["text"] = fulltext.article_text(x["url"])
         text = write_item(group) if ai.provider() else fallback_item(group)
         if text is None:
             text = fallback_item(group)
@@ -293,7 +300,7 @@ def run() -> dict:
         item_id = hashlib.sha256("|".join(sorted(x["url"] for x in group)).encode()).hexdigest()[:10]
         confirmed.append({
             "id": item_id, **{k: text[k] for k in ("fr", "en")}, "untranslated": text.get("untranslated", False),
-            "status": "recoupe",
+            "status": "recoupe", "full_text_read": sum(1 for x in group if x.get("text")),
             "sources": [{"outlet": x["outlet"], "title": x["title"], "url": x["url"], "published": x["published"]} for x in group],
         })
     brief = {

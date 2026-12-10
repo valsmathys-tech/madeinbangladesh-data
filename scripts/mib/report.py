@@ -17,11 +17,15 @@ def write(rc: dict, rb: dict) -> str:
     L.append("")
     L.append(f"Rédaction : {ai.label()} · {b['stats']['articles_read']} articles lus · {b['stats']['relevant']} sur le textile · "
              f"{b['stats']['confirmed']} sujet(s) recoupé(s) par deux médias ou plus.")
+    L.append("**Pour un article long :** écris en commentaire `article long 1` (le numéro de la brève). "
+             "L'article complet arrive ici en commentaire en quelques minutes, à relire avant de publier.")
     L.append("")
     if b["items"]:
         for i, it in enumerate(b["items"], 1):
             L.append(f"### {i}. {it['fr']['title']}")
             L.append(it["fr"]["summary"])
+            if it["fr"].get("why"):
+                L.append(f"**Pourquoi ça compte :** {it['fr']['why']}")
             L.append(f"*EN : {it['en']['title']} — {it['en']['summary']}*")
             L.append("Sources : " + " · ".join(f"[{s['outlet']}]({s['url']})" for s in it["sources"]))
             if it.get("untranslated"):

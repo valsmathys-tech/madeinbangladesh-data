@@ -1,0 +1,62 @@
+name: Article long sur demande
+
+# Dans la demande de relecture d'un brief, un commentaire « article long 2 » (écrit par le propriétaire du dépôt)
+# fait rédiger l'article long de la brève n° 2. Il est ajouté au brief et posté en commentaire pour relecture.
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr: {description: "Numéro de la demande de relecture du brief", required: true}
+      n: {description: "Numéro de la brève", required: true, default: "1"}
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  long:
+    if: >-
+      github.event_name == 'workflow_dispatch' || (github.event.issue.pull_request &&
+      github.event.comment.author_association == 'OWNER' &&
+      startsWith(github.event.issue.title, 'Brief du') &&
+      contains(github.event.comment.body, 'article long'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Branche du brief
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          PR="${{ github.event.issue.number || inputs.pr }}"
+          echo "num=$PR" >> "$GITHUB_OUTPUT"
+          echo "ref=$(gh api repos/${{ github.repository }}/pulls/$PR -q .head.ref)" >> "$GITHUB_OUTPUT"
+          N=$(printf '%s' "$BODY" | grep -oiE 'article long[^0-9]*[0-9]+' | grep -oE '[0-9]+$' | head -1)
+          echo "n=${N:-${{ inputs.n || 1 }}}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rédiger
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MIB_AI_MODEL_LONG: ${{ vars.MIB_AI_MODEL_LONG }}
+        run: python scripts/run.py long "${{ steps.pr.outputs.n }}"
+      - name: Enregistrer dans le brief et poster en commentaire
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          REPO="${{ github.repository }}"; BR="${{ steps.pr.outputs.ref }}"
+          F=$(git status --porcelain data/briefs | awk '{print $2}' | head -1)
+          if [ -n "$F" ]; then
+            SHA=$(gh api "repos/$REPO/contents/$F?ref=$BR" -q .sha)
+            gh api -X PUT "repos/$REPO/contents/$F" -f message="Article long (brève ${{ steps.pr.outputs.n }})" \
+              -f branch="$BR" -f sha="$SHA" -f content="$(base64 -w0 "$F")" >/dev/null
+          fi
+          gh pr comment "${{ steps.pr.outputs.num }}" --body-file _long.md

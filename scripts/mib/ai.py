@@ -39,15 +39,15 @@ class AIError(Exception):
     pass
 
 
-def chat_json(system: str, user: str, *, max_tokens: int = 1500) -> dict:
+def chat_json(system: str, user: str, *, max_tokens: int = 1500, model: str | None = None, effort: str = "low") -> dict:
     p = provider()
     if not p:
         raise AIError("Aucune clé d'IA configurée.")
     conf = PROVIDERS[p]
     key = os.environ[conf["env"]]
     if p == "anthropic":
-        body = {"model": conf["model"], "max_tokens": max_tokens + 4000,
-                "output_config": {"effort": "low"},
+        body = {"model": model or conf["model"], "max_tokens": max_tokens + 4000,
+                "output_config": {"effort": effort},
                 "system": system + "\nRéponds uniquement par un objet JSON valide.",
                 "messages": [{"role": "user", "content": user}]}
         headers = {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
@@ -73,7 +73,7 @@ def chat_json(system: str, user: str, *, max_tokens: int = 1500) -> dict:
     else:
         text = resp["choices"][0]["message"]["content"]
         usage = resp.get("usage", {})
-    log_event("ai", provider=p, model=conf["model"], ok=True, usage=usage)
+    log_event("ai", provider=p, model=(model if p == "anthropic" and model else conf["model"]), ok=True, usage=usage)
     text = text.strip()
     text = re.sub(r"^```(?:json)?|```$", "", text).strip()
     try:
