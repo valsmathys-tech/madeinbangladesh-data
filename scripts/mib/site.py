@@ -41,6 +41,16 @@ def T(fr: str, en: str) -> str:
     return f'<span class="l-fr">{fr}</span><span class="l-en" lang="en">{en}</span>'
 
 
+def qx(t: str) -> str:
+    """Exergue : guillemets ajoutés seulement si le texte n'en a pas déjà ; qui parle en petit."""
+    t = (t or "").strip()
+    if t[:1] in "«\"“":
+        m = re.match(r"^(.*[»\"”])\s*(.*)$", t, re.S)
+        q, who = (m.group(1), m.group(2)) if m else (t, "")
+        return E(q) + (f'<span class="qwho">{E(who)}</span>' if who else "")
+    return f"<q>{E(t)}</q>"
+
+
 def kv(val) -> str:
     """Grand chiffre : espace insécable avant l'unité, corps réduit si la valeur est longue."""
     t = E(str(val or "")).replace(" %", "\u00a0%").replace(" $", "\u00a0$").replace(" €", "\u00a0€")
@@ -122,6 +132,7 @@ html,body{overflow-x:hidden}
 .band{background:var(--ink);color:var(--paper);padding:84px 0 76px;margin:56px 0 0}
 .band q,.pull q{quotes:"« " " »" "“" "”"}
 .band blockquote{margin:0;font:400 clamp(40px,5.6vw,92px)/1 var(--display);letter-spacing:-.015em;max-width:1180px}
+.qwho{display:block;margin-top:18px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .band .who{margin-top:30px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#bdb8ad}
 html.en .band q,html.en .pull q{quotes:"“" "”"}
 /* chiffres */
@@ -156,7 +167,7 @@ html.en .band q,html.en .pull q{quotes:"“" "”"}
 .abody{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:72px;padding:48px 0 20px}
 @media(max-width:1000px){.abody{grid-template-columns:1fr;gap:30px}}
 .text{max-width:690px;font-size:19px;line-height:1.62}
-.text>p:first-of-type:first-letter{font:400 6.2em/.78 var(--display);float:left;margin:.07em .1em 0 0}
+.text>p.dc:first-letter{font:400 6.2em/.78 var(--display);float:left;margin:.07em .1em 0 0}
 .text h3{font:400 34px/1.05 var(--display);margin:46px 0 14px}
 .text p{margin:0 0 1.05em}
 .pull{margin:46px -40px 46px 0;padding:30px 0 30px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
@@ -319,9 +330,21 @@ def art(it: dict, lang: str) -> dict:
     """Normalise un article (ancien format brief : title/summary)."""
     p = it.get(lang) or {}
     return {"titre": p.get("titre") or p.get("title") or "", "chapo": p.get("chapo") or p.get("summary") or "",
-            "corps": p.get("corps") or [], "exergue": p.get("exergue") or "", "pour_comprendre": p.get("pour_comprendre") or [],
+            "corps": p.get("corps") or [], "pour_comprendre": p.get("pour_comprendre") or [],
             "ce_que_ca_change": p.get("ce_que_ca_change") or [], "inconnues": p.get("inconnues") or [],
-            "chiffre": p.get("chiffre") or {}}
+            "chiffre": p.get("chiffre") or {}, "exergue": _exergue(it, p.get("exergue") or "", lang)}
+
+
+def _exergue(it: dict, ex: str, lang: str) -> str:
+    """Une exergue tirée d'une citation reste dans la langue de la page (traduction, puis qui parle)."""
+    def n(t):
+        return re.sub(r"[^\w]+", " ", t.lower()).strip()
+    for c in it.get("citations") or []:
+        o = n(c.get("original", ""))
+        if o and ex and (n(ex) in o or o in n(ex)) and c.get(lang):
+            who = (c.get("qui") or "").split(",")[0]
+            return f"« {c[lang]} »" + (f" {who}" if who else "") if lang == "fr" else f"“{c[lang]}” {who}".strip()
+    return ex
 
 
 def collect_articles() -> list[dict]:
@@ -356,14 +379,21 @@ def article_page(it: dict, all_items: list[dict], inds: dict, site: dict) -> str
 
     def body(a: dict, lang: str) -> str:
         out = []
-        cites = it.get("citations") or []
+        def nz(t):
+            return re.sub(r"[^\w]+", " ", (t or "").lower()).strip()
+        core = nz(re.sub(r"^[«\"“]\s*(.*?)\s*[»\"”].*$", r"\1", a["exergue"].strip(), flags=re.S))
+        cites = [c for c in it.get("citations") or []
+                 if not (core and len(core) > 20 and (core in nz(c.get(lang)) or nz(c.get(lang)) in core))]
+        at = min(3, max(0, len(a["corps"]) - 2))
         for i, b in enumerate(a["corps"]):
             if b.get("intertitre"):
                 out.append(f"<h3>{E(b['intertitre'])}</h3>")
-            out.append(f"<p>{E(b.get('texte', ''))}</p>")
+            t = b.get("texte", "")
+            dc = ' class="dc"' if i == 0 and t[:1].isalpha() else ""
+            out.append(f"<p{dc}>{E(t)}</p>")
             if i == 1 and a["exergue"]:
-                out.append(f'<div class="pull"><blockquote><q>{E(a["exergue"])}</q></blockquote></div>')
-            if i == 3 and cites:
+                out.append(f'<div class="pull"><blockquote>{qx(a["exergue"])}</blockquote></div>')
+            if i == at and cites:
                 for c in cites[:2]:
                     txt = c.get(lang) or c.get("original", "")
                     orig = ""
@@ -457,7 +487,7 @@ def home(arts: list[dict], inds: list[dict], latest: dict | None, site: dict) ->
         band = ""
         ex_fr, ex_en = fr["exergue"], en["exergue"]
         if ex_fr:
-            band = (f'<section class="band"><div class="wrap">{TB("<blockquote><q>" + E(ex_fr) + "</q></blockquote>", "<blockquote><q>" + E(ex_en) + "</q></blockquote>")}'
+            band = (f'<section class="band"><div class="wrap">{TB("<blockquote>" + qx(ex_fr) + "</blockquote>", "<blockquote>" + qx(ex_en) + "</blockquote>")}'
                     f'<div class="who">{T("Extrait de", "From")} « {T(E(fr["titre"]), E(en["titre"]))} »</div></div></section>')
     else:
         lire = f'<p class="empty">{T("Ce matin, aucun sujet n’a été rapporté par deux médias indépendants. Plutôt qu’une information non recoupée, on préfère le silence. Retour demain, 6 h.", "This morning, no story was reported by two independent outlets. Rather than unverified news, we choose silence. Back tomorrow, 6 a.m.")}</p>'

@@ -251,7 +251,7 @@ LE TON
 - Interdits : « dans un monde où », « il est important de noter », « en conclusion », les superlatifs vides, les points d'exclamation.
 
 LA CONSTRUCTION
-1. Un titre qui donne envie (8 mots maximum), pas un résumé administratif.
+1. Un titre qui donne envie (8 mots maximum), pas un résumé administratif. Il ne nomme que des vêtements, lieux ou personnes présents dans le matériel (pas de « jean » si les articles parlent de t-shirts).
 2. Un chapô de 2 ou 3 phrases : le fait et pourquoi on devrait s'y intéresser.
 3. Le corps, 350 à 550 mots, en 4 à 6 paragraphes, avec 1 ou 2 intertitres courts :
    l'accroche (une image, un détail), le fait, le contexte (d'où ça vient, pourquoi maintenant), les enjeux (pour les personnes qui fabriquent, pour les usines, pour les marques, pour nous), la suite.
