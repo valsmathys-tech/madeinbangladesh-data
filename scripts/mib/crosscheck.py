@@ -27,6 +27,12 @@ def crosscheck_series(ind: dict, results: list[dict], min_sources: int = 2) -> d
         return {"status": "en_attente", "year": None, "value": None,
                 "reason": {"fr": "Aucune source n'a encore pu être lue.", "en": "No source could be read yet."}}
 
+    fiscal = {(s.get("publisher") or "").lower() for s in ind.get("sources", []) if s.get("period") == "fiscal_jul_jun"}
+    if fiscal and len(ok) >= 2:
+        res = _crosscheck_fiscal(ind, ok, fiscal, tol_abs, tol_rel)
+        if res:
+            return res
+
     publishers = {_publisher_key(r) for r in ok}
     years = sorted({y for r in ok for y in r["values"]}, reverse=True)
     for y in years:
@@ -55,6 +61,42 @@ def crosscheck_series(ind: dict, results: list[dict], min_sources: int = 2) -> d
         reason = {"fr": f"Seule une source couvre {y}.", "en": f"Only one source covers {y}."}
     return {"status": "a_confirmer", "year": y, "value": best["values"][y],
             "values_by_source": {best["publisher"]: best["values"][y]}, "reason": reason}
+
+
+def _fr(x: float) -> str:
+    return f"{x:.1f}".replace(".", ",")
+
+
+def _crosscheck_fiscal(ind: dict, ok: list[dict], fiscal: set, tol_abs, tol_rel) -> dict | None:
+    """Source principale en année civile, autre source en année budgétaire du Bangladesh (juillet à juin).
+    L'année budgétaire Y couvre juillet Y-1 à juin Y : on la compare à la moyenne des années civiles Y-1 et Y
+    de la source principale. Le chiffre affiché reste celui de la source principale (année civile)."""
+    sc = ind.get("scale") or 1
+    uf, ue = (ind.get("unit") or {}).get("fr", ""), (ind.get("unit") or {}).get("en", "")
+    main = ok[0]
+    others = [r for r in ok[1:] if _publisher_key(r) in fiscal]
+    if _publisher_key(main) in fiscal or not others:
+        return None
+    mv = main["values"]
+    y = max(mv)
+    py = type(y)(int(y) - 1)
+    for o in others:
+        ov = o["values"]
+        if y in ov and py in mv:
+            equiv = (mv[py] + mv[y]) / 2
+            same = _agree(equiv, ov[y], tol_abs, tol_rel)
+            vals = {main["publisher"]: mv[y], o["publisher"]: ov[y]}
+            if same:
+                return {"status": "recoupe", "year": y, "value": mv[y], "values_by_source": vals,
+                        "reason": {"fr": f"Les deux sources concordent une fois ramenées à la même période : "
+                                         f"moyenne {py}-{y} en année civile {_fr(equiv * sc)} {uf}, année budgétaire {py}-{y} "
+                                         f"{_fr(ov[y] * sc)} {uf}. Le chiffre affiché est celui de l'année civile {y}.",
+                                   "en": f"The two sources agree once put on the same period: {py}-{y} calendar-year average "
+                                         f"{equiv * sc:.1f} {ue}, fiscal year {py}-{y} {ov[y] * sc:.1f} {ue}. The figure shown is calendar year {y}."}}
+            return {"status": "a_confirmer", "year": y, "value": mv[y], "divergence": True, "values_by_source": vals,
+                    "reason": {"fr": f"Même ramenées à la même période, les sources divergent ({_fr(equiv * sc)} contre {_fr(ov[y] * sc)} {uf}).",
+                               "en": f"Even on the same period, the sources disagree ({equiv * sc:.1f} vs {ov[y] * sc:.1f} {ue})."}}
+    return None
 
 
 def crosscheck_fact(fact: dict, min_sources: int = 2) -> dict:

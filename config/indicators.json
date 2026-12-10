@@ -40,12 +40,13 @@
         "type": "imf",
         "indicator": "PCPIPCH",
         "publisher": "Fonds monétaire international",
-        "publisher_en": "International Monetary Fund"
+        "publisher_en": "International Monetary Fund",
+        "period": "fiscal_jul_jun"
       }
     ],
     "unknowns": {
-      "fr": "Les deux sources ne mesurent pas la même période : la Banque mondiale compte en année civile, le FMI en année budgétaire du Bangladesh (juillet à juin). Un écart entre elles ne veut donc pas dire qu'une des deux se trompe. Le chiffre affiché est celui de la Banque mondiale.",
-      "en": "The two sources do not measure the same period: the World Bank uses the calendar year, the IMF uses Bangladesh's fiscal year (July to June). A gap between them does not mean either is wrong. The figure shown is the World Bank's."
+      "fr": "La Banque mondiale compte en année civile, le FMI en année budgétaire du Bangladesh (juillet à juin). Pour les comparer, le robot ramène les deux sur la même période. Le chiffre affiché est celui de la Banque mondiale (année civile).",
+      "en": "The World Bank uses the calendar year, the IMF Bangladesh's fiscal year (July to June). To compare them, the robot puts both on the same period. The figure shown is the World Bank's (calendar year)."
     }
   },
   {
@@ -80,12 +81,13 @@
         "type": "manual",
         "key": "importations-ue",
         "publisher": "Export Promotion Bureau (Bangladesh)",
-        "publisher_en": "Export Promotion Bureau (Bangladesh)"
+        "publisher_en": "Export Promotion Bureau (Bangladesh)",
+        "period": "fiscal_jul_jun"
       }
     ],
     "unknowns": {
-      "fr": "La seconde source, les exportations déclarées par le Bangladesh (Export Promotion Bureau), est publiée en PDF : elle est relevée à la main. Tant qu'elle n'est pas saisie, le chiffre reste « à confirmer ».",
-      "en": "The second source, exports reported by Bangladesh (Export Promotion Bureau), is published as PDF and recorded by hand. Until it is entered, the figure remains “to be confirmed”."
+      "fr": "Deux sources : Eurostat (importations de l'UE, année civile, en euros) et l'Export Promotion Bureau du Bangladesh (exportations vers l'UE, année budgétaire de juillet à juin, en dollars, relevé à la main). Pour les comparer, le robot convertit les dollars au cours moyen de la Banque centrale européenne et ramène les deux sur la même période. Le chiffre affiché est celui d'Eurostat.",
+      "en": "Two sources: Eurostat (EU imports, calendar year, in euros) and Bangladesh's Export Promotion Bureau (exports to the EU, July-to-June fiscal year, in dollars, recorded by hand). To compare them, the robot converts dollars at the European Central Bank average rate and puts both on the same period. The figure shown is Eurostat's."
     }
   },
   {

@@ -164,12 +164,32 @@ def manual(src: dict) -> dict:
     rows = (load(DATA / "manual.json", {}) or {}).get(src["key"], [])
     out["api_url"] = None
     out["url"] = rows[-1]["url"] if rows else None
-    out["values"] = {str(r["year"]): float(r["value"]) for r in rows}
+    vals = {}
+    for r in rows:
+        if r.get("currency") == "USD":
+            # Relevé en dollars : converti en euros au cours moyen BCE de la période (calculé à chaque passage).
+            r["eur_per_usd"], r["ecb_url"] = ecb_usd_rate(r["period"])
+            r["value"] = round(float(r["value_usd"]) / r["eur_per_usd"])
+        vals[str(r["year"])] = float(r["value"])
+    out["values"] = vals
     out["entries"] = rows
     if not rows:
         raise FetchError("Aucun relevé manuel saisi pour l'instant (data/manual.json).")
     out["retrieved_at"] = rows[-1].get("published") or out["retrieved_at"]
     return out
+
+
+def ecb_usd_rate(period: str) -> tuple[float, str]:
+    """Cours moyen USD pour 1 EUR (Banque centrale européenne) sur une période « AAAA-MM/AAAA-MM »."""
+    start, end = period.split("/")
+    url = (f"https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?startPeriod={start}&endPeriod={end}"
+           "&format=jsondata")
+    payload = fetch_json(url, headers={"Accept": "application/json"})
+    obs = payload["dataSets"][0]["series"]["0:0:0:0:0"]["observations"]
+    rates = [v[0] for v in obs.values() if v and v[0]]
+    if not rates:
+        raise FetchError("Cours BCE introuvables pour " + period)
+    return round(sum(rates) / len(rates), 4), url
 
 
 FETCHERS = {

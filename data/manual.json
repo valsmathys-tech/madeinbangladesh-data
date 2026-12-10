@@ -1,4 +1,16 @@
 {
-  "_comment": "Valeurs relevées à la main dans des documents non lisibles par le robot (PDF, rapports). Une entrée par année. Ajouter : value (en euros), year, url, published, quote.",
-  "importations-ue": []
+  "_comment": "Valeurs relevées à la main dans des documents non lisibles par le robot (PDF, rapports). Une entrée par année. Champs : year, value (en euros) OU value_usd + currency \"USD\" + period \"AAAA-MM/AAAA-MM\" (converti au cours moyen BCE), url, published, quote.",
+  "importations-ue": [
+    {
+      "year": 2025,
+      "value_usd": 19710000000,
+      "currency": "USD",
+      "period": "2024-07/2025-06",
+      "note": "Exportations de vêtements du Bangladesh vers l'UE, année budgétaire 2024-2025 (juillet à juin), chiffres de l'Export Promotion Bureau.",
+      "url": "https://en.prothomalo.com/business/local/1j497m47d9",
+      "publisher_relay": "Prothom Alo",
+      "quote": "valued at $19.71 billion",
+      "published": "2025-07"
+    }
+  ]
 }
