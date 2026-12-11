@@ -92,6 +92,7 @@ def page(title: str, body: str, active: str, site: dict, depth: int = 0) -> str:
     name = site["name"]
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>{E(title)} · {E(name['fr'])} · {E(site['brand'])}</title>
 <meta name="description" content="{E(site['tagline']['fr'])} / {E(site['tagline']['en'])}">
 {font}<style>{CSS}</style></head><body>
