@@ -63,7 +63,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:48px 0 14
 .badge.recoupe{background:var(--green);color:#fff}
 .badge.a_confirmer{border:1px solid var(--red);color:var(--red)}
 .badge.en_attente{border:1px solid var(--grey);color:var(--grey)}
-details{margin-top:14px;border-top:1px dashed var(--line)}
+details{margin-top:14px;border-top:1px solid var(--line)}
 summary{cursor:pointer;padding:10px 0;font-size:14px;text-transform:uppercase;letter-spacing:.06em;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:before{content:"+ ";}details[open] summary:before{content:"− "}
@@ -177,7 +177,7 @@ def indicator_card(ind: dict, site: dict, full: bool) -> str:
 
 def brief_html(brief: dict, site: dict) -> str:
     if not brief or not brief.get("items"):
-        return '<p class="empty">Aucun sujet rapporté par au moins deux médias indépendants aujourd\'hui. Rien n\'est publié plutôt qu\'une information non recoupée. / No story reported by at least two independent outlets today.</p>'
+        return '<p class="empty">Aucun sujet retenu cette semaine. / No story selected this week.</p>'
     out = []
     for it in brief["items"]:
         srcs = " · ".join(f'<a href="{E(s["url"])}">{E(s["outlet"])}</a>' for s in it["sources"])
@@ -186,10 +186,11 @@ def brief_html(brief: dict, site: dict) -> str:
             '<article class="item">'
             + bi(f"<h3>{E(it['fr']['title'])}</h3><p>{E(it['fr']['summary'])}</p><ul class='kw'>{kws('fr')}</ul>",
                  f"<h3>{E(it['en']['title'])}</h3><p>{E(it['en']['summary'])}</p><ul class='kw'>{kws('en')}</ul>", nolabel=True)
-            + f'<p class="srcs">{badge("recoupe")} {len(it["sources"])} médias / outlets : {srcs}</p></article>')
+            + f'<p class="srcs">{badge(it.get("status", "recoupe"))} {len(it["sources"])} média(s) / outlet(s) : {srcs}</p></article>')
     by = brief.get("ai", "")
-    out.append(f'<p class="meta">Brief du {E(date_txt(brief["date"], "fr"))} · {brief["stats"]["articles_read"]} articles lus, '
-               f'{brief["stats"]["confirmed"]} sujet(s) recoupé(s) publié(s), {brief["stats"]["single_source"]} sujet(s) à une seule source écarté(s) · rédaction : {E(by)}, relue avant publication.</p>')
+    st = brief["stats"]
+    out.append(f'<p class="meta">Sélection du {E(date_txt(brief["date"], "fr"))} · {st["relevant"]} articles sur le textile lus, '
+               f'{st["confirmed"]} sujet(s) recoupé(s), {st["single_source"]} à confirmer · rédaction : {E(by)}, relue avant publication.</p>')
     return "".join(out)
 
 
@@ -210,7 +211,7 @@ def build() -> None:
                f"<p class='lede'>{E(site['tagline']['en'])} Figures are collected every morning and cross-checked between at least two independent sources. Anything that is not is flagged “to be confirmed”.</p>")
     cards = "".join(indicator_card(i, site, full=False) for i in inds)
     home = (f"<h1>{E(site['name']['fr'])} / {E(site['name']['en'])}{provisional}</h1>{intro}"
-            f"<h2>Le brief du jour · Today's brief {('— ' + E(date_txt(latest['date'], 'fr'))) if latest else ''}</h2>{brief_html(latest, site)}"
+            f"<h2>La sélection de la semaine · This week's selection {('— ' + E(date_txt(latest['date'], 'fr'))) if latest else ''}</h2>{brief_html(latest, site)}"
             f"<h2>Les chiffres · The figures</h2>{cards}")
     (OUT / "index.html").write_text(page("Aujourd'hui", home, "today", site), encoding="utf-8")
 
@@ -221,11 +222,11 @@ def build() -> None:
     for b in briefs:
         d = load(b)
         (OUT / "brief" / f"{d['date']}.html").write_text(
-            page(f"Brief {d['date']}", f"<h1>Brief — {E(date_txt(d['date'], 'fr'))}</h1>{brief_html(d, site)}", "archive", site, depth=1), encoding="utf-8")
-        titles = "; ".join(i["fr"]["title"] for i in d["items"][:3]) or "aucun sujet recoupé"
+            page(f"Sélection {d['date']}", f"<h1>Sélection du {E(date_txt(d['date'], 'fr'))}</h1>{brief_html(d, site)}", "archive", site, depth=1), encoding="utf-8")
+        titles = "; ".join(i["fr"]["title"] for i in d["items"][:3]) or "aucun sujet"
         rows.append(f'<tr><td><a href="brief/{E(d["date"])}.html">{E(date_txt(d["date"], "fr"))}</a></td><td class="n">{len(d["items"])}</td><td>{E(titles)}</td></tr>')
-    arch = "<table><tr><th>Date</th><th>Sujets</th><th>Titres</th></tr>" + "".join(rows) + "</table>" if rows else '<p class="empty">Premier brief à venir.</p>'
-    (OUT / "veille.html").write_text(page("Archives", f"<h1>Archives du brief / Brief archive</h1>{arch}", "archive", site), encoding="utf-8")
+    arch = "<table><tr><th>Date</th><th>Sujets</th><th>Titres</th></tr>" + "".join(rows) + "</table>" if rows else '<p class="empty">Première sélection à venir.</p>'
+    (OUT / "veille.html").write_text(page("Archives", f"<h1>Archives / Archive</h1>{arch}", "archive", site), encoding="utf-8")
 
     series = [load(p) for p in sorted((DATA / "series").glob("serie-*.json"))]
     if series:
@@ -241,13 +242,13 @@ def build() -> None:
 <p><strong>Le statut est calculé, jamais saisi.</strong> Le robot compare les sources chaque matin ; un changement brusque est relu par un humain avant d'être publié.</p>
 <p><strong>Trois niveaux de lecture.</strong> Les mots-clés, une phrase claire, puis le détail : chaque source, sa valeur, sa date, un lien pour vérifier et les données brutes.</p>
 <p><strong>Le rôle de l'IA.</strong> Elle reformule et traduit, elle n'invente rien. Tout texte qu'elle produit est vérifié automatiquement : chaque nombre doit figurer dans les sources, sinon le texte est refusé et remplacé par un texte type.</p>
-<p><strong>Le brief.</strong> Un sujet n'est publié que si deux médias indépendants le rapportent. Chaque brief est relu avant publication.</p>
+<p><strong>La sélection de la semaine.</strong> Un sujet rapporté par au moins deux médias indépendants est « recoupé ». Un sujet important rapporté par un seul média est publié « à confirmer », attribué à ce média. Chaque sélection est relue avant publication.</p>
 <p><strong>Corrections.</strong> Chaque page porte un lien « signaler une erreur ». Toutes les modifications sont conservées et consultables.</p>"""
     method_en = f"""<p><strong>Never a single source.</strong> A figure is marked “cross-checked” only if at least {rules['min_independent_sources']} independent sources give the same value. Otherwise it is published “to be confirmed”, with the reason.</p>
 <p><strong>The status is computed, never typed.</strong> The robot compares sources every morning; a sudden change is reviewed by a person before publication.</p>
 <p><strong>Three reading levels.</strong> Keywords, one clear sentence, then the detail: every source, its value, its date, a link to check it and the raw data.</p>
 <p><strong>The role of AI.</strong> It rephrases and translates; it invents nothing. Every text it produces is checked automatically: each number must appear in the sources, otherwise the text is rejected and replaced by a template.</p>
-<p><strong>The brief.</strong> A story is published only if two independent outlets report it. Every brief is reviewed before publication.</p>
+<p><strong>The weekly selection.</strong> A story reported by at least two independent outlets is “cross-checked”. An important story reported by a single outlet is published “to be confirmed” and attributed to that outlet. Every selection is reviewed before publication.</p>
 <p><strong>Corrections.</strong> Every page has a “report an error” link. All changes are kept and can be consulted.</p>"""
     (OUT / "methode.html").write_text(page("Méthode", f"<h1>Méthode / Method</h1>{bi(method_fr, method_en)}", "method", site), encoding="utf-8")
 

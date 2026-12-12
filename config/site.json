@@ -1,11 +1,20 @@
 {
-  "name": {"fr": "Le Fil", "en": "The Thread"},
-  "name_is_provisional": true,
+  "name": {
+    "fr": "Derrière l'étiquette",
+    "en": "Behind the label"
+  },
+  "name_is_provisional": false,
   "brand": "Made in Bangladesh",
-  "tagline": {"fr": "Ce qu'il y a derrière l'étiquette, sourcé et daté.", "en": "What lies behind the label, sourced and dated."},
+  "tagline": {
+    "fr": "Ce qu'il y a derrière l'étiquette, sourcé et daté.",
+    "en": "What lies behind the label, sourced and dated."
+  },
   "base_url": "",
   "repo": "valsmathys-tech/madeinbangladesh-data",
   "adobe_fonts_kit": "",
-  "max_brief_items": 6,
-  "stale_pr_days": 3
+  "max_brief_items": 5,
+  "stale_pr_days": 6,
+  "max_single_source_items": 3,
+  "brief_weekday": 0,
+  "brief_weekday_help": "Jour de la sélection hebdomadaire : 0 = lundi, 6 = dimanche. Les autres jours, le robot met seulement les articles de côté."
 }

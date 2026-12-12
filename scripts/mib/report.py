@@ -1,4 +1,4 @@
-"""Rapport de relecture : le corps de la demande de validation envoyée chaque matin."""
+"""Rapport de relecture : le corps de la demande de validation de la sélection de la semaine."""
 from __future__ import annotations
 
 from . import ai
@@ -8,21 +8,24 @@ from .common import ROOT, config, today
 def write(rc: dict, rb: dict) -> str:
     b, rev = rb["brief"], rb["review"]
     site = config("site")
-    L = [f"## Brief du {today()} : à relire avant publication", ""]
+    L = [f"## Derrière l'étiquette, sélection du {today()} : à relire avant publication", ""]
     L.append(f"**Pour publier :** clique sur *Merge pull request*, puis *Confirm*. Le site se met à jour en deux minutes.")
     L.append("**Pour corriger :** ouvre *Files changed*, clique sur les trois points du fichier `data/briefs/…json`, puis *Edit file*. "
              "Change le texte entre guillemets, enregistre, puis publie.")
     L.append("**Pour ne pas publier :** clique sur *Close pull request*. Sans réponse, la demande se ferme seule au bout de "
              f"{site['stale_pr_days']} jours.")
     L.append("")
-    L.append(f"Rédaction : {ai.label()} · {b['stats']['articles_read']} articles lus · {b['stats']['relevant']} sur le textile · "
-             f"{b['stats']['confirmed']} sujet(s) recoupé(s) par deux médias ou plus.")
-    L.append("**Pour un article long :** écris en commentaire `article long 1` (le numéro de la brève). "
+    st = b["stats"]
+    L.append(f"Rédaction : {ai.label()} · {st['relevant']} articles sur le textile mis de côté cette semaine · "
+             f"{st['topics']} sujets · {st['confirmed']} recoupé(s) par deux médias ou plus · "
+             f"{st['single_source']} à confirmer (un seul média, attribué dans le texte).")
+    L.append("**Pour un article long :** écris en commentaire `article long 1` (le numéro du sujet). "
              "L'article complet arrive ici en commentaire en quelques minutes, à relire avant de publier.")
     L.append("")
     if b["items"]:
         for i, it in enumerate(b["items"], 1):
-            L.append(f"### {i}. {it['fr']['title']}")
+            tag = "Recoupé" if it.get("status", "recoupe") == "recoupe" else "À confirmer"
+            L.append(f"### {i}. {it['fr']['title']} ({tag})")
             L.append(it["fr"]["summary"])
             if it["fr"].get("why"):
                 L.append(f"**Pourquoi ça compte :** {it['fr']['why']}")
@@ -32,12 +35,13 @@ def write(rc: dict, rb: dict) -> str:
                 L.append("> Traduction en attente : l'IA n'a pas répondu. Le texte anglais est celui de la source.")
             L.append("")
     else:
-        L.append("_Aucun sujet recoupé aujourd'hui : rien ne sera publié dans le brief._")
+        L.append("_Aucun sujet retenu cette semaine : rien ne sera publié._")
         L.append("")
     if rev["unconfirmed"]:
-        L.append("<details><summary>Sujets écartés car rapportés par un seul média (" + str(len(rev["unconfirmed"])) + ")</summary>\n")
+        L.append("<details><summary>Sujets laissés de côté cette semaine (" + str(len(rev["unconfirmed"])) + ")</summary>\n")
+        L.append("Classés par importance (1 à 5, estimée par l'IA). Pour en ajouter un, dis-le en commentaire.\n")
         for u in rev["unconfirmed"]:
-            L.append(f"- {u['title']} ({u['outlet']}) {u['url']}")
+            L.append(f"- [{u.get('importance', '?')}/5, {u.get('sources', 1)} média(s)] {u['title']} ({u['outlet']}) {u['url']}")
         L.append("\n</details>\n")
     if rev["rejected"]:
         L.append("<details><summary>Textes refusés par les garde-fous (" + str(len(rev["rejected"])) + ")</summary>\n")
