@@ -105,11 +105,12 @@ class WeeklySelection(unittest.TestCase):
         return {"items": [{"outlet": o, "title": f"Story {o} {importance} {i}", "summary": "", "url": f"https://x/{o}{importance}{i}",
                            "published": date} for i, o in enumerate(outlets)], "importance": importance}
 
-    def test_cross_checked_first_then_important_single(self):
-        groups = [self._g(["A"], 5), self._g(["A", "B"], 2), self._g(["C"], 2), self._g(["D"], 4), self._g(["E"], 3)]
+    def test_importance_first_then_cross_checked(self):
+        groups = [self._g(["A"], 5), self._g(["A", "B"], 2), self._g(["C"], 2), self._g(["D"], 4), self._g(["E"], 3),
+                  self._g(["F", "G"], 4)]
         cands, left = brief.select(groups, max_items=5, max_single=2)
-        self.assertEqual(len(brief.outlets(cands[0]["items"])), 2)
-        self.assertEqual([g["importance"] for g in cands[1:]], [5, 4, 3])
+        self.assertEqual([g["importance"] for g in cands], [5, 4, 4, 3, 2])
+        self.assertEqual(len(brief.outlets(cands[1]["items"])), 2)  # à importance égale, le recoupé passe devant
         self.assertEqual(len(left), 1)
 
     def test_minor_single_source_left_aside(self):

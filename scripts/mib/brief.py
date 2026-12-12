@@ -301,11 +301,11 @@ def ai_cluster(items: list[dict]) -> list[dict] | None:
 
 
 def select(groups: list[dict], max_items: int, max_single: int) -> tuple[list[dict], list[dict]]:
-    """Candidats dans l'ordre de passage : recoupés d'abord, puis par importance et fraîcheur. Les sujets à une
+    """Candidats dans l'ordre de passage : importance d'abord, puis recoupé avant source unique, puis fraîcheur. Les sujets à une
     seule source ne sont candidats que s'ils sont importants (3 et plus). La rédaction s'arrête dès que max_items
     sujets sont écrits (un sujet refusé laisse sa place au suivant) ; max_single limite les sujets à une source."""
     def key(g):
-        return (len(outlets(g["items"])) >= 2, g["importance"], max((x.get("published") or "") for x in g["items"]))
+        return (g["importance"], len(outlets(g["items"])) >= 2, max((x.get("published") or "") for x in g["items"]))
     ranked = sorted(groups, key=key, reverse=True)
     cands, left = [], []
     for g in ranked:

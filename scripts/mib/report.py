@@ -39,7 +39,7 @@ def write(rc: dict, rb: dict) -> str:
         L.append("")
     if rev["unconfirmed"]:
         L.append("<details><summary>Sujets laissés de côté cette semaine (" + str(len(rev["unconfirmed"])) + ")</summary>\n")
-        L.append("Classés par importance (1 à 5, estimée par l'IA). Pour en ajouter un, dis-le en commentaire.\n")
+        L.append("Classés par importance (1 à 5, estimée par l'IA).\n")
         for u in rev["unconfirmed"]:
             L.append(f"- [{u.get('importance', '?')}/5, {u.get('sources', 1)} média(s)] {u['title']} ({u['outlet']}) {u['url']}")
         L.append("\n</details>\n")
