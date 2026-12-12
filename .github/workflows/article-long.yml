@@ -20,7 +20,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' || (github.event.issue.pull_request &&
       github.event.comment.author_association == 'OWNER' &&
-      startsWith(github.event.issue.title, 'Brief du') &&
+      (startsWith(github.event.issue.title, 'Brief du') || startsWith(github.event.issue.title, 'Sélection du')) &&
       contains(github.event.comment.body, 'article long'))
     runs-on: ubuntu-latest
     timeout-minutes: 15

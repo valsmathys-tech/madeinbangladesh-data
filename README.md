@@ -5,22 +5,22 @@ Le robot de Made in Bangladesh. Chaque matin, il :
 1. **relève les chiffres** (inflation, importations de l'UE, accès au marché européen, usines, salaire minimum) auprès de plusieurs sources ;
 2. **les croise** : un chiffre n'est « recoupé » que si deux sources indépendantes concordent, sinon il est publié « à confirmer », avec la raison ;
 3. **les reformule** en trois niveaux (mots-clés, phrase claire, détail sourcé), en français et en anglais ;
-4. **lit la presse bangladaise** et rédige le brief du jour, en ne gardant que ce que deux médias indépendants rapportent ;
-5. **t'envoie le brief à relire** (demande de validation GitHub, avec notification par e-mail) ; tu le publies d'un clic ;
+4. **lit la presse chaque jour** et met de côté les articles sur le textile ; le **lundi**, il regroupe ceux de la semaine par fait et rédige la sélection « Derrière l'étiquette » : sujets recoupés par deux médias indépendants, puis quelques sujets importants à un seul média, publiés « à confirmer » ;
+5. **t'envoie la sélection à relire** (demande de validation GitHub, avec notification par e-mail) ; tu le publies d'un clic ;
 6. **met le site à jour**.
 
-## Au quotidien
+## Chaque semaine
 
-- **Publier le brief** : ouvre la demande « Brief du … à relire », puis *Merge pull request* → *Confirm*.
+- **Publier la sélection** : ouvre la demande « Sélection du … à relire », puis *Merge pull request* → *Confirm*.
 - **Corriger** : *Files changed* → *…* → *Edit file* sur `data/briefs/…json`, puis publie.
 - **Ne pas publier** : *Close pull request*. Sans réponse, elle se ferme seule après 3 jours.
-- **Lancer le robot à la main** : onglet *Actions* → *Veille quotidienne* → *Run workflow*.
+- **Lancer le robot à la main** : onglet *Actions* → *Veille quotidienne et sélection de la semaine* → *Run workflow* (case « Rédiger la sélection maintenant » pour ne pas attendre le lundi).
 
 ## Ce que tu peux modifier sans coder
 
 | Fichier | Ce qu'il contient |
 |---|---|
-| `config/site.json` | Nom de la veille, phrase d'accroche, police Adobe Fonts (`adobe_fonts_kit`), nombre de sujets par brief |
+| `config/site.json` | Nom de la veille, phrase d'accroche, police Adobe Fonts (`adobe_fonts_kit`), nombre de sujets par sélection (`max_brief_items`), dont sujets à un seul média (`max_single_source_items`), jour de la sélection (`brief_weekday`) |
 | `config/rules.json` | Règles de la charte : mots interdits, noms à ne pas citer, style, seuil d'alerte |
 | `config/feeds.json` | Médias lus chaque matin et mots-clés du textile |
 | `config/indicators.json` | Les indicateurs et leurs sources |
@@ -33,7 +33,7 @@ Après une modification, le site se republie seul.
 ## Réglages du dépôt
 
 - **Secrets** (*Settings → Secrets and variables → Actions*) : `MISTRAL_API_KEY` (ou `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`), et plus tard `OSHUB_API_TOKEN` (Open Supply Hub).
-- **Variable** `AUTO_PUBLISH` = `true` : le brief est publié sans relecture. À n'activer qu'après quelques mois de relecture.
+- **Variable** `AUTO_PUBLISH` = `true` : la sélection est publiée sans relecture. À n'activer qu'après quelques mois de relecture.
 - **Pages** : source *GitHub Actions*.
 
 ## Traçabilité

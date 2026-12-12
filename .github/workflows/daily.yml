@@ -1,9 +1,14 @@
-name: Veille quotidienne
+name: Veille quotidienne et sélection de la semaine
 
 on:
   schedule:
     - cron: "0 5 * * *"   # 6 h à Paris en hiver, 7 h en été
   workflow_dispatch:
+    inputs:
+      selection:
+        description: "Rédiger la sélection maintenant (sans attendre le lundi)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,6 +37,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MIB_AI_MODEL: ${{ vars.MIB_AI_MODEL }}
           OSHUB_API_TOKEN: ${{ secrets.OSHUB_API_TOKEN }}
+          MIB_FORCE_BRIEF: ${{ inputs.selection }}
         run: python scripts/run.py daily
 
       - name: Tests
@@ -47,17 +53,17 @@ jobs:
           git config user.name "Made in Bangladesh (robot)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # 1. Les chiffres, l'historique et le journal partent directement : ils sont tracés et recoupés.
-          git add data/indicators.json data/history data/logs
+          # 1. Les chiffres, l'historique, le journal et la réserve d'articles partent directement : ils sont tracés.
+          git add data/indicators.json data/history data/logs data/pool
           if ! git diff --cached --quiet; then
             git commit -m "Chiffres du $DAY"
             git push origin HEAD:main
           fi
 
-          # 2. Le brief.
+          # 2. La sélection (le lundi, ou sur demande) : seulement si le fichier du jour a été écrit.
           if [ "$AUTO_PUBLISH" = "true" ]; then
             git add data/briefs
-            git diff --cached --quiet || { git commit -m "Brief du $DAY (publication automatique)"; git push origin HEAD:main; }
+            git diff --cached --quiet || { git commit -m "Sélection du $DAY (publication automatique)"; git push origin HEAD:main; }
           elif [ -f "data/briefs/$DAY.json" ]; then
             BR="brief/$DAY"
             REPO="${{ github.repository }}"
@@ -66,12 +72,12 @@ jobs:
             gh api "repos/$REPO/git/refs" -f ref="refs/heads/$BR" -f sha="$BASE" >/dev/null 2>&1 \
               || gh api -X PATCH "repos/$REPO/git/refs/heads/$BR" -f sha="$BASE" -F force=true >/dev/null
             OLD=$(gh api "repos/$REPO/contents/data/briefs/$DAY.json?ref=$BR" -q .sha 2>/dev/null || true)
-            ARGS=(-f message="Brief du $DAY" -f branch="$BR" -f content="$(base64 -w0 "data/briefs/$DAY.json")")
+            ARGS=(-f message="Sélection du $DAY" -f branch="$BR" -f content="$(base64 -w0 "data/briefs/$DAY.json")")
             [ -n "$OLD" ] && ARGS+=(-f sha="$OLD")
             gh api -X PUT "repos/$REPO/contents/data/briefs/$DAY.json" "${ARGS[@]}" >/dev/null
             if ! gh pr list --head "$BR" --state open --json number -q '.[0].number' | grep -q .; then
-              gh pr create --base main --head "$BR" --title "Brief du $DAY à relire" --body-file _report.md \
-                --assignee "${{ github.repository_owner }}" || gh pr create --base main --head "$BR" --title "Brief du $DAY à relire" --body-file _report.md
+              gh pr create --base main --head "$BR" --title "Sélection du $DAY à relire" --body-file _report.md \
+                --assignee "${{ github.repository_owner }}" || gh pr create --base main --head "$BR" --title "Sélection du $DAY à relire" --body-file _report.md
             else
               N=$(gh pr list --head "$BR" --state open --json number -q '.[0].number')
               gh pr edit "$N" --body-file _report.md
@@ -84,7 +90,7 @@ jobs:
           gh pr list --state open --json number,headRefName -q '.[] | select(.headRefName|startswith("brief/")) | "\(.number) \(.headRefName)"' |
           while read N REF; do
             D=${REF#brief/}
-            if [[ "$D" < "$LIMIT" ]]; then gh pr close "$N" --delete-branch --comment "Non relu à temps : ce brief n'est pas publié."; fi
+            if [[ "$D" < "$LIMIT" ]]; then gh pr close "$N" --delete-branch --comment "Non relue à temps : cette sélection n'est pas publiée."; fi
           done
 
           # 4. Mise en ligne du site.

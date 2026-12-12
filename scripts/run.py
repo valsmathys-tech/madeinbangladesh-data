@@ -1,9 +1,10 @@
 """Point d'entrée du robot.
 
   python scripts/run.py collect   relève et croise les indicateurs
-  python scripts/run.py brief     rédige le brief du jour
+  python scripts/run.py brief     rédige la sélection de la semaine (sans attendre le jour prévu)
   python scripts/run.py build     construit le site dans _site/
-  python scripts/run.py daily     les trois, et écrit le rapport de relecture (_report.md)
+  python scripts/run.py daily     chaque jour : chiffres, articles mis de côté, site ; le jour de la sélection
+                                  (config/site.json, brief_weekday) rédige aussi la sélection et _report.md
   python scripts/run.py long N    article long de la brève n° N du dernier brief (_long.md)
 """
 import sys
@@ -19,16 +20,20 @@ def main(cmd: str) -> None:
         print(collect.run())
     elif cmd == "brief":
         r = brief.run()
+        report.write({"anomalies": [], "changes": [], "errors": []}, r)
         print(r["brief"]["stats"])
     elif cmd == "build":
         site.build()
         print("_site/ construit")
     elif cmd == "daily":
         rc = collect.run()
-        rb = brief.run()
-        report.write(rc, rb)
+        g = brief.gather()
+        print(f"Articles lus : {g['articles_read']}, sur le textile : {g['relevant']}, en réserve : {g['pool']}")
+        if brief.is_brief_day():
+            rb = brief.run(g)
+            report.write(rc, rb)
+            print(open("_report.md", encoding="utf-8").read())
         site.build()
-        print(open("_report.md", encoding="utf-8").read())
     elif cmd == "long":
         md = longform.run(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
         Path("_long.md").write_text(md, encoding="utf-8")

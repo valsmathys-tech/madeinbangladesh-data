@@ -99,5 +99,52 @@ class Clustering(unittest.TestCase):
         self.assertIn("17,000", multi[0][0]["title"])
 
 
+
+class WeeklySelection(unittest.TestCase):
+    def _g(self, outlets, importance, date="2026-12-10"):
+        return {"items": [{"outlet": o, "title": f"Story {o} {importance} {i}", "summary": "", "url": f"https://x/{o}{importance}{i}",
+                           "published": date} for i, o in enumerate(outlets)], "importance": importance}
+
+    def test_cross_checked_first_then_important_single(self):
+        groups = [self._g(["A"], 5), self._g(["A", "B"], 2), self._g(["C"], 2), self._g(["D"], 4), self._g(["E"], 3)]
+        chosen, left = brief.select(groups, max_items=5, max_single=2)
+        self.assertEqual(len(brief.outlets(chosen[0]["items"])), 2)
+        singles = [g for g in chosen if len(brief.outlets(g["items"])) == 1]
+        self.assertEqual([g["importance"] for g in singles], [5, 4])
+        self.assertEqual(len(left), 2)
+
+    def test_minor_single_source_left_aside(self):
+        chosen, left = brief.select([self._g(["A"], 2)], max_items=5, max_single=3)
+        self.assertEqual(chosen, [])
+
+    def test_pool_keeps_recent_and_dedupes(self):
+        tmp = Path(tempfile.mkdtemp())
+        with mock.patch.object(brief, "POOL", tmp):
+            today = brief.now().date().isoformat()
+            a = {"outlet": "A", "title": "T1", "url": "https://x/1?utm=1", "summary": "", "published": today}
+            old = {"outlet": "B", "title": "T2", "url": "https://x/2", "summary": "", "published": "2020-01-01"}
+            brief.pool_add([a, old])
+            out = brief.pool_add([dict(a, url="https://x/1")])
+            self.assertEqual([x["title"] for x in out], ["T1"])
+        shutil.rmtree(tmp)
+
+    def test_run_without_ai(self):
+        tmp = Path(tempfile.mkdtemp())
+        today = brief.now().date().isoformat()
+        pool = {"items": [
+            {"outlet": "Outlet A", "title": "Minimum wage for garment workers set at Tk 17,000", "url": "https://a/1", "summary": "", "published": today},
+            {"outlet": "Outlet B", "title": "Garment workers minimum wage Tk 17,000 announced", "url": "https://b/1", "summary": "", "published": today}]}
+        (tmp / "pool").mkdir()
+        (tmp / "pool" / "reserve.json").write_text(json.dumps(pool))
+        (tmp / "briefs").mkdir()
+        with mock.patch.object(brief, "DATA", tmp), mock.patch.object(brief, "POOL", tmp / "pool"), \
+                mock.patch.object(brief.ai, "provider", return_value=None), \
+                mock.patch.object(brief.fulltext, "article_text", side_effect=lambda u: (u, "")):
+            r = brief.run({"articles_read": 2, "relevant": 2, "pool": 2, "feed_errors": []})
+        self.assertEqual(len(r["brief"]["items"]), 1)
+        self.assertEqual(r["brief"]["items"][0]["status"], "recoupe")
+        shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()
