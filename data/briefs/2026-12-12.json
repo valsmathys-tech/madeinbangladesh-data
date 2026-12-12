@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T06:17:56+00:00",
+  "ai": "anthropic:claude-haiku-5-5",
+  "stats": {
+    "articles_read": 46,
+    "relevant": 7,
+    "topics": 6,
+    "confirmed": 0,
+    "single_source": 6,
+    "rejected": 0
+  },
+  "items": []
+}
