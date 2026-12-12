@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-12",
+  "period": "semaine",
+  "generated_at": "2026-12-12T19:13:29+00:00",
+  "ai": "anthropic:claude-haiku-5-5",
+  "stats": {
+    "articles_read": 177,
+    "relevant": 75,
+    "topics": 28,
+    "confirmed": 4,
+    "single_source": 1,
+    "left_aside": 23,
+    "rejected": 0
+  },
+  "items": [
+    {
+      "id": "9e69b6b40a",
+      "fr": {
+        "title": "Bangladesh : des commandes réorientées vers l'Inde et l'Asie du Sud-Est",
+        "summary": "Selon The Cool Down, citant une enquête de Reuters, près de 10 % des commandes mensuelles des enseignes mondiales au Bangladesh ont été réorientées vers d'autres pays d'Asie au cours des deux premières semaines de novembre, soit environ 254 millions de dollars. L'Inde a reçu la plus grande part, et le Cambodge, le Vietnam et l'Indonésie ont aussi reçu des commandes. Un accord conclu fin novembre fixe le salaire minimum à 18 000 takas par mois, nettement en dessous de l'objectif des ouvriers.",
+        "why": "Une marque qui achète des vêtements fabriqués au Bangladesh peut voir ses fournisseurs et ses prix changer, car le secteur signale une hausse des coûts salariaux alors que les acheteurs demandent des prix plus bas.",
+        "keywords": [
+          "Bangladesh",
+          "commandes textiles",
+          "salaire minimum"
+        ]
+      },
+      "en": {
+        "title": "Bangladesh: orders shift to India and Southeast Asia",
+        "summary": "According to The Cool Down, citing a Reuters investigation, nearly 10% of monthly Bangladesh orders from global retailers were redirected to other Asian countries during the first two weeks of November, worth about $254 million. India received the largest share, while Cambodia, Vietnam and Indonesia also received orders. A deal reached in late November sets the monthly minimum wage at 18,000 taka, well below the workers' target.",
+        "why": "A brand buying clothing made in Bangladesh may see its suppliers and prices change, as the industry reports higher wage costs while buyers are asking for lower prices.",
+        "keywords": [
+          "Bangladesh",
+          "garment orders",
+          "minimum wage"
+        ]
+      },
+      "untranslated": false,
+      "status": "a_confirmer",
+      "importance": 5,
+      "full_text_read": 1,
+      "sources": [
+        {
+          "outlet": "The Cool Down",
+          "title": "Bangladesh garment workers secure about $145 monthly minimum wage as brands shift orders elsewhere",
+          "url": "https://www.thecooldown.com/green-business/bangladesh-garment-workers-win-minimum-wage/",
+          "published": "2026-12-10T13:46:00+00:00"
+        }
+      ]
+    },
+    {
+      "id": "3c3965d875",
+      "fr": {
+        "title": "Bangladesh : près de 2 500 ouvriers licenciés ou suspendus",
+        "summary": "Selon Reuters, environ 2 500 ouvriers du textile ont été licenciés ou suspendus dans 20 à 25 usines bangladaises, pour avoir participé à des manifestations pour des salaires plus élevés. Ce chiffre vient de responsables syndicaux et d'ouvriers ; le secrétaire du ministère du Travail a déclaré ne pas être au courant de ces suspensions et licenciements. Selon bdnews24.com, une liste consultée par le média compte 1 573 cas, et les chiffres restent contestés.",
+        "why": "Selon Reuters, les usines concernées fabriquent pour H&M, Inditex et Cotton On, qui n'ont pas répondu dans l'immédiat aux demandes de commentaire.",
+        "keywords": [
+          "Bangladesh",
+          "salaire minimum",
+          "licenciements"
+        ]
+      },
+      "en": {
+        "title": "Bangladesh: about 2,500 garment workers fired or suspended",
+        "summary": "According to Reuters, around 2,500 garment workers were fired or suspended at 20 to 25 factories in Bangladesh for joining protests over higher pay, according to union leaders and workers. The secretary of the Ministry of Labour and Employment said he was unaware of the suspensions and dismissals. According to bdnews24.com, a list it obtained records 1,573 cases, and the figures remain disputed.",
+        "why": "According to Reuters, the affected factories supply H&M, Inditex and Cotton On, which had not responded to requests for comment at the time of reporting.",
+        "keywords": [
+          "Bangladesh",
+          "minimum wage",
+          "dismissals"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 5,
+      "full_text_read": 2,
+      "sources": [
+        {
+          "outlet": "AsiaOne.com",
+          "title": "Bangladesh garment factories fire, suspend workers after wage protests, Asia News",
+          "url": "https://www.asiaone.com/asia/bangladesh-garment-factories-fire-suspend-workers-after-wage-protests",
+          "published": "2026-12-08T09:31:17+00:00"
+        },
+        {
+          "outlet": "bdnews24.com",
+          "title": "Promise of better pay gives way to uncertainty as garment factories shed workers",
+          "url": "https://bdnews24.com/bangladesh/1debi0cu0n",
+          "published": "2026-12-05T18:45:00+00:00"
+        },
+        {
+          "outlet": "Borneo Bulletin",
+          "title": "Bangladesh garment factories fire, suspend workers after wage protests",
+          "url": "https://borneobulletin.com.bn/bangladesh-garment-factories-fire-suspend-workers-after-wage-protests/",
+          "published": "2026-12-08T22:05:21+00:00"
+        },
+        {
+          "outlet": "Fashionista",
+          "title": "Must Read: Marubeni Buys Majority Stake in Kitsch, Bangladesh Garment Workers Face Dismissals",
+          "url": "https://fashionista.com/2026/12/marubeni-buys-majority-stake-in-kitsch",
+          "published": "2026-12-08T17:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "id": "e30b3ee3c6",
+      "fr": {
+        "title": "Bangladesh demande une exemption de droits pour le coton américain",
+        "summary": "Selon le ministère du Commerce, le Bangladesh veut un accès sans droits de douane pour les vêtements fabriqués avec du coton importé des États-Unis. Le représentant américain au commerce (USTR) propose des droits supplémentaires allant jusqu'à 18 %. Selon Daily Voice of Asia, le pays doit remettre ses arguments début janvier et participer à une audience publique fin janvier. Les vêtements représentent 86 % des recettes d'exportation vers les États-Unis, qui ont atteint 4,11 milliards de dollars depuis le début de l'exercice en cours, selon Business Standard.",
+        "why": "Pour une marque qui achète au Bangladesh, les droits proposés dépendent d'une décision qui n'est pas encore prise.",
+        "keywords": [
+          "droits de douane",
+          "coton américain",
+          "Section 301"
+        ]
+      },
+      "en": {
+        "title": "Bangladesh seeks tariff exemption for US cotton garments",
+        "summary": "According to the commerce ministry, Bangladesh wants full duty-free access for garments made with cotton imported from the United States. The US trade representative (USTR) proposes additional tariffs of up to 18%. Bangladesh is to submit written arguments and appear at a public hearing in late January, according to Daily Voice of Asia. Apparel makes up 86% of export earnings from the US market, which reached 4.11 billion dollars since the start of the current fiscal year, according to Business Standard.",
+        "why": "For a brand that buys from Bangladesh, the proposed tariffs depend on a decision that has not yet been made.",
+        "keywords": [
+          "tariffs",
+          "US cotton",
+          "Section 301"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 4,
+      "full_text_read": 2,
+      "sources": [
+        {
+          "outlet": "Big News Network.com",
+          "title": "Bangladesh seeks duty-free access for its US garment exports - media",
+          "url": "https://www.bignewsnetwork.com/news/279488874/bangladesh-seeks-duty-free-access-for-its-us-garment-exports-media",
+          "published": "2026-12-07T14:04:00+00:00"
+        },
+        {
+          "outlet": "Daily Voice Of Asia",
+          "title": "Bangladesh to seek duty-free access for US cotton garments at tariff hearing",
+          "url": "https://www.dailyvoa.com/business/bangladesh-to-seek-duty-free-access-for-us-cotton-garments-at-tariff-hearing",
+          "published": "2026-12-07T11:52:10+00:00"
+        },
+        {
+          "outlet": "Textile Today",
+          "title": "Bangladesh to defend RMG sector as USTR seeks views on proposed 18% tariff",
+          "url": "https://www.textiletoday.com.bd/bangladesh-to-defend-rmg-sector-as-ustr-seeks-views-on-proposed-18-tariff",
+          "published": "2026-12-08T08:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "id": "ce233c5a83",
+      "fr": {
+        "title": "Bangladesh : 6 950 crores de takas de surcoûts pour les usines",
+        "summary": "Selon l'association des fabricants et exportateurs de vêtements, les usines feront face à un surcoût total de 6 950 crores de takas, selon un communiqué publié le 5 décembre 2026 et relayé par The Business Standard. Ce montant comprend une hausse de salaires estimée entre 4 500 et 4 800 crores de takas sur des commandes, lettres de crédit et contrats déjà signés pour décembre, janvier et février, ainsi que les salaires versés pendant les arrêts de production liés aux troubles de novembre. L'association précise que ces chiffres sont des estimations et que le coût final ne sera connu qu'après la fin de la production en cours.",
+        "why": "Selon The Business Standard, la plupart des acheteurs internationaux ne devraient pas couvrir ces coûts pour décembre, janvier et février, car leurs commandes avaient été fixées avant la nouvelle grille salariale.",
+        "keywords": [
+          "salaires textile",
+          "Bangladesh",
+          "surcoûts usines"
+        ]
+      },
+      "en": {
+        "title": "Bangladesh: 6,950 crore taka in extra costs for factories",
+        "summary": "According to the garment manufacturers and exporters association, factories face a combined extra burden of 6,950 crore taka, as stated in a 5 December 2026 statement reported by The Business Standard. This includes estimated extra wage costs of 4,500 to 4,800 crore taka on orders, letters of credit and contracts already signed for December, January and February, as well as wages paid during production halts linked to November's unrest. The association says these are estimates and that final costs will only be known once factories finish their ongoing production.",
+        "why": "According to The Business Standard, most international buyers are unlikely to cover these costs for December, January and February, because their orders were set before the new wage structure took effect.",
+        "keywords": [
+          "garment wages",
+          "Bangladesh",
+          "factory costs"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 4,
+      "full_text_read": 2,
+      "sources": [
+        {
+          "outlet": "bdnews24.com",
+          "title": "Garment unrest: BGMEA reveals ‘partial’ losses, new wage costs",
+          "url": "https://bdnews24.com/business/tw8oelebrj",
+          "published": "2026-12-05T16:09:00+00:00"
+        },
+        {
+          "outlet": "Dhaka Tribune",
+          "title": "BGMEA estimates nearly Tk7000C financial strain from factory shutdowns, wage hikes",
+          "url": "https://www.dhakatribune.com/business/commerce/426744/bgmea-estimates-nearly-tk7000c-financial-strain",
+          "published": "2026-12-06T00:00:55+06:00"
+        },
+        {
+          "outlet": "New Age BD",
+          "title": "RMG sector face Tk 6,950cr burden from unrest, hike",
+          "url": "https://www.newagebd.net/post/apparel/325540/rmg-sector-face-tk-6950cr-burden-from-unrest-hike",
+          "published": "2026-12-05T18:00:00+00:00"
+        },
+        {
+          "outlet": "The Business Standard",
+          "title": "RMG factories face Tk6,950cr extra burden from wage hike, unrest: BGMEA",
+          "url": "https://www.tbsnews.net/economy/rmg/rmg-factories-face-tk6950cr-extra-burden-wage-hike-unrest-bgmea-1624226",
+          "published": "2026-12-05T20:10:17+00:00"
+        }
+      ]
+    },
+    {
+      "id": "119794b04d",
+      "fr": {
+        "title": "Bangladesh : le gouvernement veut un mécanisme permanent sur les salaires",
+        "summary": "Selon The Business Standard, le ministre du Commerce Khandakar Abdul Muktadir a déclaré le 5 décembre 2026 que le gouvernement veut rassurer les acheteurs étrangers après les récents troubles sociaux et l'instabilité politique dans le prêt-à-porter. Il a rencontré au Secrétariat environ 10 marques et acheteurs, ainsi que les présidents de l'association des fabricants et exportateurs de vêtements et de l'association des fabricants et exportateurs de tricot. Le gouvernement prévoit un mécanisme permanent pour régler les questions de salaires et éviter la répétition de ces troubles.",
+        "why": "Pour une marque qui s'approvisionne au Bangladesh, la question des salaires et de la continuité de la production concerne directement ses commandes.",
+        "keywords": [
+          "Bangladesh",
+          "salaires",
+          "acheteurs étrangers"
+        ]
+      },
+      "en": {
+        "title": "Bangladesh plans permanent mechanism on garment wages",
+        "summary": "According to The Business Standard, Commerce Minister Khandakar Abdul Muktadir said on 5 December 2026 that the government wants to reassure foreign buyers after recent labour unrest and political instability in the garment sector. He met at the Secretariat with representatives of about 10 brands and buyers, along with the presidents of the garment manufacturers and exporters association and the knitwear manufacturers and exporters association. The government plans a permanent mechanism to resolve wage issues and prevent such unrest from recurring.",
+        "why": "For a brand sourcing from Bangladesh, wage issues and the continuity of production directly affect its orders.",
+        "keywords": [
+          "Bangladesh",
+          "wages",
+          "foreign buyers"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 4,
+      "full_text_read": 1,
+      "sources": [
+        {
+          "outlet": "New Age BD",
+          "title": "Stakeholders seek lasting solution to recurring labour unrest",
+          "url": "https://www.newagebd.net/post/economy/325562/stakeholders-seek-lasting-solution-to-recurring-labour-unrest",
+          "published": "2026-12-05T18:00:00+00:00"
+        },
+        {
+          "outlet": "The Business Standard",
+          "title": "Govt seeks lasting solution to labour unrest, address garment buyers' concerns: Muktadir",
+          "url": "https://www.tbsnews.net/economy/rmg/govt-moves-address-foreign-buyers-concerns-plans-permanent-solution-prevent-disruptions",
+          "published": "2026-12-05T14:30:00+06:00"
+        }
+      ]
+    }
+  ]
+}
