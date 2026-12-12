@@ -107,15 +107,38 @@ class WeeklySelection(unittest.TestCase):
 
     def test_cross_checked_first_then_important_single(self):
         groups = [self._g(["A"], 5), self._g(["A", "B"], 2), self._g(["C"], 2), self._g(["D"], 4), self._g(["E"], 3)]
-        chosen, left = brief.select(groups, max_items=5, max_single=2)
-        self.assertEqual(len(brief.outlets(chosen[0]["items"])), 2)
-        singles = [g for g in chosen if len(brief.outlets(g["items"])) == 1]
-        self.assertEqual([g["importance"] for g in singles], [5, 4])
-        self.assertEqual(len(left), 2)
+        cands, left = brief.select(groups, max_items=5, max_single=2)
+        self.assertEqual(len(brief.outlets(cands[0]["items"])), 2)
+        self.assertEqual([g["importance"] for g in cands[1:]], [5, 4, 3])
+        self.assertEqual(len(left), 1)
 
     def test_minor_single_source_left_aside(self):
-        chosen, left = brief.select([self._g(["A"], 2)], max_items=5, max_single=3)
-        self.assertEqual(chosen, [])
+        cands, left = brief.select([self._g(["A"], 2)], max_items=5, max_single=3)
+        self.assertEqual(cands, [])
+
+    def test_rejected_topic_gives_its_place(self):
+        tmp = Path(tempfile.mkdtemp())
+        today = brief.now().date().isoformat()
+        (tmp / "pool").mkdir(); (tmp / "briefs").mkdir()
+        (tmp / "pool" / "reserve.json").write_text(json.dumps({"items": []}))
+        groups = [self._g(["A", "B"], 5, today), self._g(["C"], 4, today), self._g(["D"], 3, today)]
+        calls = []
+
+        def fake_write(group, deja=None):
+            calls.append(len(group))
+            if len(group) == 2:
+                return {"rejected": "Même sujet qu'un autre sujet déjà écrit."}
+            return {"fr": {"title": group[0]["title"], "summary": "s"}, "en": {"title": "t", "summary": "s"}}
+        with mock.patch.object(brief, "DATA", tmp), mock.patch.object(brief, "POOL", tmp / "pool"), \
+                mock.patch.object(brief, "ai_cluster", return_value=groups), \
+                mock.patch.object(brief.ai, "provider", return_value="anthropic"), \
+                mock.patch.object(brief, "write_item", side_effect=fake_write), \
+                mock.patch.object(brief, "config", return_value={"max_brief_items": 2, "max_single_source_items": 3}), \\
+                mock.patch.object(brief.fulltext, "article_text", side_effect=lambda u: (u, "")):
+            r = brief.run({"articles_read": 3, "relevant": 3, "pool": 3, "feed_errors": []})
+        self.assertEqual([i["status"] for i in r["brief"]["items"]], ["a_confirmer", "a_confirmer"])
+        self.assertEqual(len(r["review"]["rejected"]), 1)
+        shutil.rmtree(tmp)
 
     def test_pool_keeps_recent_and_dedupes(self):
         tmp = Path(tempfile.mkdtemp())
