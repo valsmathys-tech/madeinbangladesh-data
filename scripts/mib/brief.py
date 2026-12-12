@@ -404,6 +404,9 @@ def gather() -> dict:
     return {"articles_read": len(items), "relevant": len(rel), "pool": len(pool), "feed_errors": errors}
 
 
+MIN_TEXT = 600  # caractères de texte d'article lus au minimum pour qu'un sujet soit rédigé
+
+
 def run(gathered: dict | None = None) -> dict:
     """Le jour de la sélection : regroupe la réserve de la semaine, choisit, rédige."""
     site = config("site")
@@ -427,6 +430,10 @@ def run(gathered: dict | None = None) -> dict:
             continue
         for x in group:
             x["url"], x["text"] = fulltext.article_text(x["url"])
+        if ai.provider() and not any(len(x.get("text") or "") >= MIN_TEXT for x in group):
+            # Pas de texte, pas de sujet : un titre seul ne permet ni de vérifier ni de raconter.
+            rejected.append({"titles": [x["title"] for x in group], "reason": "Texte de l'article introuvable (titre seul)"})
+            continue
         deja = done_titles + [c["fr"]["title"] for c in items]
         text = write_item(group, deja) if ai.provider() else fallback_item(group)
         if text and text.get("rejected", "").startswith("Les articles ne rapportent pas") and \

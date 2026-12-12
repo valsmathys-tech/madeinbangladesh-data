@@ -135,10 +135,29 @@ class WeeklySelection(unittest.TestCase):
                 mock.patch.object(brief.ai, "provider", return_value="anthropic"), \
                 mock.patch.object(brief, "write_item", side_effect=fake_write), \
                 mock.patch.object(brief, "config", return_value={"max_brief_items": 2, "max_single_source_items": 3}), \
-                mock.patch.object(brief.fulltext, "article_text", side_effect=lambda u: (u, "")):
+                mock.patch.object(brief.fulltext, "article_text", side_effect=lambda u: (u, "x" * 800)):
             r = brief.run({"articles_read": 3, "relevant": 3, "pool": 3, "feed_errors": []})
         self.assertEqual([i["status"] for i in r["brief"]["items"]], ["a_confirmer", "a_confirmer"])
         self.assertEqual(len(r["review"]["rejected"]), 1)
+        shutil.rmtree(tmp)
+
+    def test_no_text_no_topic(self):
+        tmp = Path(tempfile.mkdtemp())
+        today = brief.now().date().isoformat()
+        (tmp / "pool").mkdir(); (tmp / "briefs").mkdir()
+        (tmp / "pool" / "reserve.json").write_text(json.dumps({"items": []}))
+        groups = [self._g(["C"], 5, today), self._g(["D"], 4, today)]
+        written = lambda group, deja=None: {"fr": {"title": group[0]["title"], "summary": "s"}, "en": {"title": "t", "summary": "s"}}
+        text = lambda u: (u, "" if "/C" in u else "x" * 800)
+        with mock.patch.object(brief, "DATA", tmp), mock.patch.object(brief, "POOL", tmp / "pool"), \
+                mock.patch.object(brief, "ai_cluster", return_value=groups), \
+                mock.patch.object(brief.ai, "provider", return_value="anthropic"), \
+                mock.patch.object(brief, "write_item", side_effect=written), \
+                mock.patch.object(brief, "config", return_value={"max_brief_items": 5, "max_single_source_items": 3}), \
+                mock.patch.object(brief.fulltext, "article_text", side_effect=text):
+            r = brief.run({"articles_read": 2, "relevant": 2, "pool": 2, "feed_errors": []})
+        self.assertEqual([i["importance"] for i in r["brief"]["items"]], [4])
+        self.assertIn("introuvable", r["review"]["rejected"][0]["reason"])
         shutil.rmtree(tmp)
 
     def test_pool_keeps_recent_and_dedupes(self):
