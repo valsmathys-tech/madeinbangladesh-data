@@ -260,7 +260,9 @@ def _cluster_system() -> str:
         "ne parle pas du textile ou de la confection au Bangladesh (autre pays, sport, politique sans lien) est hors sujet.\n"
         "Pour chaque groupe, donne une importance de 1 à 5 pour un lecteur européen qui veut comprendre d'où viennent ses "
         "vêtements (5 = salaires, conditions de travail, accidents, grèves, accords commerciaux UE, droits de douane, "
-        "décisions de grandes marques ; 1 = annonce mineure d'une entreprise).\n"
+        "décisions de grandes marques ; 1 = annonce mineure d'une entreprise). À sujet égal, un fait qui touche l'Europe "
+        "(UE, marques européennes, accords commerciaux avec l'UE) passe avant un fait qui touche seulement les États-Unis. "
+        "Un fait qui montre les personnes (ouvriers, ouvrières, syndicats) compte autant qu'un chiffre d'export.\n"
         'Réponds en JSON : {"groups": [{"ids": [3, 7], "importance": 4}], "hors_sujet": [1, 5]}. '
         "Chaque numéro apparaît une seule fois."
     )
@@ -299,20 +301,17 @@ def ai_cluster(items: list[dict]) -> list[dict] | None:
 
 
 def select(groups: list[dict], max_items: int, max_single: int) -> tuple[list[dict], list[dict]]:
-    """Ordre de passage : recoupés d'abord, puis par importance et fraîcheur. Les sujets à une seule source ne
-    passent que s'ils sont importants (3 et plus), et dans la limite de max_single."""
+    """Candidats dans l'ordre de passage : recoupés d'abord, puis par importance et fraîcheur. Les sujets à une
+    seule source ne sont candidats que s'ils sont importants (3 et plus). La rédaction s'arrête dès que max_items
+    sujets sont écrits (un sujet refusé laisse sa place au suivant) ; max_single limite les sujets à une source."""
     def key(g):
         return (len(outlets(g["items"])) >= 2, g["importance"], max((x.get("published") or "") for x in g["items"]))
     ranked = sorted(groups, key=key, reverse=True)
-    chosen, left, single = [], [], 0
+    cands, left = [], []
     for g in ranked:
         multi = len(outlets(g["items"])) >= 2
-        if len(chosen) >= max_items or (not multi and (g["importance"] < 3 or single >= max_single)):
-            left.append(g)
-            continue
-        single += 0 if multi else 1
-        chosen.append(g)
-    return chosen, left
+        (cands if multi or g["importance"] >= 3 else left).append(g)
+    return cands, left
 
 
 # ------------------------------------------------------------------ rédaction
@@ -334,8 +333,11 @@ def _system() -> str:
         f"5. Mots interdits en français : {', '.join(r['forbidden_words_fr'])} ; en anglais : {', '.join(r['forbidden_words_en'])}.\n"
         "6. Format d'un sujet : un titre informatif ; 2 ou 3 phrases qui donnent LE FAIT (qui, quoi, combien, quand) ; "
         "puis une seule phrase « pourquoi ça compte » pour une marque ou quelqu'un qui achète des vêtements, sans rien inventer.\n"
-        "7. Si le sujet est au fond le même qu'un des « sujets déjà écrits » (même marché, mêmes chiffres), "
-        "réponds seulement {\"doublon\": true}.\n"
+        "8. Lisibilité pour un lecteur européen : écris les montants en clair (« 6 950 crores de takas », jamais « Tk6,950cr »), "
+        "explique en quelques mots tout sigle (USTR = représentant américain au commerce). Pas plus de 3 nombres par résumé.\n"
+        "7. Réponds {\"doublon\": true} seulement si les articles rapportent EXACTEMENT le même fait qu'un des « sujets "
+        "déjà écrits » (même événement, mêmes chiffres). Un autre fait sur le même thème (par exemple des licenciements "
+        "après une hausse de salaire déjà traitée) n'est PAS un doublon.\n"
         'Réponds en JSON : {"same_event": true, "fr": {"title": "titre de 10 mots maximum", "summary": "2 ou 3 phrases", '
         '"why": "1 phrase", "keywords": ["3 mots-clés"]}, "en": {"title": "...", "summary": "...", "why": "...", "keywords": ["..."]}}'
     )
@@ -412,20 +414,34 @@ def run(gathered: dict | None = None) -> dict:
     groups = ai_cluster(pool)
     if groups is None:
         groups = [{"items": grp, "importance": 2} for grp in cluster(pool)]
-    chosen, left = select(groups, site["max_brief_items"], site.get("max_single_source_items", 3))
+    cands, left = select(groups, site["max_brief_items"], site.get("max_single_source_items", 3))
+    max_items, max_single = site["max_brief_items"], site.get("max_single_source_items", 3)
     items, rejected = [], []
-    for grp in chosen:
+    for n, grp in enumerate(cands):
+        if len(items) >= max_items:
+            left.extend(cands[n:])
+            break
         group = independent(grp["items"])[:4]
-        multi = len(group) >= 2
+        if len(group) < 2 and sum(1 for i in items if i["status"] == "a_confirmer") >= max_single:
+            left.append(grp)
+            continue
         for x in group:
             x["url"], x["text"] = fulltext.article_text(x["url"])
         deja = done_titles + [c["fr"]["title"] for c in items]
         text = write_item(group, deja) if ai.provider() else fallback_item(group)
+        if text and text.get("rejected", "").startswith("Les articles ne rapportent pas") and \
+                sum(1 for i in items if i["status"] == "a_confirmer") < max_single:
+            # Regroupement trop large : on garde l'article le plus complet, seul, « à confirmer ».
+            best = max(group, key=lambda x: len(x.get("text") or ""))
+            text2 = write_item([best], deja)
+            if text2 and not text2.get("rejected"):
+                group, text = [best], text2
         if text is None:
             text = fallback_item(group)
         if text.get("rejected"):
             rejected.append({"titles": [x["title"] for x in group], "reason": text["rejected"]})
             continue
+        multi = len(group) >= 2
         item_id = hashlib.sha256("|".join(sorted(x["url"] for x in group)).encode()).hexdigest()[:10]
         items.append({
             "id": item_id, **{k: text[k] for k in ("fr", "en")}, "untranslated": text.get("untranslated", False),
