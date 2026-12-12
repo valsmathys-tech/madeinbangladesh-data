@@ -1,4 +1,10 @@
-"""Brief quotidien : lit la presse, ne garde que ce que deux médias indépendants rapportent, rédige en FR et EN."""
+"""Derrière l'étiquette : sélection hebdomadaire.
+
+Chaque jour, le robot lit la presse et met de côté les articles sur le textile (data/pool/). Le jour de la
+sélection, il regroupe les articles de la semaine par fait (par l'IA), classe les sujets, puis rédige en FR et EN :
+d'abord les sujets recoupés par au moins deux médias indépendants (« recoupé »), puis quelques sujets importants
+rapportés par un seul média, publiés « à confirmer » avec leur source.
+"""
 from __future__ import annotations
 
 import email.utils
@@ -10,7 +16,7 @@ import xml.etree.ElementTree as ET
 
 from . import ai
 from . import fulltext
-from .common import DATA, FetchError, config, fetch, log_event, now, save, today
+from .common import DATA, FetchError, config, fetch, load, log_event, now, save, today
 
 STOP = set("""a an the and or of to in on for at by with from as is are was were be been has have had it its this that
 these those will would could should may might not no new says said say after over amid into about than more most up out
@@ -217,27 +223,119 @@ def independent(group: list[dict]) -> list[dict]:
     return out
 
 
+# ------------------------------------------------------------------ réserve de la semaine
+POOL = DATA / "pool"
+
+
+def pool_add(items: list[dict], keep_days: int = 9) -> list[dict]:
+    """Ajoute les articles du jour à la réserve et oublie ceux de plus de keep_days jours."""
+    import datetime as dt
+    path = POOL / "reserve.json"
+    old = load(path, {"items": []})["items"]
+    limit = (now() - dt.timedelta(days=keep_days)).date().isoformat()
+    seen, out = set(), []
+    for it in items + old:
+        k = (it.get("url") or "").split("?")[0] or it["title"].lower()
+        if k in seen:
+            continue
+        seen.add(k)
+        it = dict(it)
+        it.setdefault("seen", today())
+        if (it.get("published") or it["seen"])[:10] < limit:
+            continue
+        it.pop("text", None)
+        out.append(it)
+    out.sort(key=lambda x: x.get("published") or x["seen"], reverse=True)
+    save(path, {"updated": now().isoformat(timespec="seconds"), "items": out})
+    return out
+
+
+# ------------------------------------------------------------------ regroupement par l'IA
+def _cluster_system() -> str:
+    return (
+        "Tu prépares la sélection hebdomadaire de Made in Bangladesh, un média sur l'origine des vêtements fabriqués au "
+        "Bangladesh, lu par des marques, des agences et des lecteurs européens.\n"
+        "Tu reçois une liste numérotée d'articles de presse (média, titre, résumé). Regroupe ceux qui rapportent LE MÊME "
+        "FAIT (même événement, même annonce, même chiffre), même si les titres sont formulés différemment. Un article qui "
+        "ne parle pas du textile ou de la confection au Bangladesh (autre pays, sport, politique sans lien) est hors sujet.\n"
+        "Pour chaque groupe, donne une importance de 1 à 5 pour un lecteur européen qui veut comprendre d'où viennent ses "
+        "vêtements (5 = salaires, conditions de travail, accidents, grèves, accords commerciaux UE, droits de douane, "
+        "décisions de grandes marques ; 1 = annonce mineure d'une entreprise).\n"
+        'Réponds en JSON : {"groups": [{"ids": [3, 7], "importance": 4}], "hors_sujet": [1, 5]}. '
+        "Chaque numéro apparaît une seule fois."
+    )
+
+
+def ai_cluster(items: list[dict]) -> list[dict] | None:
+    """Groupes [{"items": [...], "importance": n}] proposés par l'IA, ou None si l'IA ne répond pas."""
+    if not ai.provider() or not items:
+        return None
+    lines = [{"n": i, "media": it["outlet"], "titre": it["title"], "resume": (it.get("summary") or "")[:200],
+              "date": (it.get("published") or "")[:10]} for i, it in enumerate(items)]
+    try:
+        res = ai.chat_json(_cluster_system(), json.dumps(lines, ensure_ascii=False), max_tokens=3000)
+    except ai.AIError as e:
+        log_event("ai_fallback", where="cluster", error=str(e)[:200])
+        return None
+    used, out = set(), []
+    off = {int(x) for x in res.get("hors_sujet", []) if str(x).isdigit()}
+    for g in res.get("groups", []):
+        ids = [int(x) for x in g.get("ids", []) if str(x).isdigit() and 0 <= int(x) < len(items)]
+        ids = [i for i in ids if i not in used and i not in off]
+        if not ids:
+            continue
+        used.update(ids)
+        try:
+            imp = max(1, min(5, int(g.get("importance", 2))))
+        except (TypeError, ValueError):
+            imp = 2
+        out.append({"items": [items[i] for i in ids], "importance": imp})
+    # Un article oublié par l'IA reste un sujet à part entière (jamais perdu en silence).
+    for i, it in enumerate(items):
+        if i not in used and i not in off:
+            out.append({"items": [it], "importance": 2})
+    log_event("cluster", groups=len(out), off_topic=len(off))
+    return out
+
+
+def select(groups: list[dict], max_items: int, max_single: int) -> tuple[list[dict], list[dict]]:
+    """Ordre de passage : recoupés d'abord, puis par importance et fraîcheur. Les sujets à une seule source ne
+    passent que s'ils sont importants (3 et plus), et dans la limite de max_single."""
+    def key(g):
+        return (len(outlets(g["items"])) >= 2, g["importance"], max((x.get("published") or "") for x in g["items"]))
+    ranked = sorted(groups, key=key, reverse=True)
+    chosen, left, single = [], [], 0
+    for g in ranked:
+        multi = len(outlets(g["items"])) >= 2
+        if len(chosen) >= max_items or (not multi and (g["importance"] < 3 or single >= max_single)):
+            left.append(g)
+            continue
+        single += 0 if multi else 1
+        chosen.append(g)
+    return chosen, left
+
+
 # ------------------------------------------------------------------ rédaction
 def _system() -> str:
     r = config("rules")
     avoid = ", ".join(r["avoid_names"])
     return (
-        "Tu rédiges le brief quotidien de Made in Bangladesh : l'actualité du textile et de la confection au Bangladesh, "
-        "pour des marques, des agences et des lecteurs européens.\n"
+        "Tu rédiges la sélection hebdomadaire « Derrière l'étiquette » de Made in Bangladesh : l'actualité du textile et "
+        "de la confection au Bangladesh, pour des marques, des agences et des lecteurs européens.\n"
         f"Style français : {r['style_fr']}\nStyle anglais : {r['style_en']}\n"
         "Règles absolues :\n"
-        "1. Tu reçois plusieurs articles de médias différents. Vérifie d'abord qu'ils rapportent bien le même fait. "
+        "1. Si tu reçois plusieurs articles, vérifie d'abord qu'ils rapportent bien le même fait. "
         "Si ce n'est pas le cas, réponds {\"same_event\": false}.\n"
         "2. N'écris que ce que disent les articles. Aucun fait, aucun nombre, aucune cause ou opinion ajoutés. "
         "Les nombres doivent apparaître tels quels dans les articles.\n"
-        "3. Attribue les déclarations (« selon le ministère… »). Pas d'adjectifs de jugement.\n"
+        "3. Attribue les déclarations (« selon le ministère… »). Pas d'adjectifs de jugement. Si tu ne reçois qu'un seul "
+        "article, attribue le fait au média dans le résumé (« selon The Daily Star… ») : il n'est pas encore recoupé.\n"
         f"4. Ne cite jamais ces noms : {avoid}. Écris à la place « {r['avoid_names_hint_fr']} » / « {r['avoid_names_hint_en']} ».\n"
         f"5. Mots interdits en français : {', '.join(r['forbidden_words_fr'])} ; en anglais : {', '.join(r['forbidden_words_en'])}.\n"
-        "7. Si le sujet est au fond le même qu'une des « brèves déjà écrites aujourd'hui » (même marché, mêmes chiffres), "
+        "6. Format d'un sujet : un titre informatif ; 2 ou 3 phrases qui donnent LE FAIT (qui, quoi, combien, quand) ; "
+        "puis une seule phrase « pourquoi ça compte » pour une marque ou quelqu'un qui achète des vêtements, sans rien inventer.\n"
+        "7. Si le sujet est au fond le même qu'un des « sujets déjà écrits » (même marché, mêmes chiffres), "
         "réponds seulement {\"doublon\": true}.\n"
-        "6. Format d'une brève : un titre informatif ; 2 ou 3 phrases qui donnent LE FAIT (qui, quoi, combien, quand), "
-        "pas de phrase sur les sources elles-mêmes (le niveau de preuve est affiché à part) ; puis une seule phrase "
-        "« pourquoi ça compte » pour une marque ou quelqu'un qui achète des vêtements, sans rien inventer.\n"
         'Réponds en JSON : {"same_event": true, "fr": {"title": "titre de 10 mots maximum", "summary": "2 ou 3 phrases", '
         '"why": "1 phrase", "keywords": ["3 mots-clés"]}, "en": {"title": "...", "summary": "...", "why": "...", "keywords": ["..."]}}'
     )
@@ -248,15 +346,15 @@ def write_item(group: list[dict], deja: list[str] | None = None) -> dict | None:
              "text": (g.get("text") or "")[:3000]} for g in group]
     payload = json.dumps(srcs, ensure_ascii=False)
     if deja:
-        payload += "\n\nBrèves déjà écrites aujourd'hui : " + json.dumps(deja, ensure_ascii=False)
+        payload += "\n\nSujets déjà écrits : " + json.dumps(deja, ensure_ascii=False)
     try:
         res = ai.chat_json(_system(), payload, max_tokens=800)
     except ai.AIError as e:
         log_event("ai_fallback", where="brief", error=str(e)[:200])
         return None
     if res.get("doublon"):
-        return {"rejected": "Même sujet qu'une autre brève du jour."}
-    if not res.get("same_event"):
+        return {"rejected": "Même sujet qu'un autre sujet déjà écrit."}
+    if len(group) > 1 and not res.get("same_event"):
         return {"rejected": "Les articles ne rapportent pas le même fait (vérification par l'IA)."}
     for lang in ("fr", "en"):
         part = res.get(lang) or {}
@@ -278,43 +376,75 @@ def fallback_item(group: list[dict]) -> dict:
     }
 
 
-def run() -> dict:
+def already_published(n_briefs: int = 3) -> tuple[set[str], list[str]]:
+    """Liens et titres des dernières sélections, pour ne pas reprendre un sujet déjà traité."""
+    urls, titles = set(), []
+    for f in sorted((DATA / "briefs").glob("*.json"), reverse=True)[:n_briefs]:
+        for it in (load(f, {}) or {}).get("items", []):
+            titles.append(it["fr"]["title"])
+            urls.update((s.get("url") or "").split("?")[0] for s in it.get("sources", []))
+    return urls, titles
+
+
+def is_brief_day() -> bool:
+    import os
+    if os.environ.get("MIB_FORCE_BRIEF") in ("1", "true"):
+        return True
+    return now().weekday() == int(config("site").get("brief_weekday", 0))
+
+
+def gather() -> dict:
+    """Tous les jours : lit les flux et met les articles sur le textile de côté."""
     conf = config("feeds")
-    site = config("site")
-    min_src = config("rules")["min_independent_sources"]
     items, errors = read_feeds(conf)
     rel = [it for it in items if relevant(it, conf)]
-    groups = cluster(rel)
-    groups.sort(key=lambda g: (len(outlets(g)), max((x["published"] or "") for x in g)), reverse=True)
-    confirmed, unconfirmed, rejected = [], [], []
-    for g in groups:
-        if len(outlets(g)) < min_src:
-            unconfirmed.append({"outlet": g[0]["outlet"], "title": g[0]["title"], "url": g[0]["url"]})
-            continue
-        if len(confirmed) >= site["max_brief_items"]:
-            break
-        # une source par média, deux à quatre sources par sujet
-        group = independent(g)[:4]
+    pool = pool_add(rel)
+    return {"articles_read": len(items), "relevant": len(rel), "pool": len(pool), "feed_errors": errors}
+
+
+def run(gathered: dict | None = None) -> dict:
+    """Le jour de la sélection : regroupe la réserve de la semaine, choisit, rédige."""
+    site = config("site")
+    g = gathered or gather()
+    done_urls, done_titles = already_published()
+    pool = [it for it in load(POOL / "reserve.json", {"items": []})["items"]
+            if (it.get("url") or "").split("?")[0] not in done_urls]
+    groups = ai_cluster(pool)
+    if groups is None:
+        groups = [{"items": grp, "importance": 2} for grp in cluster(pool)]
+    chosen, left = select(groups, site["max_brief_items"], site.get("max_single_source_items", 3))
+    items, rejected = [], []
+    for grp in chosen:
+        group = independent(grp["items"])[:4]
+        multi = len(group) >= 2
         for x in group:
             x["url"], x["text"] = fulltext.article_text(x["url"])
-        text = write_item(group, [c["fr"]["title"] for c in confirmed]) if ai.provider() else fallback_item(group)
+        deja = done_titles + [c["fr"]["title"] for c in items]
+        text = write_item(group, deja) if ai.provider() else fallback_item(group)
         if text is None:
             text = fallback_item(group)
         if text.get("rejected"):
             rejected.append({"titles": [x["title"] for x in group], "reason": text["rejected"]})
             continue
         item_id = hashlib.sha256("|".join(sorted(x["url"] for x in group)).encode()).hexdigest()[:10]
-        confirmed.append({
+        items.append({
             "id": item_id, **{k: text[k] for k in ("fr", "en")}, "untranslated": text.get("untranslated", False),
-            "status": "recoupe", "full_text_read": sum(1 for x in group if x.get("text")),
+            "status": "recoupe" if multi else "a_confirmer", "importance": grp["importance"],
+            "full_text_read": sum(1 for x in group if x.get("text")),
             "sources": [{"outlet": x["outlet"], "title": x["title"], "url": x["url"], "published": x["published"]} for x in group],
         })
+    multi_left = [x for x in left if len(outlets(x["items"])) >= 2]
     brief = {
-        "date": today(), "generated_at": now().isoformat(timespec="seconds"), "ai": ai.label(),
-        "stats": {"articles_read": len(items), "relevant": len(rel), "topics": len(groups),
-                  "confirmed": len(confirmed), "single_source": len(unconfirmed), "rejected": len(rejected)},
-        "items": confirmed,
+        "date": today(), "period": "semaine", "generated_at": now().isoformat(timespec="seconds"), "ai": ai.label(),
+        "stats": {"articles_read": g["articles_read"], "relevant": len(pool), "topics": len(groups),
+                  "confirmed": sum(1 for i in items if i["status"] == "recoupe"),
+                  "single_source": sum(1 for i in items if i["status"] == "a_confirmer"),
+                  "left_aside": len(left), "rejected": len(rejected)},
+        "items": items,
     }
-    review = {"unconfirmed": unconfirmed[:20], "rejected": rejected, "feed_errors": errors}
+    aside = [{"outlet": x["items"][0]["outlet"], "title": x["items"][0]["title"], "url": x["items"][0]["url"],
+              "sources": len(outlets(x["items"])), "importance": x["importance"]}
+             for x in sorted(left, key=lambda x: (x["importance"], len(outlets(x["items"]))), reverse=True)]
+    review = {"unconfirmed": aside[:25], "multi_left": len(multi_left), "rejected": rejected, "feed_errors": g["feed_errors"]}
     save(DATA / "briefs" / f"{brief['date']}.json", brief)
     return {"brief": brief, "review": review}

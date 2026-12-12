@@ -1,5 +1,5 @@
 {
-  "max_age_hours": 36,
+  "max_age_hours": 192,
   "feeds": [
     {
       "outlet": "The Daily Star",
@@ -27,17 +27,27 @@
     },
     {
       "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=Bangladesh+garment+OR+RMG+OR+apparel+when:2d&hl=en&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=Bangladesh+garment+OR+RMG+OR+apparel+when:7d&hl=en&gl=US&ceid=US:en",
       "aggregator": true
     },
     {
       "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=Bangladesh+textile+workers+OR+wage+OR+factory+when:2d&hl=en&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=Bangladesh+textile+workers+OR+wage+OR+factory+when:7d&hl=en&gl=US&ceid=US:en",
       "aggregator": true
     },
     {
       "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=Bangladesh+garment+EU+OR+Europe+OR+buyers+when:2d&hl=en&gl=GB&ceid=GB:en",
+      "url": "https://news.google.com/rss/search?q=Bangladesh+garment+EU+OR+Europe+OR+buyers+when:7d&hl=en&gl=GB&ceid=GB:en",
+      "aggregator": true
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=Bangladesh+(garment+OR+apparel+OR+textile+OR+RMG)+(site:newagebd.net+OR+site:thefinancialexpress.com.bd+OR+site:textiletoday.com.bd+OR+site:tbsnews.net+OR+site:thedailystar.net+OR+site:dhakatribune.com)+when:7d&hl=en&gl=US&ceid=US:en",
+      "aggregator": true
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=Bangladesh+(garment+OR+apparel+OR+textile)+(site:just-style.com+OR+site:sourcingjournal.com+OR+site:businessoffashion.com+OR+site:reuters.com+OR+site:ilo.org+OR+site:cleanclothes.org+OR+site:fibre2fashion.com+OR+site:theguardian.com)+when:7d&hl=en&gl=GB&ceid=GB:en",
       "aggregator": true
     }
   ],
