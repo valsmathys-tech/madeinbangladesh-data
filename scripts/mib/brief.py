@@ -260,7 +260,9 @@ def _cluster_system() -> str:
         "ne parle pas du textile ou de la confection au Bangladesh (autre pays, sport, politique sans lien) est hors sujet.\n"
         "Pour chaque groupe, donne une importance de 1 à 5 pour un lecteur européen qui veut comprendre d'où viennent ses "
         "vêtements (5 = salaires, conditions de travail, accidents, grèves, accords commerciaux UE, droits de douane, "
-        "décisions de grandes marques ; 1 = annonce mineure d'une entreprise).\n"
+        "décisions de grandes marques ; 1 = annonce mineure d'une entreprise). À sujet égal, un fait qui touche l'Europe "
+        "(UE, marques européennes, accords commerciaux avec l'UE) passe avant un fait qui touche seulement les États-Unis. "
+        "Un fait qui montre les personnes (ouvriers, ouvrières, syndicats) compte autant qu'un chiffre d'export.\n"
         'Réponds en JSON : {"groups": [{"ids": [3, 7], "importance": 4}], "hors_sujet": [1, 5]}. '
         "Chaque numéro apparaît une seule fois."
     )
@@ -331,6 +333,8 @@ def _system() -> str:
         f"5. Mots interdits en français : {', '.join(r['forbidden_words_fr'])} ; en anglais : {', '.join(r['forbidden_words_en'])}.\n"
         "6. Format d'un sujet : un titre informatif ; 2 ou 3 phrases qui donnent LE FAIT (qui, quoi, combien, quand) ; "
         "puis une seule phrase « pourquoi ça compte » pour une marque ou quelqu'un qui achète des vêtements, sans rien inventer.\n"
+        "8. Lisibilité pour un lecteur européen : écris les montants en clair (« 6 950 crores de takas », jamais « Tk6,950cr »), "
+        "explique en quelques mots tout sigle (USTR = représentant américain au commerce). Pas plus de 3 nombres par résumé.\n"
         "7. Réponds {\"doublon\": true} seulement si les articles rapportent EXACTEMENT le même fait qu'un des « sujets "
         "déjà écrits » (même événement, mêmes chiffres). Un autre fait sur le même thème (par exemple des licenciements "
         "après une hausse de salaire déjà traitée) n'est PAS un doublon.\n"
