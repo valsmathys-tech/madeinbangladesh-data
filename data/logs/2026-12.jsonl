@@ -379,3 +379,4 @@
 {"at": "2026-12-14T06:57:17+00:00", "kind": "fulltext", "url": "https://www.bssnews.net/business/453627", "ok": false, "reason": "https://www.bssnews.net/business/453627: HTTP Error 403: Forbidden"}
 {"at": "2026-12-14T06:57:18+00:00", "kind": "fulltext", "url": "https://bdnews24.com/business/tw8oelebrj", "ok": true, "chars": 2856}
 {"at": "2026-12-14T06:57:30+00:00", "kind": "ai", "provider": "anthropic", "model": "claude-haiku-5-5", "ok": true, "usage": {"input_tokens": 2689, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "cache_creation": {"ephemeral_5m_input_tokens": 0, "ephemeral_1h_input_tokens": 0}, "output_tokens": 2895, "output_tokens_details": {"thinking_tokens": 2347}, "service_tier": "standard", "inference_geo": "global", "speed": "standard"}}
+{"at": "2026-12-14T10:41:44+00:00", "kind": "ai_fallback", "where": "coherence", "error": "'ANTHROPIC_API_KEY'"}

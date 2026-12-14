@@ -4,6 +4,8 @@ Chaque jour, le robot lit la presse et met de côté les articles sur le textile
 sélection, il regroupe les articles de la semaine par fait (par l'IA), classe les sujets, puis rédige en FR et EN :
 d'abord les sujets recoupés par au moins deux médias indépendants (« recoupé »), puis quelques sujets importants
 rapportés par un seul média, publiés « à confirmer » avec leur source.
+Règles éditoriales : au plus 2 sujets par histoire de fond (« fil »), au moins un sujet ouvert (industrie, environnement,
+Europe) quand la réserve en a, relais peu fiables écartés, relecture croisée des contradictions dans la PR.
 """
 from __future__ import annotations
 
@@ -27,6 +29,18 @@ NORMALIZE = {"apparel": "garment", "apparels": "garment", "rmg": "garment", "gar
              "readymade": "garment", "exports": "export", "exporters": "export", "exported": "export", "imports": "import",
              "workers": "worker", "factories": "factory", "wages": "wage", "salaries": "wage", "salary": "wage",
              "pc": "percent", "u.s.": "us", "usa": "us", "europe": "eu", "european": "eu", "union": "eu"}
+
+
+# Thèmes d'un sujet. La sélection garde au moins un sujet d'un thème « ouvert » (ce qui se construit, l'industrie,
+# l'Europe) quand la réserve en contient : la rubrique montre la réalité entière, pas seulement les conflits.
+THEMES = ["travail", "commerce", "industrie", "environnement", "europe"]
+OPEN_THEMES = {"industrie", "environnement", "europe"}
+
+
+def excluded(it: dict, site: dict) -> bool:
+    """Médias écartés à la main (config/site.json, excluded_outlets) : relais peu fiables."""
+    bad = {o.strip().lower() for o in site.get("excluded_outlets", [])}
+    return (it.get("outlet") or "").strip().lower() in bad
 
 
 # ------------------------------------------------------------------ lecture des flux
@@ -263,7 +277,15 @@ def _cluster_system() -> str:
         "décisions de grandes marques ; 1 = annonce mineure d'une entreprise). À sujet égal, un fait qui touche l'Europe "
         "(UE, marques européennes, accords commerciaux avec l'UE) passe avant un fait qui touche seulement les États-Unis. "
         "Un fait qui montre les personnes (ouvriers, ouvrières, syndicats) compte autant qu'un chiffre d'export.\n"
-        'Réponds en JSON : {"groups": [{"ids": [3, 7], "importance": 4}], "hors_sujet": [1, 5]}. '
+        "Pour chaque groupe, donne aussi :\n"
+        "- « fil » : 2 à 4 mots qui nomment l'histoire de fond dont ce fait fait partie (par exemple « hausse des salaires "
+        "2026 »). Deux faits différents de la même histoire (grèves, licenciements, commandes déplacées après la même hausse "
+        "de salaire) reçoivent EXACTEMENT le même fil.\n"
+        f"- « theme » : un seul mot parmi {', '.join(THEMES)}.\n"
+        "Liste à part, dans « relais », les articles publiés par un site qui ne fait que reprendre l'information d'un autre "
+        "média (blog, agrégateur, site grand public sans journaliste sur place) : ils ne comptent pas comme source.\n"
+        'Réponds en JSON : {"groups": [{"ids": [3, 7], "importance": 4, "fil": "hausse des salaires 2026", '
+        '"theme": "travail"}], "hors_sujet": [1, 5], "relais": [2]}. '
         "Chaque numéro apparaît une seule fois."
     )
 
@@ -281,6 +303,8 @@ def ai_cluster(items: list[dict]) -> list[dict] | None:
         return None
     used, out = set(), []
     off = {int(x) for x in res.get("hors_sujet", []) if str(x).isdigit()}
+    relais = {int(x) for x in res.get("relais", []) if str(x).isdigit()}
+    off |= relais
     for g in res.get("groups", []):
         ids = [int(x) for x in g.get("ids", []) if str(x).isdigit() and 0 <= int(x) < len(items)]
         ids = [i for i in ids if i not in used and i not in off]
@@ -291,12 +315,14 @@ def ai_cluster(items: list[dict]) -> list[dict] | None:
             imp = max(1, min(5, int(g.get("importance", 2))))
         except (TypeError, ValueError):
             imp = 2
-        out.append({"items": [items[i] for i in ids], "importance": imp})
+        theme = str(g.get("theme") or "").strip().lower()
+        out.append({"items": [items[i] for i in ids], "importance": imp,
+                    "fil": str(g.get("fil") or "").strip().lower()[:60], "theme": theme if theme in THEMES else ""})
     # Un article oublié par l'IA reste un sujet à part entière (jamais perdu en silence).
     for i, it in enumerate(items):
         if i not in used and i not in off:
             out.append({"items": [it], "importance": 2})
-    log_event("cluster", groups=len(out), off_topic=len(off))
+    log_event("cluster", groups=len(out), off_topic=len(off), relays=len(relais))
     return out
 
 
@@ -338,6 +364,9 @@ def _system() -> str:
         "puis une seule phrase « pourquoi ça compte » pour une marque ou quelqu'un qui achète des vêtements, sans rien inventer.\n"
         "8. Lisibilité pour un lecteur européen : écris les montants en clair (« 6 950 crores de takas », jamais « Tk6,950cr »), "
         "explique en quelques mots tout sigle (USTR = représentant américain au commerce). Pas plus de 3 nombres par résumé.\n"
+        "9. Quand un chiffre vient d'une partie intéressée (organisation patronale, entreprise, syndicat, gouvernement), "
+        "attribue-le et décris le fait en mots neutres, sans reprendre son vocabulaire (pas « coûts improductifs » ni "
+        "« payés sans production » : « salaires versés pendant l'arrêt des usines »).\n"
         "7. Réponds {\"doublon\": true} seulement si les articles rapportent EXACTEMENT le même fait qu'un des « sujets "
         "déjà écrits » (même événement, mêmes chiffres). Un autre fait sur le même thème (par exemple des licenciements "
         "après une hausse de salaire déjà traitée) n'est PAS un doublon.\n"
@@ -410,23 +439,53 @@ def gather() -> dict:
 MIN_TEXT = 600  # caractères de texte d'article lus au minimum pour qu'un sujet soit rédigé
 
 
+def coherence(items: list[dict]) -> list[str]:
+    """Relecture croisée : les sujets de la semaine se contredisent-ils (dates, montants, statut d'une décision) ?"""
+    lines = [{"n": n + 1, "titre": i["fr"]["title"], "resume": i["fr"]["summary"]} for n, i in enumerate(items)]
+    system = ("Tu relis les sujets d'une même sélection avant publication. Signale seulement les contradictions réelles "
+              "entre deux sujets (une date, un montant, une décision dite adoptée dans l'un et en projet dans l'autre). "
+              'Réponds en JSON : {"contradictions": ["Sujets 2 et 4 : ..."]}, liste vide si rien ne se contredit.')
+    try:
+        res = ai.chat_json(system, json.dumps(lines, ensure_ascii=False), max_tokens=600)
+    except Exception as e:  # la relecture croisée aide, elle ne bloque jamais la sélection
+        log_event("ai_fallback", where="coherence", error=str(e)[:200])
+        return []
+    return [str(x)[:400] for x in res.get("contradictions", []) if x][:5]
+
+
 def run(gathered: dict | None = None) -> dict:
     """Le jour de la sélection : regroupe la réserve de la semaine, choisit, rédige."""
     site = config("site")
     g = gathered or gather()
     done_urls, done_titles = already_published()
     pool = [it for it in load(POOL / "reserve.json", {"items": []})["items"]
-            if (it.get("url") or "").split("?")[0] not in done_urls]
+            if (it.get("url") or "").split("?")[0] not in done_urls and not excluded(it, site)]
     groups = ai_cluster(pool)
     if groups is None:
         groups = [{"items": grp, "importance": 2} for grp in cluster(pool)]
     cands, left = select(groups, site["max_brief_items"], site.get("max_single_source_items", 3))
     max_items, max_single = site["max_brief_items"], site.get("max_single_source_items", 3)
+    max_fil = site.get("max_items_per_story", 2)
     items, rejected = [], []
-    for n, grp in enumerate(cands):
+    queue = list(cands)
+    while queue:
         if len(items) >= max_items:
-            left.extend(cands[n:])
+            left.extend(queue)
             break
+        if len(items) == max_items - 1 and not any(i.get("theme") in OPEN_THEMES for i in items):
+            # Dernière place : un sujet ouvert (industrie, environnement, Europe) s'il y en a un dans la réserve.
+            pick = next((g for g in queue if g.get("theme") in OPEN_THEMES), None) or \
+                next((g for g in sorted(left, key=lambda x: x["importance"], reverse=True)
+                      if g.get("theme") in OPEN_THEMES and g["importance"] >= 2), None)
+            if pick is not None:
+                (queue if pick in queue else left).remove(pick)
+                queue.insert(0, pick)
+        grp = queue.pop(0)
+        fil = grp.get("fil")
+        if fil and sum(1 for i in items if i.get("fil") == fil) >= max_fil:
+            # Une même histoire ne remplit pas la semaine : au plus max_fil sujets par fil.
+            left.append(grp)
+            continue
         group = independent(grp["items"])[:4]
         if len(group) < 2 and sum(1 for i in items if i["status"] == "a_confirmer") >= max_single:
             left.append(grp)
@@ -456,6 +515,7 @@ def run(gathered: dict | None = None) -> dict:
         items.append({
             "id": item_id, **{k: text[k] for k in ("fr", "en")}, "untranslated": text.get("untranslated", False),
             "status": "recoupe" if multi else "a_confirmer", "importance": grp["importance"],
+            "fil": grp.get("fil", ""), "theme": grp.get("theme", ""),
             "full_text_read": sum(1 for x in group if x.get("text")),
             "sources": [{"outlet": x["outlet"], "title": x["title"], "url": x["url"], "published": x["published"]} for x in group],
         })
@@ -471,6 +531,7 @@ def run(gathered: dict | None = None) -> dict:
     aside = [{"outlet": x["items"][0]["outlet"], "title": x["items"][0]["title"], "url": x["items"][0]["url"],
               "sources": len(outlets(x["items"])), "importance": x["importance"]}
              for x in sorted(left, key=lambda x: (x["importance"], len(outlets(x["items"]))), reverse=True)]
-    review = {"unconfirmed": aside[:25], "multi_left": len(multi_left), "rejected": rejected, "feed_errors": g["feed_errors"]}
+    review = {"unconfirmed": aside[:25], "multi_left": len(multi_left), "rejected": rejected, "feed_errors": g["feed_errors"],
+              "coherence": coherence(items) if ai.provider() and len(items) > 1 else []}
     save(DATA / "briefs" / f"{brief['date']}.json", brief)
     return {"brief": brief, "review": review}

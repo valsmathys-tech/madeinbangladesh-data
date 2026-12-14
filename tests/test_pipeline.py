@@ -141,6 +141,45 @@ class WeeklySelection(unittest.TestCase):
         self.assertEqual(len(r["review"]["rejected"]), 1)
         shutil.rmtree(tmp)
 
+    def _run(self, groups, max_items=5, site_extra=None):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "pool").mkdir(); (tmp / "briefs").mkdir()
+        (tmp / "pool" / "reserve.json").write_text(json.dumps({"items": []}))
+        written = lambda group, deja=None: {"fr": {"title": group[0]["title"], "summary": "s"}, "en": {"title": "t", "summary": "s"}}
+        site = {"max_brief_items": max_items, "max_single_source_items": 3, **(site_extra or {})}
+        with mock.patch.object(brief, "DATA", tmp), mock.patch.object(brief, "POOL", tmp / "pool"), \
+                mock.patch.object(brief, "ai_cluster", return_value=groups), \
+                mock.patch.object(brief.ai, "provider", return_value="anthropic"), \
+                mock.patch.object(brief, "write_item", side_effect=written), \
+                mock.patch.object(brief, "coherence", return_value=[]), \
+                mock.patch.object(brief, "config", return_value=site), \
+                mock.patch.object(brief.fulltext, "article_text", side_effect=lambda u: (u, "x" * 800)):
+            r = brief.run({"articles_read": 9, "relevant": 9, "pool": 9, "feed_errors": []})
+        shutil.rmtree(tmp)
+        return r
+
+    def test_two_topics_per_story_at_most(self):
+        today = brief.now().date().isoformat()
+        groups = [dict(self._g([o, o + "2"], 5, today), fil="salaires 2026", theme="travail") for o in "ABCD"]
+        groups.append(dict(self._g(["E", "F"], 3, today), fil="coton", theme="commerce"))
+        r = self._run(groups)
+        fils = [i["fil"] for i in r["brief"]["items"]]
+        self.assertEqual(fils.count("salaires 2026"), 2)
+        self.assertIn("coton", fils)
+
+    def test_last_place_goes_to_an_open_theme(self):
+        today = brief.now().date().isoformat()
+        groups = [dict(self._g([o, o + "2"], 5, today), fil=o, theme="travail") for o in "ABC"]
+        groups.append(dict(self._g(["G"], 2, today), fil="solaire", theme="environnement"))
+        r = self._run(groups, max_items=3)
+        themes = [i["theme"] for i in r["brief"]["items"]]
+        self.assertEqual(themes[-1], "environnement")
+        self.assertEqual(len(themes), 3)
+
+    def test_excluded_outlet(self):
+        self.assertTrue(brief.excluded({"outlet": "The Cool Down"}, {"excluded_outlets": ["the cool down"]}))
+        self.assertFalse(brief.excluded({"outlet": "New Age"}, {"excluded_outlets": ["The Cool Down"]}))
+
     def test_no_text_no_topic(self):
         tmp = Path(tempfile.mkdtemp())
         today = brief.now().date().isoformat()
