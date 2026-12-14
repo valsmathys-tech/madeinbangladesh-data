@@ -79,7 +79,8 @@ def chat_json(system: str, user: str, *, max_tokens: int = 1500, model: str | No
     try:
         return json.loads(text)
     except json.JSONDecodeError as e:
-        raise AIError(f"Réponse non JSON : {text[:200]}") from e
+        stop = resp.get("stop_reason") or (resp.get("choices") or [{}])[0].get("finish_reason")
+        raise AIError(f"Réponse non JSON (arrêt : {stop}) : {text[:200]}") from e
 
 
 # ------------------------------------------------------------------ garde-fous

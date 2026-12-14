@@ -297,7 +297,7 @@ def ai_cluster(items: list[dict]) -> list[dict] | None:
     lines = [{"n": i, "media": it["outlet"], "titre": it["title"], "resume": (it.get("summary") or "")[:200],
               "date": (it.get("published") or "")[:10]} for i, it in enumerate(items)]
     try:
-        res = ai.chat_json(_cluster_system(), json.dumps(lines, ensure_ascii=False), max_tokens=3000)
+        res = ai.chat_json(_cluster_system(), json.dumps(lines, ensure_ascii=False), max_tokens=12000)
     except ai.AIError as e:
         log_event("ai_fallback", where="cluster", error=str(e)[:200])
         return None

@@ -134,6 +134,7 @@ class WeeklySelection(unittest.TestCase):
                 mock.patch.object(brief, "ai_cluster", return_value=groups), \
                 mock.patch.object(brief.ai, "provider", return_value="anthropic"), \
                 mock.patch.object(brief, "write_item", side_effect=fake_write), \
+                mock.patch.object(brief, "coherence", return_value=[]), \
                 mock.patch.object(brief, "config", return_value={"max_brief_items": 2, "max_single_source_items": 3}), \
                 mock.patch.object(brief.fulltext, "article_text", side_effect=lambda u: (u, "x" * 800)):
             r = brief.run({"articles_read": 3, "relevant": 3, "pool": 3, "feed_errors": []})
@@ -192,6 +193,7 @@ class WeeklySelection(unittest.TestCase):
                 mock.patch.object(brief, "ai_cluster", return_value=groups), \
                 mock.patch.object(brief.ai, "provider", return_value="anthropic"), \
                 mock.patch.object(brief, "write_item", side_effect=written), \
+                mock.patch.object(brief, "coherence", return_value=[]), \
                 mock.patch.object(brief, "config", return_value={"max_brief_items": 5, "max_single_source_items": 3}), \
                 mock.patch.object(brief.fulltext, "article_text", side_effect=text):
             r = brief.run({"articles_read": 2, "relevant": 2, "pool": 2, "feed_errors": []})
