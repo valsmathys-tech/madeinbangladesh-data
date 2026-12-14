@@ -37,6 +37,10 @@ def write(rc: dict, rb: dict) -> str:
     else:
         L.append("_Aucun sujet retenu cette semaine : rien ne sera publié._")
         L.append("")
+    if rev.get("coherence"):
+        L.append("**À vérifier avant de fusionner (relecture croisée des sujets) :**")
+        L += [f"- {c}" for c in rev["coherence"]]
+        L.append("")
     if rev["unconfirmed"]:
         L.append("<details><summary>Sujets laissés de côté cette semaine (" + str(len(rev["unconfirmed"])) + ")</summary>\n")
         L.append("Classés par importance (1 à 5, estimée par l'IA).\n")

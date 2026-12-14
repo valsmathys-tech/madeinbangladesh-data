@@ -16,5 +16,10 @@
   "stale_pr_days": 6,
   "max_single_source_items": 3,
   "brief_weekday": 0,
-  "brief_weekday_help": "Jour de la sélection hebdomadaire : 0 = lundi, 6 = dimanche. Les autres jours, le robot met seulement les articles de côté."
+  "brief_weekday_help": "Jour de la sélection hebdomadaire : 0 = lundi, 6 = dimanche. Les autres jours, le robot met seulement les articles de côté.",
+  "max_items_per_story": 2,
+  "excluded_outlets": [
+    "The Cool Down"
+  ],
+  "excluded_outlets_help": "Médias qui ne comptent jamais comme source (relais peu fiables). Ajouter un nom exact, tel qu'il apparaît dans la PR."
 }
