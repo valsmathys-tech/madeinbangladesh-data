@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-14",
+  "period": "semaine",
+  "generated_at": "2026-12-14T11:10:31+00:00",
+  "ai": "anthropic:claude-haiku-5-5",
+  "stats": {
+    "articles_read": 210,
+    "relevant": 109,
+    "topics": 47,
+    "confirmed": 4,
+    "single_source": 1,
+    "left_aside": 33,
+    "rejected": 9
+  },
+  "items": [
+    {
+      "id": "265c7147ff",
+      "fr": {
+        "title": "Salaires du textile : projet publié, avis attendus sous 14 jours",
+        "summary": "Selon RTV News, le ministère du Travail a publié le 12 décembre 2026 un projet de grille de salaires minimum pour le secteur de l'habillement. Le texte fixe à 17 000 takas le salaire total minimum du grade 4, qui devient l'échelon d'entrée. Les objections doivent être adressées par écrit au président du conseil des salaires minimum dans un délai de 14 jours.",
+        "why": "Ce projet couvre l'ensemble des ouvriers et employés du secteur, donc les ateliers qui fabriquent les vêtements vendus en Europe.",
+        "keywords": [
+          "salaires minimum",
+          "habillement",
+          "Bangladesh"
+        ]
+      },
+      "en": {
+        "title": "Garment wages: draft published, comments due in 14 days",
+        "summary": "According to RTV News, the Ministry of Labour and Employment published a draft minimum wage gazette for the garment sector on 12 December 2026. The draft sets the total minimum wage for Grade 4, now the entry-level tier, at 17,000 takas. Objections must be submitted in writing to the chairman of the Minimum Wage Board within 14 days of publication.",
+        "why": "The draft covers all workers and employees in the sector, and therefore the factories that make clothing sold in Europe.",
+        "keywords": [
+          "minimum wage",
+          "garment sector",
+          "Bangladesh"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 5,
+      "fil": "hausse des salaires 2026",
+      "theme": "travail",
+      "full_text_read": 1,
+      "sources": [
+        {
+          "outlet": "Dhaka Tribune",
+          "title": "Govt unveils draft wage structure for RMG workers",
+          "url": "https://www.dhakatribune.com/business/427515/govt-unveils-draft-wage-structure-for-rmg-workers",
+          "published": "2026-12-14T14:47:06+06:00"
+        },
+        {
+          "outlet": "New Age BD",
+          "title": "RMG wage draft published, objections sought in 14 days",
+          "url": "https://www.newagebd.net/post/apparel/326634/rmg-wage-draft-published-objections-sought-in-14-days",
+          "published": "2026-12-12T15:33:00+00:00"
+        },
+        {
+          "outlet": "RTV News",
+          "title": "Draft Gazette Published on Minimum Wage Structure for RMG Workers",
+          "url": "https://rtvonline.com/english/economy/industry/277898",
+          "published": "2026-12-13T07:17:46+00:00"
+        }
+      ]
+    },
+    {
+      "id": "65a9c13fce",
+      "fr": {
+        "title": "Six marques européennes s'engagent à relever leurs prix d'achat",
+        "summary": "Selon The Financial Express, six marques européennes membres de Fair Wear ont annoncé dans un communiqué daté du 10 décembre 2026 qu'elles relèveront leurs prix d'achat au Bangladesh. Le salaire minimum d'entrée passera de 12 500 à 17 000 takas par mois à compter du 1er décembre 2026, soit une hausse de 36 %. Les ajustements concerneront aussi les commandes déjà passées et fabriquées après cette date.",
+        "why": "Pour une marque qui achète des vêtements fabriqués au Bangladesh, la question est de savoir si ses propres prix d'achat suivront ces hausses, et le communiqué ne dit pas encore si d'autres acheteurs feront de même.",
+        "keywords": [
+          "salaire minimum",
+          "prix d'achat",
+          "Fair Wear"
+        ]
+      },
+      "en": {
+        "title": "Six European brands pledge higher purchase prices for Bangladesh",
+        "summary": "According to The Financial Express, six European brands that are members of Fair Wear said in a statement dated 10 December 2026 that they will raise purchase prices in Bangladesh. The entry-level monthly minimum wage will rise from Tk 12,500 to Tk 17,000, a 36% increase, effective 1 December 2026. The adjustments will also cover orders already placed that are manufactured after that date.",
+        "why": "For a brand that buys garments made in Bangladesh, the question is whether its own purchase prices will follow these increases, and the statement does not yet say whether other buyers will do the same.",
+        "keywords": [
+          "minimum wage",
+          "purchase prices",
+          "Fair Wear"
+        ]
+      },
+      "untranslated": false,
+      "status": "a_confirmer",
+      "importance": 5,
+      "fil": "hausse des salaires 2026",
+      "theme": "commerce",
+      "full_text_read": 1,
+      "sources": [
+        {
+          "outlet": "The Financial Express",
+          "title": "Six European brands pledge to raise purchase prices",
+          "url": "https://thefinancialexpress.com.bd/trade/six-european-brands-pledge-to-raise-purchase-prices",
+          "published": "2026-12-13T02:16:32+00:00"
+        }
+      ]
+    },
+    {
+      "id": "e2c0de67e2",
+      "fr": {
+        "title": "Dhaka contestera une hausse de droits de 18 % à Washington",
+        "summary": "Selon Daily Voice of Asia, le ministère du commerce remettra ses arguments écrits avant le 5 janvier, puis se présentera à l'audience du 25 janvier. Il s'agit de contester une hausse de droits de douane pouvant aller jusqu'à 18 % sur les produits bangladais, proposée par le représentant américain au commerce (USTR, l'office chargé de la politique commerciale) dans le cadre d'une procédure fondée sur la loi américaine sur le commerce. Selon des responsables, Dhaka demandera un accès sans droits pour les vêtements fabriqués avec du coton américain.",
+        "why": "Les droits proposés visent les vêtements vendus aux États-Unis, et la décision n'est pas encore prise, ce qui laisse ouvert le coût final pour les marques qui s'approvisionnent au Bangladesh.",
+        "keywords": [
+          "droits de douane",
+          "coton américain",
+          "USTR"
+        ]
+      },
+      "en": {
+        "title": "Bangladesh to contest up to 18% US tariff by January",
+        "summary": "According to Daily Voice of Asia, the commerce ministry will file written arguments by 5 January and appear at a hearing on 25 January. The US Trade Representative (USTR, the US government's trade office) has proposed additional tariffs of up to 18% on Bangladeshi goods, under Section 301 of the Trade Act. Officials say Dhaka will seek duty-free access for garments made with American cotton.",
+        "why": "The proposed duties apply to clothing sold in the United States, and no decision has been taken yet, so the final cost for brands sourcing from Bangladesh remains open.",
+        "keywords": [
+          "import duties",
+          "American cotton",
+          "USTR"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 4,
+      "fil": "droits de douane us 18%",
+      "theme": "commerce",
+      "full_text_read": 1,
+      "sources": [
+        {
+          "outlet": "Daily Voice Of Asia",
+          "title": "Bangladesh to seek duty-free access for US cotton garments at tariff hearing",
+          "url": "https://www.dailyvoa.com/business/bangladesh-to-seek-duty-free-access-for-us-cotton-garments-at-tariff-hearing",
+          "published": "2026-12-07T11:52:10+00:00"
+        },
+        {
+          "outlet": "Textile Today",
+          "title": "Bangladesh to defend RMG sector as USTR seeks views on proposed 18% tariff",
+          "url": "https://www.textiletoday.com.bd/bangladesh-to-defend-rmg-sector-as-ustr-seeks-views-on-proposed-18-tariff",
+          "published": "2026-12-08T08:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "id": "0bab199f36",
+      "fr": {
+        "title": "Parts de marché en hausse, prix unitaires en baisse",
+        "summary": "Selon le Bureau des textiles et de l'habillement (Otexa) du département du commerce américain, le Bangladesh a vendu 6,92 milliards de dollars de vêtements aux États-Unis de janvier à octobre 2026, soit 2,29 % de moins sur un an. Sa part des importations américaines d'habillement atteint 10,88 %, selon les chiffres compilés par Bangladesh Apparel Voice et rapportés par The Business Standard, pendant que les envois de la Chine et de l'Inde reculent nettement. Le prix unitaire moyen des vêtements bangladais a baissé sur la période, alors que la moyenne des importations américaines a augmenté.",
+        "why": "Pour les marques, la baisse des prix unitaires est le point à suivre : les articles ne disent pas si elle reflète un changement de gammes ou de prix d'achat.",
+        "keywords": [
+          "Bangladesh",
+          "exportations textiles",
+          "États-Unis"
+        ]
+      },
+      "en": {
+        "title": "Higher US market share, lower unit prices for Bangladesh apparel",
+        "summary": "According to the US Office of Textiles and Apparel (Otexa) at the Department of Commerce, compiled by Bangladesh Apparel Voice, Bangladesh shipped $6.92 billion of clothing to the United States from January to October 2026, down 2.29%. Its share of US apparel imports rose to 10.88%, while shipments from China and India fell sharply, according to The Business Standard. The average unit price of Bangladeshi apparel fell over the period, while the average for all US apparel imports rose.",
+        "why": "For brands, the drop in unit prices is the figure to watch: the articles do not say whether it reflects a change in product mix or in purchase prices.",
+        "keywords": [
+          "Bangladesh",
+          "apparel exports",
+          "US imports"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 3,
+      "fil": "parts de marché états-unis",
+      "theme": "commerce",
+      "full_text_read": 2,
+      "sources": [
+        {
+          "outlet": "bdnews24.com",
+          "title": "Bangladesh gains US garment market share but falling prices squeeze export earnings",
+          "url": "https://bdnews24.com/business/fpqxmh0xjb",
+          "published": "2026-12-09T19:11:00+00:00"
+        },
+        {
+          "outlet": "The Business Standard",
+          "title": "Bangladesh gains US apparel market share as imports from China, India decline",
+          "url": "https://www.tbsnews.net/economy/rmg/bangladesh-gains-us-apparel-market-share-imports-china-india-decline-1628521",
+          "published": "2026-12-09T21:30:00+06:00"
+        },
+        {
+          "outlet": "Traders Union",
+          "title": "Bangladesh apparel exports gain U.S. market share as prices stay under pressure",
+          "url": "https://tradersunion.com/news/companies/show/4633434-bangladesh-apparel-exports-us-market-share/",
+          "published": "2026-12-09T15:40:54+00:00"
+        }
+      ]
+    },
+    {
+      "id": "f3bcdab903",
+      "fr": {
+        "title": "Toits solaires : 80 % du coût financé pour les usines",
+        "summary": "L'association des fabricants et exportateurs de vêtements et IDCOL, société de financement d'infrastructures, ont signé un protocole d'accord à Dhaka, dimanche. Selon le Daily Times, IDCOL financera jusqu'à 80 % du coût de projets de panneaux solaires sur les toits, avec un remboursement sur huit ans au plus et un différé d'un an au plus. Les usines peuvent acheter le matériel ou passer par un prestataire sans apport initial. L'accord ne précise ni le taux d'intérêt, ni le montant total des fonds, ni le nombre d'usines concernées.",
+        "why": "Pour une marque qui achète des vêtements au Bangladesh, l'énergie est un poste de coût des usines qui fabriquent ces vêtements.",
+        "keywords": [
+          "panneaux solaires",
+          "IDCOL",
+          "industrie textile"
+        ]
+      },
+      "en": {
+        "title": "Rooftop solar: 80% of costs financed for factories",
+        "summary": "The garment manufacturers and exporters association and IDCOL, the Infrastructure Development Company Limited, signed a memorandum of understanding in Dhaka on Sunday. According to the Daily Times, IDCOL will finance up to 80% of rooftop solar project costs, with repayment over up to eight years, including a grace period of up to one year. Factories can own the systems or use a third-party provider with no upfront investment. The agreement does not specify the interest rate, the total funding or the number of factories concerned.",
+        "why": "For a brand buying clothes made in Bangladesh, energy is a cost line for the factories producing them.",
+        "keywords": [
+          "rooftop solar",
+          "IDCOL",
+          "garment factories"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 2,
+      "fil": "solaire usines rmg",
+      "theme": "environnement",
+      "full_text_read": 2,
+      "sources": [
+        {
+          "outlet": "Bangladesh Post",
+          "title": "BGMEA, IDCOL sign MoU to boost rooftop solar in RMG factories",
+          "url": "https://bangladeshpost.net/posts/bgmea-idcol-sign-mou-to-boost-rooftop-solar-in-rmg-factories-176476",
+          "published": "2026-12-14T05:22:41+00:00"
+        },
+        {
+          "outlet": "Bangladesh Sangbad Sangstha (BSS)",
+          "title": "BGMEA, IDCOL sign MoU to expand rooftop solar financing for RMG factories",
+          "url": "https://www.bssnews.net/business/456513",
+          "published": "2026-12-13T16:25:53+00:00"
+        },
+        {
+          "outlet": "Daily Times Of Bangladesh",
+          "title": "IDCOL to finance up to 80% of garment factories’ rooftop solar costs",
+          "url": "https://tob.news/idcol-to-finance-up-to-80-of-garment-factories-rooftop-solar-costs/",
+          "published": "2026-12-13T15:36:51+00:00"
+        }
+      ]
+    }
+  ]
+}
