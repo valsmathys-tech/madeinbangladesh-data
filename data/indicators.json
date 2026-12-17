@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T05:29:34+00:00",
+  "generated_at": "2026-12-17T05:32:03+00:00",
   "ai": "anthropic:claude-haiku-5-5",
   "indicators": [
     {
@@ -184,7 +184,7 @@
           "publisher_en": "World Bank",
           "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BD",
           "api_url": "https://api.worldbank.org/v2/country/BGD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=80",
-          "retrieved_at": "2026-12-16T05:29:31+00:00",
+          "retrieved_at": "2026-12-17T05:31:50+00:00",
           "note": null,
           "source_updated": "2026-11-11",
           "entries": null,
@@ -218,7 +218,7 @@
           "publisher_en": "International Monetary Fund",
           "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO/BGD",
           "api_url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH/BGD",
-          "retrieved_at": "2026-12-16T05:29:32+00:00",
+          "retrieved_at": "2026-12-17T05:31:50+00:00",
           "note": "Les années futures du FMI sont des prévisions : elles sont écartées.",
           "source_updated": null,
           "entries": null,
@@ -330,7 +330,7 @@
           "publisher_en": "Eurostat (Comext)",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table",
           "api_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&reporter=EU&partner=BD&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62",
-          "retrieved_at": "2026-12-16T05:29:32+00:00",
+          "retrieved_at": "2026-12-17T05:31:51+00:00",
           "note": "Importations de l'UE depuis le Bangladesh, chapitres 61 et 62, en euros. Seules les années complètes sont gardées.",
           "source_updated": null,
           "entries": null,
@@ -348,14 +348,14 @@
             "2021": 14295044362.0,
             "2022": 21918868023.0,
             "2023": 17449822683.0,
-            "2024": 18322132200.0,
-            "2025": 19479206745.0
+            "2024": 18322222377.0,
+            "2025": 19431062474.0
           },
           "ok": true,
-          "value": 19479206745.0,
+          "value": 19431062474.0,
           "value_display": {
-            "fr": "19,5",
-            "en": "19.5"
+            "fr": "19,4",
+            "en": "19.4"
           }
         },
         {
@@ -412,48 +412,48 @@
         "2021": 14295044362.0,
         "2022": 21918868023.0,
         "2023": 17449822683.0,
-        "2024": 18322132200.0,
-        "2025": 19479206745.0
+        "2024": 18322222377.0,
+        "2025": 19431062474.0
       },
       "status": "recoupe",
       "year": "2025",
-      "value": 19479206745.0,
+      "value": 19431062474.0,
       "reason": {
         "fr": "Les deux sources concordent une fois ramenées à la même période : moyenne 2024-2025 en année civile 18,9 milliards d'euros par an, année budgétaire 2024-2025 18,1 milliards d'euros par an. Le chiffre affiché est celui de l'année civile 2025.",
         "en": "The two sources agree once put on the same period: 2024-2025 calendar-year average 18.9 billion euros per year, fiscal year 2024-2025 18.1 billion euros per year. The figure shown is calendar year 2025."
       },
       "divergence": null,
       "values_by_source": {
-        "Eurostat (Comext)": 19479206745.0,
+        "Eurostat (Comext)": 19431062474.0,
         "Export Promotion Bureau (Bangladesh)": 18115808824.0
       },
       "display": {
-        "fr": "19,5",
-        "en": "19.5"
+        "fr": "19,4",
+        "en": "19.4"
       },
       "plain": {
         "fr": {
           "keywords": [
-            "19,5 milliards d'euros par an",
-            "2025",
-            "Recoupé",
-            "Chapitres 61 et 62"
+            "Bangladesh",
+            "UE",
+            "vêtements",
+            "importations"
           ],
-          "sentence": "Vêtements bangladais importés dans l'UE : 19,5 milliards d'euros par an en 2025, selon Eurostat (Comext). Statut recoupé : l'Export Promotion Bureau du Bangladesh donne une valeur concordante une fois ramenée à la même période."
+          "sentence": "Vêtements bangladais importés dans l'UE : 19,4 milliards d'euros par an en 2025, selon Eurostat. Deux sources indépendantes concordent une fois leurs périodes ramenées au même calendrier."
         },
         "en": {
           "keywords": [
-            "19.5 billion euros per year",
-            "2025",
-            "Cross-checked",
-            "Chapters 61 and 62"
+            "Bangladesh",
+            "EU",
+            "garments",
+            "imports"
           ],
-          "sentence": "Bangladeshi garments imported into the EU: 19.5 billion euros per year in 2025, according to Eurostat (Comext). Status cross-checked: Bangladesh's Export Promotion Bureau gives a matching value once both are put on the same period."
+          "sentence": "Bangladeshi garments imported into the EU: 19.4 billion euros per year in 2025, according to Eurostat. Two independent sources agree once their periods are aligned."
         }
       },
       "plain_by": "anthropic:claude-haiku-5-5",
-      "fingerprint": "9694cdf9ddcf9599",
-      "updated_at": "2026-12-10T14:29:02+00:00"
+      "fingerprint": "75ad8ed17ac050c2",
+      "updated_at": "2026-12-17T05:32:03+00:00"
     },
     {
       "id": "acces-ue",
