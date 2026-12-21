@@ -99,8 +99,8 @@ def page(title: str, body: str, active: str, site: dict, depth: int = 0) -> str:
 {font}<style>{CSS}</style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{pre}index.html"><span class="flag"></span>{E(site['brand'])} — {E(name['fr'])} / {E(name['en'])}</a><nav>{links}</nav></div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap bi nolabel"><div>{E(site['tagline']['fr'])}<br>Chaque chiffre est daté, sourcé et vérifiable en un clic. Données ouvertes : <a href="{pre}data/indicators.json">JSON</a> · <a href="{pre}data/indicators.csv">CSV</a> · <a href="https://github.com/{E(site['repo'])}">historique complet</a>.</div>
-<div>{E(site['tagline']['en'])}<br>Every figure is dated, sourced and verifiable in one click. Open data: <a href="{pre}data/indicators.json">JSON</a> · <a href="{pre}data/indicators.csv">CSV</a> · <a href="https://github.com/{E(site['repo'])}">full history</a>.</div></div></footer>
+<footer><div class="wrap bi nolabel"><div>{E(site['tagline']['fr'])}<br>Chaque chiffre est daté, sourcé et vérifiable en un clic. Données ouvertes : <a href="{pre}data/indicators.json">JSON</a> · <a href="{pre}data/indicators.csv">CSV</a>.</div>
+<div>{E(site['tagline']['en'])}<br>Every figure is dated, sourced and verifiable in one click. Open data: <a href="{pre}data/indicators.json">JSON</a> · <a href="{pre}data/indicators.csv">CSV</a>.</div></div></footer>
 </body></html>"""
 
 
@@ -129,11 +129,6 @@ def sparkline(hist: dict) -> str:
             f'<circle cx="{last[0]:.1f}" cy="{last[1]:.1f}" r="3" fill="#00643F"/>'
             f'<text x="0" y="{h + 12}" font-size="10" fill="#7a7871">{xs[0]}</text>'
             f'<text x="{w}" y="{h + 12}" font-size="10" fill="#7a7871" text-anchor="end">{xs[-1]}</text></svg>')
-
-
-def issue_link(site: dict, subject: str) -> str:
-    q = urllib.parse.urlencode({"template": "erreur.md", "title": f"Erreur signalée : {subject}"})
-    return f"https://github.com/{site['repo']}/issues/new?{q}"
 
 
 def indicator_card(ind: dict, site: dict, full: bool) -> str:
@@ -168,9 +163,7 @@ def indicator_card(ind: dict, site: dict, full: bool) -> str:
     if ind.get("unknowns"):
         unknowns = "<h4>Ce qu'on ne sait pas / What we don't know</h4>" + bi(f"<p>{E(ind['unknowns']['fr'])}</p>", f"<p>{E(ind['unknowns']['en'])}</p>")
     why = bi(f"<p><strong>Pourquoi ce chiffre.</strong> {E(ind['why']['fr'])}</p>", f"<p><strong>Why this figure.</strong> {E(ind['why']['en'])}</p>")
-    meta = (f'<p class="meta">Mis à jour le {E(date_txt(ind.get("updated_at"), "fr"))} · '
-            f'<a href="{issue_link(site, ind["title"]["fr"])}">signaler une erreur</a> · '
-            f'<a href="https://github.com/{E(site["repo"])}/commits/main/data/history/{E(ind["id"])}.json">historique des modifications</a></p>')
+    meta = f'<p class="meta">Mis à jour le {E(date_txt(ind.get("updated_at"), "fr"))}</p>'
     detail = f"<details{' open' if full else ''}><summary>Détail et sources · Details and sources</summary>{why}{sparkline(ind.get('history'))}{table}{unknowns}{meta}</details>"
     return f'<article class="card" id="{E(ind["id"])}">{head}{fig}{level1}{level2}{status}{detail}</article>'
 
@@ -199,6 +192,8 @@ def check_no_tool_mention(out: Path) -> None:
         if f.is_file() and f.suffix in (".html", ".json", ".csv"):
             text = re.sub(r'<meta name="robots"[^>]*>', "", f.read_text(encoding="utf-8", errors="ignore"))
             hits += [f"{f.relative_to(out)} : {m.group(0)}" for m in FORBIDDEN.finditer(text)]
+        if f.is_file() and f.suffix == ".html" and "github.com" in f.read_text(encoding="utf-8", errors="ignore"):
+            hits.append(f"{f.relative_to(out)} : lien vers le dépôt de code")
     if hits:
         raise RuntimeError("Mention interdite sur le site (outil de rédaction) :\n" + "\n".join(hits[:20]))
 
@@ -270,13 +265,13 @@ def build() -> None:
 <p><strong>Trois niveaux de lecture.</strong> Les mots-clés, une phrase claire, puis le détail : chaque source, sa valeur, sa date, un lien pour vérifier et les données brutes.</p>
 <p><strong>Aucun chiffre sans source.</strong> Chaque nombre cité dans un texte doit figurer dans ses sources, sinon le texte n'est pas publié.</p>
 <p><strong>La sélection de la semaine.</strong> Un sujet rapporté par au moins deux médias indépendants est « recoupé ». Un sujet important rapporté par un seul média est publié « à confirmer », attribué à ce média. Chaque sélection est relue avant publication.</p>
-<p><strong>Corrections.</strong> Chaque page porte un lien « signaler une erreur ». Toutes les modifications sont conservées et consultables.</p>"""
+<p><strong>Corrections.</strong> Toute erreur signalée est corrigée, et chaque modification est datée.</p>"""
     method_en = f"""<p><strong>Never a single source.</strong> A figure is marked “cross-checked” only if at least {rules['min_independent_sources']} independent sources give the same value. Otherwise it is published “to be confirmed”, with the reason.</p>
 <p><strong>The status is computed, never typed.</strong> Sources are compared every morning; a sudden change is reviewed by a person before publication.</p>
 <p><strong>Three reading levels.</strong> Keywords, one clear sentence, then the detail: every source, its value, its date, a link to check it and the raw data.</p>
 <p><strong>No figure without a source.</strong> Every number quoted in a text must appear in its sources, otherwise the text is not published.</p>
 <p><strong>The weekly selection.</strong> A story reported by at least two independent outlets is “cross-checked”. An important story reported by a single outlet is published “to be confirmed” and attributed to that outlet. Every selection is reviewed before publication.</p>
-<p><strong>Corrections.</strong> Every page has a “report an error” link. All changes are kept and can be consulted.</p>"""
+<p><strong>Corrections.</strong> Every error reported is corrected, and every change is dated.</p>"""
     (OUT / "methode.html").write_text(page("Méthode", f"<h1>Méthode / Method</h1>{bi(method_fr, method_en)}", "method", site), encoding="utf-8")
 
     # données ouvertes
