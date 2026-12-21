@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-21",
+  "period": "semaine",
+  "generated_at": "2026-12-21T05:51:55+00:00",
+  "ai": "anthropic:claude-haiku-5-5",
+  "stats": {
+    "articles_read": 155,
+    "relevant": 184,
+    "topics": 65,
+    "confirmed": 3,
+    "single_source": 2,
+    "left_aside": 59,
+    "rejected": 1
+  },
+  "items": [
+    {
+      "id": "35713cb613",
+      "fr": {
+        "title": "Exportations de vêtements : +4,61 %, portées par les basiques",
+        "summary": "Selon l'Export Promotion Bureau (office public de promotion des exportations), relayé par The Business Standard, les exportations de textile et confection (RMG, ready-made garments) du Bangladesh ont progressé de 4,61 % sur un an, à 16,87 milliards de dollars, de juillet à novembre (exercice 2026-27). Ces données ont été analysées par Bangladesh Apparel Voice. Les articles basiques portent cette hausse, tandis que les produits à plus forte valeur ajoutée n'ont augmenté que de 2,27 % sur la même période.",
+        "why": "Pour une marque qui achète des vêtements, la croissance repose surtout sur des produits simples, et leur part dans les exportations augmente.",
+        "keywords": [
+          "exportations textiles",
+          "produits basiques",
+          "Bangladesh"
+        ]
+      },
+      "en": {
+        "title": "Garment exports up 4.61%, led by basic items",
+        "summary": "According to Export Promotion Bureau (EPB) data, analysed by Bangladesh Apparel Voice and reported by The Business Standard, Bangladesh's ready-made garment (RMG) exports rose 4.61% year-on-year to $16.87 billion from July to November (fiscal year 2026-27). The growth came mainly from basic items, while high-value products grew only 2.27% over the same period.",
+        "why": "For a brand buying garments, growth is coming mostly from simpler products, and their share of total exports is rising.",
+        "keywords": [
+          "garment exports",
+          "basic garments",
+          "Bangladesh"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 2,
+      "fil": "",
+      "theme": "",
+      "full_text_read": 1,
+      "sources": [
+        {
+          "outlet": "Daily Observer",
+          "title": "Rising wages, costs put our apparel exports to the test",
+          "url": "https://observerbd.com/news/614362",
+          "published": "2026-12-18T13:59:50+00:00"
+        },
+        {
+          "outlet": "Fibre2Fashion",
+          "title": "Bangladesh's RMG exports rise 4.61% in Jul-Nov, led by basic garments",
+          "url": "https://www.fibre2fashion.com/news/apparel-news/bangladesh-s-rmg-exports-rise-4-61-in-jul-nov-led-by-basic-garments-316028-newsdetails.htm",
+          "published": "2026-12-19T09:17:45+00:00"
+        },
+        {
+          "outlet": "Textile Today",
+          "title": "Bangladesh RMG exports grow 4.61% to $16.87 billion, driven by basic garments",
+          "url": "https://www.textiletoday.com.bd/bangladesh-rmg-exports-grow-461-to-1687-billion-driven-by-basic-garments",
+          "published": "2026-12-21T04:10:58+00:00"
+        },
+        {
+          "outlet": "The Business Standard",
+          "title": "Three basic categories drive 66% of Bangladesh apparel exports as high-value share slips",
+          "url": "https://www.tbsnews.net/economy/rmg/three-basic-categories-drive-66-bangladesh-apparel-exports-high-value-share-slips",
+          "published": "2026-12-16T10:45:00+06:00"
+        }
+      ]
+    },
+    {
+      "id": "3cc046a5f7",
+      "fr": {
+        "title": "Le Bangladesh reste deuxième fournisseur de l'UE, en recul",
+        "summary": "Selon Apparel Resources, le Bangladesh reste le deuxième fournisseur de vêtements de l'Union européenne entre janvier et septembre 2026, avec 12,67 milliards d'euros d'exportations. Ces ventes ont reculé de 11,98 % sur un an. La Chine reste en tête du classement.",
+        "why": "Pour une marque qui achète au Bangladesh, ces chiffres montrent que la concurrence entre fournisseurs sur le marché européen évolue vite.",
+        "keywords": [
+          "Bangladesh",
+          "Union européenne",
+          "exportations de vêtements"
+        ]
+      },
+      "en": {
+        "title": "Bangladesh stays second EU apparel supplier, but sales fall",
+        "summary": "According to Apparel Resources, Bangladesh remained the EU's second-largest apparel supplier between January and September 2026, with exports of €12.67 billion. These exports fell 11.98% from the previous year. China remains in first place.",
+        "why": "For a brand that buys apparel from Bangladesh, these figures show how quickly competition between suppliers on the European market is shifting.",
+        "keywords": [
+          "Bangladesh",
+          "European Union",
+          "apparel exports"
+        ]
+      },
+      "untranslated": false,
+      "status": "a_confirmer",
+      "importance": 2,
+      "fil": "",
+      "theme": "",
+      "full_text_read": 1,
+      "sources": [
+        {
+          "outlet": "Apparel Resources",
+          "title": "India Ranks Third in Europe’s Apparel Market. Can the FTA Help It Catch China and Bangladesh?",
+          "url": "https://apparelresources.com/business-news/trade-business-news/india-ranks-third-europes-apparel-market-can-fta-help-catch-china-bangladesh/",
+          "published": "2026-12-17T14:12:20+00:00"
+        }
+      ]
+    },
+    {
+      "id": "b6dde238f1",
+      "fr": {
+        "title": "Les bas salaires ne suffisent plus, selon un industriel du tricot",
+        "summary": "Dans une interview publiée par bdnews24.com le 13 décembre 2026, Mohammad Hatem, président de l'association des fabricants et exportateurs de tricot du Bangladesh (BKMEA), affirme que le pays ne peut plus compter sur une main-d'œuvre bon marché pour attirer les acheteurs. Selon lui, les acheteurs paient à la Chine, au Vietnam ou à l'Inde au moins 10 % de plus pour un même produit. Il ajoute que, faute de port en eau profonde, les délais de livraison du Bangladesh sont de 15 à 20 jours plus longs.",
+        "why": "Pour une marque qui achète au Bangladesh, l'argument du prix bas recule : les industriels mettent désormais en avant les délais et les infrastructures.",
+        "keywords": [
+          "salaires",
+          "prix d'achat",
+          "délais de livraison"
+        ]
+      },
+      "en": {
+        "title": "Low wages are no longer enough, says a knitwear industry leader",
+        "summary": "In an interview published by bdnews24.com on 13 December 2026, Mohammad Hatem, president of the Bangladesh Knitwear Manufacturers and Exporters Association (BKMEA), says the country can no longer rely on cheap labour to attract clothing buyers. He says buyers pay China, Vietnam and India at least 10% more for the same product. He adds that, without a deep-sea port, Bangladesh's delivery times are 15 to 20 days longer.",
+        "why": "For a brand sourcing from Bangladesh, the low-price argument is fading: manufacturers now point to lead times and infrastructure.",
+        "keywords": [
+          "wages",
+          "buying prices",
+          "lead times"
+        ]
+      },
+      "untranslated": false,
+      "status": "a_confirmer",
+      "importance": 2,
+      "fil": "",
+      "theme": "",
+      "full_text_read": 1,
+      "sources": [
+        {
+          "outlet": "bdnews24.com",
+          "title": "BKMEA chief Hatem says Bangladesh can no longer win garment orders on low wages",
+          "url": "https://bdnews24.com/business/va0tiobmpg",
+          "published": "2026-12-13T16:04:00+00:00"
+        }
+      ]
+    },
+    {
+      "id": "8915743238",
+      "fr": {
+        "title": "Deux associations américaines demandent la libération de syndicalistes arrêtés",
+        "summary": "Dans une lettre publiée mardi 15 décembre 2026, l'association américaine de l'habillement et de la chaussure (AAFA) et la Fair Labor Association (FLA), une ONG américaine de droit du travail, demandent au Premier ministre Tarique Rahman de libérer Sultana Begum et Md Ilias, dirigeants de la fédération syndicale Green Bangla Garments Workers Federation, arrêtés le 17 novembre après avoir participé à un webinaire sur le salaire minimum, et d'abandonner les poursuites. Elles affirment que plus de 400 manifestants restent détenus pendant les négociations sur le salaire minimum. Selon bdnews24, Babul Akhter, représentant des salariés au conseil des salaires minimums, conteste ce chiffre et parle de pas plus de 30 personnes ; le nombre exact reste contesté.",
+        "why": "Pour une marque qui achète au Bangladesh, ce dossier touche aux salaires minimums et à la liberté syndicale chez ses fournisseurs, deux sujets que les associations relient à la réputation du pays comme fournisseur.",
+        "keywords": [
+          "salaire minimum",
+          "syndicats",
+          "arrestations"
+        ]
+      },
+      "en": {
+        "title": "US apparel groups urge release of detained union leaders",
+        "summary": "In a letter published on Tuesday 15 December 2026, the American Apparel and Footwear Association (AAFA) and the Fair Labor Association (FLA), a US labour rights non-profit, asked Prime Minister Tarique Rahman to release Sultana Begum and Md Ilias, leaders of the Green Bangla Garments Workers Federation, arrested on 17 November after taking part in a webinar on the minimum wage, and drop all charges. They said more than 400 protesters remained in detention during the minimum wage talks. According to bdnews24, Babul Akhter, the workers' representative on the minimum wage board, disputed that figure and said no more than 30 people had been detained; the exact number remains contested.",
+        "why": "For a brand sourcing from Bangladesh, this case touches on minimum wages and freedom of association at its suppliers, two issues the groups link to the country's reputation as a supplier.",
+        "keywords": [
+          "minimum wage",
+          "trade unions",
+          "arrests"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 2,
+      "fil": "",
+      "theme": "",
+      "full_text_read": 3,
+      "sources": [
+        {
+          "outlet": "bdnews24.com",
+          "title": "Two US apparel bodies urge Tarique to free detained garment workers",
+          "url": "https://bdnews24.com/bangladesh/s4lzbxwfgc",
+          "published": "2026-12-16T15:00:00+00:00"
+        },
+        {
+          "outlet": "Prothom Alo English",
+          "title": "US business leaders urge PM to release workers detained over wage protests",
+          "url": "https://en.prothomalo.com/bangladesh/xcz2qfs6j3",
+          "published": "2026-12-16T12:19:44+00:00"
+        },
+        {
+          "outlet": "The Financial Express",
+          "title": "Global apparel bodies urge PM to free detained union leaders, protesters",
+          "url": "https://thefinancialexpress.com.bd/home/global-apparel-bodies-urge-pm-to-free-detained-union-leaders-protesters",
+          "published": "2026-12-15T18:03:35+00:00"
+        }
+      ]
+    },
+    {
+      "id": "e459aced2e",
+      "fr": {
+        "title": "Les Maldives proposent au Bangladesh d'y produire des vêtements",
+        "summary": "Le 14 décembre 2026, lors d'une visite d'État à Dhaka, le président maldivien Mohamed Muizzu a invité le Bangladesh à créer une usine de confection haut de gamme aux Maldives, selon Edition.mv. Selon The Financial Express, il a appelé les entrepreneurs bangladais à voir les Maldives comme une base de production, l'habillement figurant parmi les secteurs prioritaires. Les deux pays visent 50 millions de dollars américains d'échanges par an d'ici cinq ans ; le niveau actuel est estimé entre 11 et 15 millions de dollars selon les sources. D'après le ministre maldivien de l'Économie, Mohamed Saeed, des usines bangladaises de confection avaient déjà fonctionné dans l'archipel, surtout à Addu, avant de fermer à cause de difficultés commerciales.",
+        "why": "Pour une marque qui suit ses fournisseurs, il s'agit pour l'instant d'une invitation : aucun investisseur ni calendrier n'a été annoncé.",
+        "keywords": [
+          "Maldives",
+          "confection",
+          "échanges commerciaux"
+        ]
+      },
+      "en": {
+        "title": "The Maldives invites Bangladesh to make clothes there",
+        "summary": "On 14 December 2026, during a state visit to Dhaka, Maldivian President Mohamed Muizzu invited Bangladesh to set up a high-end garment factory in the Maldives, according to Edition.mv. According to The Financial Express, he urged Bangladeshi entrepreneurs to see the Maldives as a production base, with apparel among the priority sectors. The two countries aim for 50 million US dollars in annual trade within five years; current trade is estimated at 11 to 15 million US dollars, depending on the source. According to Maldivian Economic Minister Mohamed Saeed, Bangladeshi garment factories once operated in the country, mainly in Addu, before closing due to business difficulties.",
+        "why": "For a brand that tracks its suppliers, this is so far an invitation: no investor or timeline has been announced.",
+        "keywords": [
+          "Maldives",
+          "garment production",
+          "bilateral trade"
+        ]
+      },
+      "untranslated": false,
+      "status": "recoupe",
+      "importance": 2,
+      "fil": "",
+      "theme": "",
+      "full_text_read": 2,
+      "sources": [
+        {
+          "outlet": "Edition.mv",
+          "title": "President invites Bangladesh to establish a high-end garment factory in the Maldives",
+          "url": "https://edition.mv/business/56594",
+          "published": "2026-12-14T16:52:22+00:00"
+        },
+        {
+          "outlet": "The Financial Express",
+          "title": "View Maldives as a production base: President Muizzu",
+          "url": "https://thefinancialexpress.com.bd/trade/view-maldives-as-a-production-base-president-muizzu",
+          "published": "2026-12-16T04:04:00+06:00"
+        }
+      ]
+    }
+  ]
+}
