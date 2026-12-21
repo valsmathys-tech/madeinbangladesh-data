@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 FX = ROOT / "tests" / "fixtures"
 
-from mib import ai, brief, crosscheck, fetchers  # noqa: E402
+from mib import ai, brief, crosscheck, fetchers, site  # noqa: E402
 
 
 class Parsers(unittest.TestCase):
@@ -232,3 +232,16 @@ class WeeklySelection(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoToolMention(unittest.TestCase):
+    def test_guard_blocks_tool_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.html").write_text('<meta name="robots" content="noindex">rédaction : anthropic:claude-haiku')
+            with self.assertRaises(RuntimeError):
+                site.check_no_tool_mention(Path(d))
+
+    def test_guard_allows_clean_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.html").write_text('<meta name="robots" content="noindex">Relue avant publication. Daily, Raid.')
+            site.check_no_tool_mention(Path(d))

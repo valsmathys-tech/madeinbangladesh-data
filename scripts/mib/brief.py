@@ -521,7 +521,7 @@ def run(gathered: dict | None = None) -> dict:
         })
     multi_left = [x for x in left if len(outlets(x["items"])) >= 2]
     brief = {
-        "date": today(), "period": "semaine", "generated_at": now().isoformat(timespec="seconds"), "ai": ai.label(),
+        "date": today(), "period": "semaine", "generated_at": now().isoformat(timespec="seconds"),
         "stats": {"articles_read": g["articles_read"], "relevant": len(pool), "topics": len(groups),
                   "confirmed": sum(1 for i in items if i["status"] == "recoupe"),
                   "single_source": sum(1 for i in items if i["status"] == "a_confirmer"),

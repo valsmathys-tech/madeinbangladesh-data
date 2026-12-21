@@ -5,6 +5,7 @@ import csv
 import html
 import io
 import json
+import re
 import shutil
 import urllib.parse
 from pathlib import Path
@@ -167,12 +168,39 @@ def indicator_card(ind: dict, site: dict, full: bool) -> str:
     if ind.get("unknowns"):
         unknowns = "<h4>Ce qu'on ne sait pas / What we don't know</h4>" + bi(f"<p>{E(ind['unknowns']['fr'])}</p>", f"<p>{E(ind['unknowns']['en'])}</p>")
     why = bi(f"<p><strong>Pourquoi ce chiffre.</strong> {E(ind['why']['fr'])}</p>", f"<p><strong>Why this figure.</strong> {E(ind['why']['en'])}</p>")
-    by = "texte type (sans IA)" if ind.get("plain_by") == "modèle" else f"reformulé par IA ({ind.get('plain_by')}), vérifié automatiquement"
-    meta = (f'<p class="meta">Mis à jour le {E(date_txt(ind.get("updated_at"), "fr"))} · Phrase : {E(by)} · '
+    meta = (f'<p class="meta">Mis à jour le {E(date_txt(ind.get("updated_at"), "fr"))} · '
             f'<a href="{issue_link(site, ind["title"]["fr"])}">signaler une erreur</a> · '
             f'<a href="https://github.com/{E(site["repo"])}/commits/main/data/history/{E(ind["id"])}.json">historique des modifications</a></p>')
     detail = f"<details{' open' if full else ''}><summary>Détail et sources · Details and sources</summary>{why}{sparkline(ind.get('history'))}{table}{unknowns}{meta}</details>"
     return f'<article class="card" id="{E(ind["id"])}">{head}{fig}{level1}{level2}{status}{detail}</article>'
+
+
+# Champs internes jamais publiés (outil de rédaction, provenance des phrases).
+INTERNAL_KEYS = {"ai", "plain_by", "untranslated"}
+
+
+def public_data(obj):
+    """Copie des données sans les champs internes, pour les fichiers ouverts du site."""
+    if isinstance(obj, dict):
+        return {k: public_data(v) for k, v in obj.items() if k not in INTERNAL_KEYS}
+    if isinstance(obj, list):
+        return [public_data(v) for v in obj]
+    return obj
+
+
+# Le site ne nomme jamais l'outil de rédaction : si un de ces mots apparaît, la publication échoue.
+FORBIDDEN = re.compile(r"\b(IA|AI|anthropic|claude|haiku|sonnet|mistral|openai|chatgpt|gpt|llm|robot)\b"
+                       r"|intelligence artificielle|artificial intelligence", re.I)
+
+
+def check_no_tool_mention(out: Path) -> None:
+    hits = []
+    for f in out.rglob("*"):
+        if f.is_file() and f.suffix in (".html", ".json", ".csv"):
+            text = re.sub(r'<meta name="robots"[^>]*>', "", f.read_text(encoding="utf-8", errors="ignore"))
+            hits += [f"{f.relative_to(out)} : {m.group(0)}" for m in FORBIDDEN.finditer(text)]
+    if hits:
+        raise RuntimeError("Mention interdite sur le site (outil de rédaction) :\n" + "\n".join(hits[:20]))
 
 
 def brief_html(brief: dict, site: dict) -> str:
@@ -187,10 +215,9 @@ def brief_html(brief: dict, site: dict) -> str:
             + bi(f"<h3>{E(it['fr']['title'])}</h3><p>{E(it['fr']['summary'])}</p><ul class='kw'>{kws('fr')}</ul>",
                  f"<h3>{E(it['en']['title'])}</h3><p>{E(it['en']['summary'])}</p><ul class='kw'>{kws('en')}</ul>", nolabel=True)
             + f'<p class="srcs">{badge(it.get("status", "recoupe"))} {len(it["sources"])} média(s) / outlet(s) : {srcs}</p></article>')
-    by = brief.get("ai", "")
     st = brief["stats"]
     out.append(f'<p class="meta">Sélection du {E(date_txt(brief["date"], "fr"))} · {st["relevant"]} articles sur le textile lus, '
-               f'{st["confirmed"]} sujet(s) recoupé(s), {st["single_source"]} à confirmer · rédaction : {E(by)}, relue avant publication.</p>')
+               f'{st["confirmed"]} sujet(s) recoupé(s), {st["single_source"]} à confirmer · relue avant publication.</p>')
     return "".join(out)
 
 
@@ -239,24 +266,24 @@ def build() -> None:
 
     rules = config("rules")
     method_fr = f"""<p><strong>Jamais une seule source.</strong> Un chiffre n'est marqué « recoupé » que si au moins {rules['min_independent_sources']} sources indépendantes donnent la même valeur. Sinon il est publié « à confirmer », avec la raison.</p>
-<p><strong>Le statut est calculé, jamais saisi.</strong> Le robot compare les sources chaque matin ; un changement brusque est relu par un humain avant d'être publié.</p>
+<p><strong>Le statut est calculé, jamais saisi.</strong> Les sources sont comparées chaque matin ; un changement brusque est relu par un humain avant d'être publié.</p>
 <p><strong>Trois niveaux de lecture.</strong> Les mots-clés, une phrase claire, puis le détail : chaque source, sa valeur, sa date, un lien pour vérifier et les données brutes.</p>
-<p><strong>Le rôle de l'IA.</strong> Elle reformule et traduit, elle n'invente rien. Tout texte qu'elle produit est vérifié automatiquement : chaque nombre doit figurer dans les sources, sinon le texte est refusé et remplacé par un texte type.</p>
+<p><strong>Aucun chiffre sans source.</strong> Chaque nombre cité dans un texte doit figurer dans ses sources, sinon le texte n'est pas publié.</p>
 <p><strong>La sélection de la semaine.</strong> Un sujet rapporté par au moins deux médias indépendants est « recoupé ». Un sujet important rapporté par un seul média est publié « à confirmer », attribué à ce média. Chaque sélection est relue avant publication.</p>
 <p><strong>Corrections.</strong> Chaque page porte un lien « signaler une erreur ». Toutes les modifications sont conservées et consultables.</p>"""
     method_en = f"""<p><strong>Never a single source.</strong> A figure is marked “cross-checked” only if at least {rules['min_independent_sources']} independent sources give the same value. Otherwise it is published “to be confirmed”, with the reason.</p>
-<p><strong>The status is computed, never typed.</strong> The robot compares sources every morning; a sudden change is reviewed by a person before publication.</p>
+<p><strong>The status is computed, never typed.</strong> Sources are compared every morning; a sudden change is reviewed by a person before publication.</p>
 <p><strong>Three reading levels.</strong> Keywords, one clear sentence, then the detail: every source, its value, its date, a link to check it and the raw data.</p>
-<p><strong>The role of AI.</strong> It rephrases and translates; it invents nothing. Every text it produces is checked automatically: each number must appear in the sources, otherwise the text is rejected and replaced by a template.</p>
+<p><strong>No figure without a source.</strong> Every number quoted in a text must appear in its sources, otherwise the text is not published.</p>
 <p><strong>The weekly selection.</strong> A story reported by at least two independent outlets is “cross-checked”. An important story reported by a single outlet is published “to be confirmed” and attributed to that outlet. Every selection is reviewed before publication.</p>
 <p><strong>Corrections.</strong> Every page has a “report an error” link. All changes are kept and can be consulted.</p>"""
     (OUT / "methode.html").write_text(page("Méthode", f"<h1>Méthode / Method</h1>{bi(method_fr, method_en)}", "method", site), encoding="utf-8")
 
     # données ouvertes
     if (DATA / "indicators.json").exists():
-        shutil.copy(DATA / "indicators.json", OUT / "data" / "indicators.json")
+        (OUT / "data" / "indicators.json").write_text(json.dumps(public_data(load(DATA / "indicators.json")), ensure_ascii=False, indent=2), encoding="utf-8")
     if briefs:
-        shutil.copy(briefs[0], OUT / "data" / "brief-latest.json")
+        (OUT / "data" / "brief-latest.json").write_text(json.dumps(public_data(load(briefs[0])), ensure_ascii=False, indent=2), encoding="utf-8")
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["id", "indicateur", "annee", "valeur", "unite", "statut", "source", "valeur_source", "lien"])
@@ -266,3 +293,4 @@ def build() -> None:
                         i["status"], s["publisher"], s.get("value"), s.get("url") or ""])
     (OUT / "data" / "indicators.csv").write_text(buf.getvalue(), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
+    check_no_tool_mention(OUT)

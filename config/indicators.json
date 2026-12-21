@@ -45,8 +45,8 @@
       }
     ],
     "unknowns": {
-      "fr": "La Banque mondiale compte en année civile, le FMI en année budgétaire du Bangladesh (juillet à juin). Pour les comparer, le robot ramène les deux sur la même période. Le chiffre affiché est celui de la Banque mondiale (année civile).",
-      "en": "The World Bank uses the calendar year, the IMF Bangladesh's fiscal year (July to June). To compare them, the robot puts both on the same period. The figure shown is the World Bank's (calendar year)."
+      "fr": "La Banque mondiale compte en année civile, le FMI en année budgétaire du Bangladesh (juillet à juin). Pour les comparer, les deux sont ramenés sur la même période. Le chiffre affiché est celui de la Banque mondiale (année civile).",
+      "en": "The World Bank uses the calendar year, the IMF Bangladesh's fiscal year (July to June). To compare them, both are put on the same period. The figure shown is the World Bank's (calendar year)."
     }
   },
   {
@@ -86,8 +86,8 @@
       }
     ],
     "unknowns": {
-      "fr": "Deux sources : Eurostat (importations de l'UE, année civile, en euros) et l'Export Promotion Bureau du Bangladesh (exportations vers l'UE, année budgétaire de juillet à juin, en dollars, relevé à la main). Pour les comparer, le robot convertit les dollars au cours moyen de la Banque centrale européenne et ramène les deux sur la même période. Le chiffre affiché est celui d'Eurostat.",
-      "en": "Two sources: Eurostat (EU imports, calendar year, in euros) and Bangladesh's Export Promotion Bureau (exports to the EU, July-to-June fiscal year, in dollars, recorded by hand). To compare them, the robot converts dollars at the European Central Bank average rate and puts both on the same period. The figure shown is Eurostat's."
+      "fr": "Deux sources : Eurostat (importations de l'UE, année civile, en euros) et l'Export Promotion Bureau du Bangladesh (exportations vers l'UE, année budgétaire de juillet à juin, en dollars, relevé à la main). Pour les comparer, les dollars sont convertis au cours moyen de la Banque centrale européenne et les deux sont ramenés sur la même période. Le chiffre affiché est celui d'Eurostat.",
+      "en": "Two sources: Eurostat (EU imports, calendar year, in euros) and Bangladesh's Export Promotion Bureau (exports to the EU, July-to-June fiscal year, in dollars, recorded by hand). To compare them, dollars are converted at the European Central Bank average rate and both are put on the same period. The figure shown is Eurostat's."
     }
   },
   {
