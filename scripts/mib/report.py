@@ -16,7 +16,7 @@ def write(rc: dict, rb: dict) -> str:
              f"{site['stale_pr_days']} jours.")
     L.append("")
     st = b["stats"]
-    L.append(f"Rédaction : {ai.label()} · {st['relevant']} articles sur le textile mis de côté cette semaine · "
+    L.append(f"{st['relevant']} articles sur le textile mis de côté cette semaine · "
              f"{st['topics']} sujets · {st['confirmed']} recoupé(s) par deux médias ou plus · "
              f"{st['single_source']} à confirmer (un seul média, attribué dans le texte).")
     L.append("**Pour un article long :** écris en commentaire `article long 1` (le numéro du sujet). "

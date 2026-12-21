@@ -142,7 +142,7 @@ def run() -> dict:
             rec["plain"], rec["plain_by"] = old["plain"], old.get("plain_by", "modèle")
         else:
             gen = _ai_plain(ind, rec, template) if ai.provider() else None
-            rec["plain"], rec["plain_by"] = (gen, ai.label()) if gen else (template, "modèle")
+            rec["plain"], rec["plain_by"] = (gen, "reformulé") if gen else (template, "modèle")
         rec["fingerprint"] = fingerprint
 
         if is_anomaly(old, rec, rules["anomaly_relative_change"]):
@@ -158,5 +158,5 @@ def run() -> dict:
         rec["updated_at"] = now().isoformat(timespec="seconds") if (not old or old.get("fingerprint") != fingerprint) else old.get("updated_at")
         out.append(rec)
 
-    save(DATA / "indicators.json", {"generated_at": now().isoformat(timespec="seconds"), "ai": ai.label(), "indicators": out})
+    save(DATA / "indicators.json", {"generated_at": now().isoformat(timespec="seconds"), "indicators": out})
     return report
