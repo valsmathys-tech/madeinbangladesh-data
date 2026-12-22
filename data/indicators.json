@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T05:49:21+00:00",
+  "generated_at": "2026-12-22T05:39:57+00:00",
   "indicators": [
     {
       "id": "salaire-minimum",
@@ -181,34 +181,12 @@
           "type": "worldbank",
           "publisher": "Banque mondiale",
           "publisher_en": "World Bank",
-          "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BD",
-          "api_url": "https://api.worldbank.org/v2/country/BGD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=80",
-          "retrieved_at": "2026-12-21T05:49:13+00:00",
-          "note": null,
-          "source_updated": "2026-12-16",
-          "entries": null,
-          "values": {
-            "2011": 11.3951651552399,
-            "2012": 6.21750422069283,
-            "2013": 7.53040640913172,
-            "2014": 6.99163889220848,
-            "2015": 6.19428022984983,
-            "2016": 5.51352572692995,
-            "2017": 5.70207015717238,
-            "2018": 5.54362139486476,
-            "2019": 5.59199639930629,
-            "2020": 5.69107474746211,
-            "2021": 5.54565430773473,
-            "2022": 7.69695437176898,
-            "2023": 9.8835030377921,
-            "2024": 10.4657482763412,
-            "2025": 8.7687628116114
-          },
-          "ok": true,
-          "value": 8.7687628116114,
+          "ok": false,
+          "error": "https://api.worldbank.org/v2/country/BGD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=80: The read operation timed out",
+          "value": null,
           "value_display": {
-            "fr": "8,8",
-            "en": "8.8"
+            "fr": "—",
+            "en": "—"
           }
         },
         {
@@ -217,7 +195,7 @@
           "publisher_en": "International Monetary Fund",
           "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO/BGD",
           "api_url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH/BGD",
-          "retrieved_at": "2026-12-21T05:49:13+00:00",
+          "retrieved_at": "2026-12-22T05:39:42+00:00",
           "note": "Les années futures du FMI sont des prévisions : elles sont écartées.",
           "source_updated": null,
           "entries": null,
@@ -251,61 +229,60 @@
         "en": "The World Bank uses the calendar year, the IMF Bangladesh's fiscal year (July to June). To compare them, both are put on the same period. The figure shown is the World Bank's (calendar year)."
       },
       "history": {
-        "2011": 11.3951651552399,
-        "2012": 6.21750422069283,
-        "2013": 7.53040640913172,
-        "2014": 6.99163889220848,
-        "2015": 6.19428022984983,
-        "2016": 5.51352572692995,
-        "2017": 5.70207015717238,
-        "2018": 5.54362139486476,
-        "2019": 5.59199639930629,
-        "2020": 5.69107474746211,
-        "2021": 5.54565430773473,
-        "2022": 7.69695437176898,
-        "2023": 9.8835030377921,
-        "2024": 10.4657482763412,
-        "2025": 8.7687628116114
+        "2011": 8.8,
+        "2012": 8.9,
+        "2013": 6.8,
+        "2014": 7.3,
+        "2015": 6.4,
+        "2016": 5.9,
+        "2017": 5.4,
+        "2018": 5.8,
+        "2019": 5.5,
+        "2020": 5.6,
+        "2021": 5.6,
+        "2022": 6.1,
+        "2023": 9.0,
+        "2024": 9.7,
+        "2025": 10.0
       },
-      "status": "recoupe",
+      "status": "a_confirmer",
       "year": "2025",
-      "value": 8.7687628116114,
+      "value": 10.0,
       "reason": {
-        "fr": "Les deux sources concordent une fois ramenées à la même période : moyenne 2024-2025 en année civile 9,6 % sur un an, année budgétaire 2024-2025 10,0 % sur un an. Le chiffre affiché est celui de l'année civile 2025.",
-        "en": "The two sources agree once put on the same period: 2024-2025 calendar-year average 9.6 % year on year, fiscal year 2024-2025 10.0 % year on year. The figure shown is calendar year 2025."
+        "fr": "Une seule source disponible pour l'instant.",
+        "en": "Only one source available so far."
       },
       "divergence": null,
       "values_by_source": {
-        "Banque mondiale": 8.7687628116114,
         "Fonds monétaire international": 10.0
       },
       "display": {
-        "fr": "8,8",
-        "en": "8.8"
+        "fr": "10,0",
+        "en": "10.0"
       },
       "plain": {
         "fr": {
           "keywords": [
             "Inflation",
             "Bangladesh",
-            "8,8 % sur un an",
+            "10,0 % sur un an",
             "2025"
           ],
-          "sentence": "Au Bangladesh, les prix ont augmenté de 8,8 % sur un an en 2025, selon la Banque mondiale. Le Fonds monétaire international et la Banque mondiale concordent une fois leurs périodes ramenées à la même base, et le chiffre affiché est celui de l'année civile."
+          "sentence": "Inflation au Bangladesh : 10,0 % sur un an en 2025. Statut à confirmer : une seule source est disponible pour l'instant."
         },
         "en": {
           "keywords": [
             "Inflation",
             "Bangladesh",
-            "8.8 % year on year",
+            "10.0 % year on year",
             "2025"
           ],
-          "sentence": "In Bangladesh, prices rose by 8.8 % year on year in 2025, according to the World Bank. The International Monetary Fund and the World Bank agree once their periods are put on the same basis, and the figure shown is the calendar-year one."
+          "sentence": "Inflation in Bangladesh: 10.0 % year on year in 2025. Status to be confirmed: only one source is available so far."
         }
       },
       "plain_by": "reformulé",
-      "fingerprint": "12720433080cce16",
-      "updated_at": "2026-12-10T14:28:57+00:00"
+      "fingerprint": "9181f4c2bc2b7a4d",
+      "updated_at": "2026-12-22T05:39:49+00:00"
     },
     {
       "id": "importations-ue",
@@ -329,7 +306,7 @@
           "publisher_en": "Eurostat (Comext)",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table",
           "api_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&reporter=EU&partner=BD&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62",
-          "retrieved_at": "2026-12-21T05:49:14+00:00",
+          "retrieved_at": "2026-12-22T05:39:49+00:00",
           "note": "Importations de l'UE depuis le Bangladesh, chapitres 61 et 62, en euros. Seules les années complètes sont gardées.",
           "source_updated": null,
           "entries": null,
@@ -433,26 +410,26 @@
       "plain": {
         "fr": {
           "keywords": [
-            "Bangladesh",
-            "UE",
-            "vêtements",
-            "importations"
+            "19,4 milliards d'euros par an",
+            "2025",
+            "Recoupé",
+            "Vêtements bangladais dans l'UE"
           ],
-          "sentence": "Vêtements bangladais importés dans l'UE : 19,4 milliards d'euros par an en 2025, selon Eurostat. Deux sources indépendantes concordent une fois leurs périodes ramenées au même calendrier."
+          "sentence": "Vêtements bangladais importés dans l'UE : 19,4 milliards d'euros par an en 2025, selon Eurostat (Comext). Statut : recoupé, car l'Export Promotion Bureau du Bangladesh donne la même valeur une fois les deux sources ramenées à la même période."
         },
         "en": {
           "keywords": [
-            "Bangladesh",
-            "EU",
-            "garments",
-            "imports"
+            "19.4 billion euros per year",
+            "2025",
+            "Cross-checked",
+            "Bangladeshi garments in the EU"
           ],
-          "sentence": "Bangladeshi garments imported into the EU: 19.4 billion euros per year in 2025, according to Eurostat. Two independent sources agree once their periods are aligned."
+          "sentence": "Bangladeshi garments imported into the EU: 19.4 billion euros per year in 2025, according to Eurostat (Comext). Status: cross-checked, because the Export Promotion Bureau of Bangladesh gives the same value once both sources are put on the same period."
         }
       },
       "plain_by": "reformulé",
-      "fingerprint": "75ad8ed17ac050c2",
-      "updated_at": "2026-12-17T05:32:03+00:00"
+      "fingerprint": "a1199fdc26fde9ba",
+      "updated_at": "2026-12-22T05:39:57+00:00"
     },
     {
       "id": "acces-ue",

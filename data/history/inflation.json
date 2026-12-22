@@ -10,5 +10,11 @@
     "year": "2025",
     "value": 8.7687628116114,
     "status": "recoupe"
+  },
+  {
+    "date": "2026-12-22",
+    "year": "2025",
+    "value": 10.0,
+    "status": "a_confirmer"
   }
 ]
