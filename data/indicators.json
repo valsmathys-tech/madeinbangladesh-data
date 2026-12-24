@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:38:44+00:00",
+  "generated_at": "2026-12-24T05:40:11+00:00",
   "indicators": [
     {
       "id": "salaire-minimum",
@@ -183,7 +183,7 @@
           "publisher_en": "World Bank",
           "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BD",
           "api_url": "https://api.worldbank.org/v2/country/BGD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=80",
-          "retrieved_at": "2026-12-23T05:37:38+00:00",
+          "retrieved_at": "2026-12-24T05:39:19+00:00",
           "note": null,
           "source_updated": "2026-12-16",
           "entries": null,
@@ -217,7 +217,7 @@
           "publisher_en": "International Monetary Fund",
           "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO/BGD",
           "api_url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH/BGD",
-          "retrieved_at": "2026-12-23T05:37:38+00:00",
+          "retrieved_at": "2026-12-24T05:39:52+00:00",
           "note": "Les années futures du FMI sont des prévisions : elles sont écartées.",
           "source_updated": null,
           "entries": null,
@@ -329,7 +329,7 @@
           "publisher_en": "Eurostat (Comext)",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table",
           "api_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&reporter=EU&partner=BD&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62",
-          "retrieved_at": "2026-12-23T05:37:44+00:00",
+          "retrieved_at": "2026-12-24T05:39:53+00:00",
           "note": "Importations de l'UE depuis le Bangladesh, chapitres 61 et 62, en euros. Seules les années complètes sont gardées.",
           "source_updated": null,
           "entries": null,
@@ -361,12 +361,35 @@
           "type": "manual",
           "publisher": "Export Promotion Bureau (Bangladesh)",
           "publisher_en": "Export Promotion Bureau (Bangladesh)",
-          "ok": false,
-          "error": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?startPeriod=2024-07&endPeriod=2025-06&format=jsondata: HTTP Error 504: Gateway Time-out",
-          "value": null,
+          "url": "https://en.prothomalo.com/business/local/1j497m47d9",
+          "api_url": null,
+          "retrieved_at": "2025-07",
+          "note": null,
+          "source_updated": null,
+          "entries": [
+            {
+              "year": 2025,
+              "value_usd": 19710000000,
+              "currency": "USD",
+              "period": "2024-07/2025-06",
+              "note": "Exportations de vêtements du Bangladesh vers l'UE, année budgétaire 2024-2025 (juillet à juin), chiffres de l'Export Promotion Bureau.",
+              "url": "https://en.prothomalo.com/business/local/1j497m47d9",
+              "publisher_relay": "Prothom Alo",
+              "quote": "valued at $19.71 billion",
+              "published": "2025-07",
+              "eur_per_usd": 1.088,
+              "ecb_url": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?startPeriod=2024-07&endPeriod=2025-06&format=jsondata",
+              "value": 18115808824
+            }
+          ],
+          "values": {
+            "2025": 18115808824.0
+          },
+          "ok": true,
+          "value": 18115808824.0,
           "value_display": {
-            "fr": "—",
-            "en": "—"
+            "fr": "18,1",
+            "en": "18.1"
           }
         }
       ],
@@ -391,16 +414,17 @@
         "2024": 18322222377.0,
         "2025": 19431062474.0
       },
-      "status": "a_confirmer",
+      "status": "recoupe",
       "year": "2025",
       "value": 19431062474.0,
       "reason": {
-        "fr": "Une seule source disponible pour l'instant.",
-        "en": "Only one source available so far."
+        "fr": "Les deux sources concordent une fois ramenées à la même période : moyenne 2024-2025 en année civile 18,9 milliards d'euros par an, année budgétaire 2024-2025 18,1 milliards d'euros par an. Le chiffre affiché est celui de l'année civile 2025.",
+        "en": "The two sources agree once put on the same period: 2024-2025 calendar-year average 18.9 billion euros per year, fiscal year 2024-2025 18.1 billion euros per year. The figure shown is calendar year 2025."
       },
       "divergence": null,
       "values_by_source": {
-        "Eurostat (Comext)": 19431062474.0
+        "Eurostat (Comext)": 19431062474.0,
+        "Export Promotion Bureau (Bangladesh)": 18115808824.0
       },
       "display": {
         "fr": "19,4",
@@ -411,24 +435,22 @@
           "keywords": [
             "19,4 milliards d'euros par an",
             "2025",
-            "Importations UE",
-            "À confirmer"
+            "Recoupé"
           ],
-          "sentence": "Vêtements bangladais importés dans l'UE : 19,4 milliards d'euros par an en 2025, selon Eurostat (Comext). Statut à confirmer : une seule source disponible pour l'instant."
+          "sentence": "Vêtements bangladais importés dans l'UE : 19,4 milliards d'euros par an en 2025, selon Eurostat (Comext) et Export Promotion Bureau (Bangladesh). Statut recoupé : les deux sources concordent une fois ramenées à la même période."
         },
         "en": {
           "keywords": [
             "19.4 billion euros per year",
             "2025",
-            "EU imports",
-            "To be confirmed"
+            "Cross-checked"
           ],
-          "sentence": "Bangladeshi garments imported into the EU: 19.4 billion euros per year in 2025, according to Eurostat (Comext). Status to be confirmed: only one source available so far."
+          "sentence": "Bangladeshi garments imported into the EU: 19.4 billion euros per year in 2025, according to Eurostat (Comext) and Export Promotion Bureau (Bangladesh). Status cross-checked: the two sources agree once put on the same period."
         }
       },
       "plain_by": "reformulé",
-      "fingerprint": "9df53d5016cce6b7",
-      "updated_at": "2026-12-23T05:38:44+00:00"
+      "fingerprint": "a1199fdc26fde9ba",
+      "updated_at": "2026-12-24T05:40:11+00:00"
     },
     {
       "id": "acces-ue",
