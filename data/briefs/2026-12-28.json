@@ -1,0 +1,237 @@
+{
+ "date": "2026-12-28",
+ "period": "semaine",
+ "generated_at": "2026-12-28T05:50:48+00:00",
+ "stats": {
+  "articles_read": 130,
+  "relevant": 102,
+  "topics": 34,
+  "confirmed": 4,
+  "single_source": 1,
+  "left_aside": 23,
+  "rejected": 6
+ },
+ "items": [
+  {
+   "id": "aebc616cfc",
+   "fr": {
+    "title": "Denim : le Bangladesh reste premier fournisseur de l'UE, en recul",
+    "summary": "Le Bangladesh reste le premier fournisseur de denim de l'Union européenne, mais ses ventes reculent de 2,02 % en valeur entre janvier et octobre 2026, à 1,155 milliard d'euros, selon Eurostat, cité par The Daily Times of Bangladesh. Le chiffre masque une chute plus nette : selon Mohammad Hatem, président de l'association des fabricants et exportateurs de tricot (BKMEA), le fil est passé de 2,65 à 3,40 dollars le kilo environ, ce qui gonfle la valeur de chaque pièce, alors que les volumes expédiés ont baissé d'environ 18 à 20 %. Il l'explique par les baisses de prix des fournisseurs chinois en Europe. L'Égypte, la Chine et le Vietnam progressent fortement.",
+    "why": "Derrière un montant presque stable en euros, les usines bangladaises produisent nettement moins de denim pour l'Europe.",
+    "keywords": [
+     "denim",
+     "Union européenne",
+     "exportations"
+    ]
+   },
+   "en": {
+    "title": "Denim: Bangladesh keeps EU lead as volumes slip",
+    "summary": "Bangladesh remains the EU's top denim supplier, but its sales fell 2.02% in value from January to October 2026, to €1.155 billion, according to Eurostat, as reported by The Daily Times of Bangladesh. The figure hides a sharper drop: according to Mohammad Hatem, president of the Bangladesh Knitwear Manufacturers and Exporters Association (BKMEA), yarn rose from about $2.65 to $3.40 a kilo, which inflates the value of each piece, while shipped volumes fell by about 18 to 20%. He blames price cuts by Chinese suppliers in Europe. Egypt, China and Vietnam grew strongly.",
+    "why": "Behind an almost stable euro figure, Bangladeshi factories are producing much less denim for Europe.",
+    "keywords": [
+     "denim",
+     "EU imports",
+     "Bangladesh exports"
+    ]
+   },
+   "untranslated": false,
+   "status": "recoupe",
+   "importance": 4,
+   "fil": "denim marché ue",
+   "theme": "commerce",
+   "full_text_read": 1,
+   "sources": [
+    {
+     "outlet": "Banglanews24",
+     "title": "Bangladesh retains top spot in EU denim market",
+     "url": "https://en.banglanews24.com/business/news/bd/198832.details",
+     "published": "2026-12-20T06:49:19+00:00"
+    },
+    {
+     "outlet": "Daily Times Of Bangladesh",
+     "title": "Bangladesh’s EU Denim lead weakens as rivals surge",
+     "url": "https://tob.news/china-price-war-masks-bangladeshs-18-20-eu-denim-slump/",
+     "published": "2026-12-19T16:41:23+00:00"
+    },
+    {
+     "outlet": "en.bd-pratidin.com",
+     "title": "Bangladesh holds EU denim market lead despite export slowdown",
+     "url": "https://en.bd-pratidin.com/economy/2026/12/20/75026",
+     "published": "2026-12-20T16:15:34+00:00"
+    },
+    {
+     "outlet": "Fibre2Fashion",
+     "title": "Bangladesh leads EU denim market with 29.78% import share in Jan-Oct",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOS3ZrTkczOFRHMHBBZDdjekF4Rk1iaW4wZVNqdk1fWUdEWll2ZThpYm1PZFJOVkVQdTBhRk9Id3ZwTTlwclQ3c3VLZmVtel9fVXhGbm9tZ1dMMnM2ZlB0SkJIcWF6NG42QTFXaUdvbUNmc2ZMN0ROSEFFSm9kQWpIZDlSZW54LUFSZ3NrOGxGZ2daT2FNYk8yVWpMMFdWN0N2bFZLU3FlUkJTcVhENTZFN0thVld4ME1YX0gzTVVFVGQ1blJXM1ZOeGs0V2ZaOVJ6SFhYWA?oc=5",
+     "published": "2026-12-20T02:49:10+00:00"
+    }
+   ]
+  },
+  {
+   "id": "d901298291",
+   "fr": {
+    "title": "Vêtements bangladais : près de 6 % de baisse de prix en Europe",
+    "summary": "Les prix moyens des vêtements bangladais importés dans l'UE ont baissé de près de 6 % entre janvier et octobre 2026, contre un peu plus de 1 % pour l'ensemble des vêtements importés, selon une analyse des données Eurostat par Bangladesh Apparel Voice (BAV), citée par The Business Standard. Sur la même période, les importations depuis le Bangladesh reculent de 9,25 %. Les exportateurs cités indiquent que la plupart des acheteurs n'ont pas encore accepté de partager la hausse des coûts liée aux salaires, entrée en vigueur en décembre.",
+    "why": "Les prix payés baissent au moment où les salaires augmentent : reste à savoir qui absorbe l'écart.",
+    "keywords": [
+     "prix unitaires",
+     "Eurostat",
+     "exportations vers l'UE"
+    ]
+   },
+   "en": {
+    "title": "Bangladeshi apparel prices in Europe down nearly 6% in 10 months",
+    "summary": "Average prices of Bangladeshi apparel imported into the EU fell nearly 6% from January to October 2026, against just over 1% for all imported apparel, according to an analysis of Eurostat data by Bangladesh Apparel Voice (BAV), reported by The Business Standard. Over the same period, imports from Bangladesh fell 9.25%. Exporters quoted say most buyers have not yet agreed to share the higher costs from the wage increase that took effect in December.",
+    "why": "Prices paid are falling just as wages rise: the open question is who absorbs the gap.",
+    "keywords": [
+     "unit prices",
+     "Eurostat",
+     "EU exports"
+    ]
+   },
+   "untranslated": false,
+   "status": "a_confirmer",
+   "importance": 4,
+   "fil": "prix vêtements europe",
+   "theme": "commerce",
+   "full_text_read": 1,
+   "sources": [
+    {
+     "outlet": "The Business Standard",
+     "title": "Bangladesh's apparel prices in Europe fall nearly 6% in 10 months",
+     "url": "https://www.tbsnews.net/economy/rmg/bangladeshs-apparel-prices-europe-fall-nearly-6-10-months-1636301",
+     "published": "2026-12-24T23:51:14+00:00"
+    }
+   ]
+  },
+  {
+   "id": "063f20662b",
+   "fr": {
+    "title": "Usines à l'arrêt : la banque centrale presse les banques d'aider",
+    "summary": "La banque centrale du Bangladesh demande aux banques de soutenir les usines de confection viables qui tournent au ralenti, avant qu'elles ne basculent en crédits douteux. Une enquête de la banque centrale, présentée fin décembre 2026, porte sur 89 usines : 72 tournent partiellement et 17 sont fermées. Les banques insistent sur des contrôles de viabilité stricts et disent ne pas pouvoir prêter à toutes les usines fermées ; la banque centrale précise que les décisions de crédit leur appartiennent.",
+    "why": "Une usine à moitié arrêtée peut retarder des commandes, et l'accès au crédit bancaire influence sa reprise.",
+    "keywords": [
+     "Bangladesh Bank",
+     "crédit",
+     "usines de confection"
+    ]
+   },
+   "en": {
+    "title": "Idle factories: central bank presses banks to keep lending",
+    "summary": "Bangladesh Bank is urging banks to support viable garment factories that are running below capacity, before their loans are classified as non-performing. A central bank survey presented in late December 2026 covers 89 factories: 72 are partially operating and 17 are closed. Banks stress strict viability checks and say they cannot lend to every closed factory; the central bank says credit decisions remain with individual lenders.",
+    "why": "A factory running at half capacity can delay export orders, and access to bank credit helps decide whether it restarts.",
+    "keywords": [
+     "Bangladesh Bank",
+     "working capital",
+     "garment factories"
+    ]
+   },
+   "untranslated": false,
+   "status": "recoupe",
+   "importance": 3,
+   "fil": "crédit usines en difficulté",
+   "theme": "industrie",
+   "full_text_read": 2,
+   "sources": [
+    {
+     "outlet": "International Business Times",
+     "title": "Bangladesh Bank Urges Lenders to Keep Viable Garment Factories Financed",
+     "url": "https://mx.ibtimes.com/bangladesh-garment-factory-financing-8965",
+     "published": "2026-12-25T12:29:12+00:00"
+    },
+    {
+     "outlet": "The Business Standard",
+     "title": "Governor urges financing to prevent RMG factory closures; banks cautious",
+     "url": "https://www.tbsnews.net/economy/governor-urges-financing-prevent-rmg-factory-closures-banks-cautious-1642586",
+     "published": "2026-12-25T00:30:00+06:00"
+    }
+   ]
+  },
+  {
+   "id": "jp28epa001",
+   "fr": {
+    "title": "Le Japon, une assurance pour la confection bangladaise ?",
+    "summary": "Le centre de recherche BUILD (Business Initiative Leading Development) a chiffré l'accord de partenariat économique entre le Bangladesh et le Japon, qui attend encore sa ratification. Vers novembre 2032, les vêtements bangladais perdront les avantages douaniers liés au statut de pays parmi les moins avancés. Selon BUILD, cité par The Business Standard, l'accord éviterait alors aux exportateurs environ 109 millions de dollars de droits de douane par an et protégerait près de 1,17 milliard de dollars de ventes. En contrepartie, l'État renoncerait à des recettes douanières qui atteindraient 14,97 milliards de takas par an. Le vice-président du bureau de promotion des exportations doute de ces gains et juge l'accord régional RCEP plus important.",
+    "why": "Pour les vêtements fabriqués au Bangladesh et vendus au Japon, l'accord décide s'ils resteront sans droits de douane après 2032.",
+    "keywords": [
+     "Japon",
+     "accord commercial",
+     "sortie des pays les moins avancés"
+    ]
+   },
+   "en": {
+    "title": "Japan, an insurance policy for Bangladesh's garment industry?",
+    "summary": "The research centre BUILD (Business Initiative Leading Development) has costed the economic partnership agreement between Bangladesh and Japan, which still awaits ratification. Around November 2032, Bangladeshi apparel will lose the tariff benefits linked to least developed country status. According to BUILD, as reported by The Business Standard, the agreement would then save exporters about $109 million a year in import duties and protect nearly $1.17 billion in sales. In return, the state would forgo customs revenue rising to 14.97 billion takas a year. The vice-chairman of the Export Promotion Bureau doubts these gains and considers the regional RCEP agreement more important.",
+    "why": "For garments made in Bangladesh and sold in Japan, the agreement decides whether they stay duty-free after 2032.",
+    "keywords": [
+     "Japan",
+     "trade agreement",
+     "LDC graduation"
+    ]
+   },
+   "untranslated": false,
+   "status": "recoupe",
+   "importance": 3,
+   "fil": "accord japon",
+   "theme": "commerce",
+   "full_text_read": 1,
+   "sources": [
+    {
+     "outlet": "The Business Standard",
+     "title": "BUILD calls Japan EPA 'insurance' for RMG exports, warns of Tk1,497cr annual revenue loss",
+     "url": "https://www.tbsnews.net/economy/rmg/build-calls-japan-epa-insurance-rmg-exports-warns-tk1497cr-annual-revenue-loss-1638426",
+     "published": "2026-12-20T13:25:00+00:00"
+    },
+    {
+     "outlet": "Textile Today",
+     "title": "Bangladesh-Japan EPA could safeguard $1.17bn in RMG exports, save $109m annually: BUILD",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRWFQaXdGR2VDNl9vMld4aUJ4bmZaRy1zOS00aF9BN3N0MGx1R2JhWmYtQlJRcXFTV21mSVcyS2E1VzR5VFFlS0lsYVEzLV85N1hkZW1KTkhwVTdWcTZKYVl0SmZGSXUxMkUtUzRicVRBUUswcmxMRXA2VGpxbTlGN1hSamtMMmlWMlRuTU9lT2NEbklWZjJhNm1MOVYwendZMzc2bGUzYnFMUTRoZzIyNUNyRHU?oc=5",
+     "published": "2026-12-22T09:21:37+00:00"
+    }
+   ]
+  },
+  {
+   "id": "rsc28lor001",
+   "fr": {
+    "title": "Sécurité des usines : 788 sites reconnus par le RSC",
+    "summary": "Le 23 décembre, le RMG Sustainability Council (RSC) a remis sa lettre de reconnaissance à 38 usines de confection de plus. Cet organisme réunit industriels, marques et syndicats ; il a pris en 2020 la suite de l'Accord sur la sécurité, créé après l'effondrement du Rana Plaza en 2013. La lettre atteste qu'une usine a corrigé la totalité des défauts de structure, d'incendie et d'électricité relevés lors de sa première inspection. Avec ces nouvelles usines, 788 sites sont reconnus, selon The Financial Express, sur 1 913 couverts par le programme, selon Karmactive.",
+    "why": "La lettre de reconnaissance est une preuve vérifiable : une marque peut demander à son fournisseur s'il l'a obtenue.",
+    "keywords": [
+     "sécurité",
+     "RSC",
+     "Rana Plaza"
+    ]
+   },
+   "en": {
+    "title": "Factory safety: 788 sites now recognised by the RSC",
+    "summary": "On 23 December, the RMG Sustainability Council (RSC) handed its Letter of Recognition to 38 more garment factories. The body brings together manufacturers, brands and unions; in 2020 it took over from the safety Accord created after the 2013 Rana Plaza collapse. The letter certifies that a factory has fixed all the structural, fire and electrical defects found in its initial inspection. With these factories, 788 sites are recognised, according to The Financial Express, out of 1,913 covered by the programme, according to Karmactive.",
+    "why": "The Letter of Recognition is verifiable proof: a brand can ask its supplier whether it has one.",
+    "keywords": [
+     "safety",
+     "RSC",
+     "Rana Plaza"
+    ]
+   },
+   "untranslated": false,
+   "status": "recoupe",
+   "importance": 3,
+   "fil": "sécurité des usines",
+   "theme": "industrie",
+   "full_text_read": 2,
+   "sources": [
+    {
+     "outlet": "The Financial Express",
+     "title": "38 RMG factories get RSC nod for workplace safety",
+     "url": "https://thefinancialexpress.com.bd/trade/38-rmg-factories-get-rsc-nod-for-workplace-safety",
+     "published": "2026-12-23T20:57:00+00:00"
+    },
+    {
+     "outlet": "Karmactive",
+     "title": "Bangladesh RSC Safety Recognition: 38 More Factories",
+     "url": "https://www.karmactive.com/bangladesh-rsc-recognizes-38-more-factories-safety-total-788/",
+     "published": "2026-12-26T00:00:00+00:00"
+    }
+   ]
+  }
+ ]
+}
